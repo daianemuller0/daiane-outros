@@ -7,7 +7,8 @@
     "@anthropic-ai/sdk": "^0.129.0",
     "@vercel/blob": "^2.8.0",
     "@xmldom/xmldom": "^0.9.12",
-    "jszip": "^3.10.2"
+    "jszip": "^3.10.2",
+    "unpdf": "^2.2.3"
   },
   "engines": {
     "node": ">=18"

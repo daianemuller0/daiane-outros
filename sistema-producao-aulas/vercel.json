@@ -16,6 +16,9 @@
     },
     "api/revisados.js": {
       "includeFiles": "entregas/**"
+    },
+    "api/apoio.js": {
+      "maxDuration": 60
     }
   }
 }

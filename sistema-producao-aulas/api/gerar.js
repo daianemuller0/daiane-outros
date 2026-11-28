@@ -183,12 +183,12 @@ function montarPedido(b, questoes) {
   return partes.join('\n\n');
 }
 
-async function chamar(client, pedido, sistema, maxTokens) {
+async function chamar(client, pedido, sistema, maxTokens, extra) {
   const base = {
     model: MODELO,
     max_tokens: maxTokens || 2500,
     output_config: { effort: 'low' },
-    system: [{ type: 'text', text: sistema || SISTEMA, cache_control: { type: 'ephemeral' } }],
+    system: [{ type: 'text', text: sistema || SISTEMA, cache_control: { type: 'ephemeral' } }].concat(extra ? [{ type: 'text', text: extra, cache_control: { type: 'ephemeral' } }] : []),
     messages: [{ role: 'user', content: pedido }],
   };
   // Streaming evita timeout; fallback server-side reexecuta em outro modelo se a segurança recusar.
@@ -202,6 +202,30 @@ async function chamar(client, pedido, sistema, maxTokens) {
   return msg;
 }
 
+
+
+// ---------- MATERIAL DE APOIO (aulas antigas) guardado por api/apoio.js ----------
+async function apoioDoTopico(aulaId, topicoId) {
+  try {
+    const raw = (await redis(['HGETALL', 'ttpa:apoio:' + String(aulaId || '').replace(/[^\w-]/g, '')])) || [];
+    const arqs = [];
+    for (let i = 1; i < raw.length; i += 2) {
+      try { const o = JSON.parse(raw[i]); if (String(o.topicoId) === String(topicoId)) arqs.push(o); } catch (e) { /* ignora */ }
+    }
+    arqs.sort((x, y) => (x.ts || 0) - (y.ts || 0));
+    return arqs.map((o) => `### ${o.nome}\n${o.texto}`).join('\n\n').slice(0, 90000);
+  } catch (e) {
+    return '';
+  }
+}
+const REGRAS_APOIO = `MATERIAL DE APOIO DESTE TÓPICO (aulas antigas e teoria já existente do professor)
+Use como BASE de conteúdo e de ordem, mas nunca como cópia: reescreva no padrão curto e de leitura rápida desta apostila, sem herdar a formatação nem o tamanho do material. O material pode estar desatualizado ou incompleto:
+- confira SEMPRE com as questões do Word: toda questão precisa ter a resposta explicada; se o material não traz o conceito cobrado, ele é conteúdo NOVO e deve entrar;
+- não leve do material o que as questões e o edital atual não cobram, a menos que seja indispensável para entender outro conceito;
+- se o material e as questões divergirem, vale o que as questões cobram.
+
+MATERIAL:
+`;
 
 // ---------- SUMÁRIO (sub-tópicos) definido pela IA a partir das questões do Word ----------
 const SISTEMA_SUMARIO = `Você define o SUMÁRIO (os sub-tópicos) de um tópico de apostila da TI TOTAL, curso de preparação para concursos de TI. Você recebe o nome do tópico e TODAS as questões do Word de questões que pertencem a ele (número, identificação, enunciado com alternativas e gabarito).
@@ -220,13 +244,15 @@ REGRAS
 
 FORMATO DA RESPOSTA
 Responda APENAS com JSON válido, sem texto antes ou depois e sem comentários:
-{"itens":[{"nome":"...","qs":[1,5],"subs":[{"nome":"...","qs":[2,3]}]}]}`;
+{"itens":[{"nome":"...","fonte":"material|novo|misto","qs":[1,5],"subs":[{"nome":"...","fonte":"material|novo|misto","qs":[2,3]}]}],"novidades":["conteúdo cobrado nas questões que o material não traz"],"descartados":["conteúdo do material deixado de fora e por quê"]}
+Sem material de apoio: use "fonte":"novo" em todos e deixe "novidades" e "descartados" como listas vazias. Com material de apoio: "material" = o conceito já está no material; "novo" = só as questões cobram; "misto" = o material traz parte.`;
 
 function textoQuestoesSumario(questoes) {
   return questoes.map((q) => `[Questão ${q.n}] ${q.ref}\n${String(q.texto || '').slice(0, 700)}\nGabarito: ${q.gabarito}`).join('\n\n');
 }
-function montarPedidoSumario(b, questoes) {
+function montarPedidoSumario(b, questoes, apoio) {
   return `AULA: ${b.aula || ''} — ${b.disciplina || ''}\nTÓPICO: ${b.topico}\nTOTAL DE QUESTÕES DO TÓPICO: ${questoes.length}\n` +
+    (apoio ? `\n${REGRAS_APOIO}${apoio}\n\nUse o material como base do sumário, verificando contra as questões: inclua o que elas cobram e o material não traz, e marque a origem de cada item em "fonte".\n` : '') +
     (b.orientacoes ? `ORIENTAÇÕES DO PROFESSOR (prioridade):\n${b.orientacoes}\n` : '') +
     `\nQUESTÕES DO WORD DESTE TÓPICO:\n${textoQuestoesSumario(questoes)}`;
 }
@@ -240,9 +266,10 @@ function extrairJson(texto) {
 function limparSumario(js, validos) {
   const num = (a) => Array.from(new Set((Array.isArray(a) ? a : []).map(Number).filter((n) => validos.has(n))));
   const nome = (x) => String(x || '').replace(/\s+/g, ' ').replace(/[:;.]+$/, '').trim();
+  const fonte = (x) => (['material', 'novo', 'misto'].includes(x) ? x : 'novo');
   const itens = (Array.isArray(js.itens) ? js.itens : []).map((it) => ({
-    nome: nome(it.nome), qs: num(it.qs),
-    subs: (Array.isArray(it.subs) ? it.subs : []).map((s2) => ({ nome: nome(s2.nome), qs: num(s2.qs), subs: [] })).filter((s2) => s2.nome),
+    nome: nome(it.nome), fonte: fonte(it.fonte), qs: num(it.qs),
+    subs: (Array.isArray(it.subs) ? it.subs : []).map((s2) => ({ nome: nome(s2.nome), fonte: fonte(s2.fonte), qs: num(s2.qs), subs: [] })).filter((s2) => s2.nome),
   })).filter((it) => it.nome);
   if (!itens.length) throw new Error('A IA não devolveu itens no sumário.');
   return itens.slice(0, 12);
@@ -252,13 +279,15 @@ function folhas(itens) {
   itens.forEach((it) => { if (it.subs.length) it.subs.forEach((s2) => out.push(s2)); else out.push(it); });
   return out;
 }
-async function sumarioPorIA(client, b, questoes) {
+async function sumarioPorIA(client, b, questoes, apoio) {
   const validos = new Set(questoes.map((q) => q.n));
   let usoE = 0, usoS = 0;
-  const msg = await chamar(client, montarPedidoSumario(b, questoes), SISTEMA_SUMARIO, 4000);
+  const msg = await chamar(client, montarPedidoSumario(b, questoes, apoio), SISTEMA_SUMARIO, 5000);
   usoE += msg.usage.input_tokens; usoS += msg.usage.output_tokens;
   const texto = msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
-  const itens = limparSumario(extrairJson(texto), validos);
+  const js = extrairJson(texto);
+  const itens = limparSumario(js, validos);
+  const lista2 = (x) => (Array.isArray(x) ? x.map((y) => String(y).trim()).filter(Boolean).slice(0, 15) : []);
   // questões que a IA deixou de fora: segunda chamada só para distribuí-las
   const cobertas = new Set(); folhas(itens).forEach((f) => f.qs.forEach((n) => cobertas.add(n)));
   itens.forEach((it) => it.qs.forEach((n) => cobertas.add(n)));
@@ -279,7 +308,26 @@ async function sumarioPorIA(client, b, questoes) {
     if (faltam.length) { const f = lista[lista.length - 1]; faltam.forEach((q) => f.qs.push(q.n)); }
   }
   itens.forEach((it) => { it.qs.sort((x, y) => x - y); it.subs.forEach((s2) => s2.qs.sort((x, y) => x - y)); });
-  return { itens, usage: { entrada: usoE, saida: usoS }, forcadas: faltam.length };
+  return { itens, novidades: lista2(js.novidades), descartados: lista2(js.descartados), comMaterial: !!apoio, usage: { entrada: usoE, saida: usoS }, forcadas: faltam.length };
+}
+
+
+// ---------- COBERTURA: a teoria escrita explica a resposta de TODAS as questões do Word? ----------
+const SISTEMA_COBERTURA = `Você confere se a TEORIA de um tópico de apostila de concursos de TI explica a resposta de cada questão do Word de questões. Para cada questão, leia o enunciado, as alternativas e o gabarito e verifique se algum trecho da teoria permite chegar ao gabarito: o conceito cobrado, a definição, a propriedade ou a distinção que decide a resposta. Seja rigoroso: se a teoria só toca o assunto sem trazer o ponto exato que a questão cobra, a questão NÃO está coberta.
+
+Responda APENAS com JSON válido:
+{"faltando":[{"q":NUMERO,"conceito":"o ponto exato que falta na teoria","item":"nome do item da teoria onde incluir, ou NOVO se não existe item adequado"}]}
+Liste somente as questões NÃO cobertas. Se todas estiverem cobertas, responda {"faltando":[]}.`;
+async function coberturaPorIA(client, b, questoes) {
+  const validos = new Set(questoes.map((q) => q.n));
+  const teoria = (b.textos || []).map((t) => `### ${t.item}\n${String(t.texto || '').slice(0, 6000)}`).join('\n\n');
+  if (!teoria.trim()) throw new Error('Este tópico ainda não tem teoria escrita para conferir.');
+  const ped = `TÓPICO: ${b.topico}\n\nTEORIA DO TÓPICO (por item):\n${teoria}\n\nQUESTÕES DO WORD DESTE TÓPICO (${questoes.length}):\n${textoQuestoesSumario(questoes)}`;
+  const msg = await chamar(new Anthropic(), ped, SISTEMA_COBERTURA, 6000);
+  const js = extrairJson(msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n'));
+  const faltando = (Array.isArray(js.faltando) ? js.faltando : []).map((f) => ({ q: Number(f.q), conceito: String(f.conceito || '').trim(), item: String(f.item || 'NOVO').trim() })).filter((f) => validos.has(f.q));
+  const vistos = new Set();
+  return { total: questoes.length, faltando: faltando.filter((f) => (vistos.has(f.q) ? false : vistos.add(f.q))), usage: { entrada: msg.usage.input_tokens, saida: msg.usage.output_tokens } };
 }
 
 module.exports = async (req, res) => {
@@ -289,24 +337,30 @@ module.exports = async (req, res) => {
   if (!simular && !process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY não configurada no Vercel.' });
   try {
     const b = await readBody(req);
-    if (!b || !b.aulaId || !b.topico || (b.tipo !== 'sumario' && (!b.no || !b.no.nome))) return res.status(400).json({ error: 'Pedido inválido' });
+    if (!b || !b.aulaId || !b.topico || (!['sumario', 'cobertura'].includes(b.tipo) && (!b.no || !b.no.nome))) return res.status(400).json({ error: 'Pedido inválido' });
     const questoes = questoesDoTopico(b.aulaId, b.topico, (b.topicoIdx || 1) - 1, b.aula);
+    if (b.tipo === 'cobertura') {
+      if (!questoes.length) return res.status(404).json({ error: 'Não encontrei as questões do Word deste tópico no sistema (entregas/<aula>/questoes.json).' });
+      return res.status(200).json(await coberturaPorIA(new Anthropic(), b, questoes));
+    }
     if (b.tipo === 'sumario') {
       if (!questoes.length) return res.status(404).json({ error: 'Não encontrei as questões do Word deste tópico no sistema (entregas/<aula>/questoes.json).' });
+      const apoioS = await apoioDoTopico(b.aulaId, b.topicoId);
       if (simular) {
-        const ped = montarPedidoSumario(b, questoes);
+        const ped = montarPedidoSumario(b, questoes, apoioS);
         return res.status(200).json({ modelo: MODELO, sistema: SISTEMA_SUMARIO, pedido: ped, caracteres: SISTEMA_SUMARIO.length + ped.length, tokensAprox: Math.round((SISTEMA_SUMARIO.length + ped.length) / 3.6) });
       }
-      const r = await sumarioPorIA(new Anthropic(), b, questoes);
+      const r = await sumarioPorIA(new Anthropic(), b, questoes, apoioS);
       return res.status(200).json(r);
     }
     const pedido = montarPedido(b, questoes);
+    const apoio = b.topicoId ? await apoioDoTopico(b.aulaId, b.topicoId) : '';
     if (simular) {
       // Mostra exatamente o que seria enviado, sem chamar a IA e sem custo.
       return res.status(200).json({ modelo: MODELO, sistema: SISTEMA, pedido, caracteres: SISTEMA.length + pedido.length, tokensAprox: Math.round((SISTEMA.length + pedido.length) / 3.6) });
     }
     const client = new Anthropic();
-    const msg = await chamar(client, pedido);
+    const msg = await chamar(client, pedido, undefined, undefined, apoio ? REGRAS_APOIO + apoio : '');
     if (msg.stop_reason === 'refusal') {
       return res.status(422).json({ error: 'A IA recusou este item por regras de segurança. Ajuste o item ou escreva-o manualmente.' });
     }

@@ -91,6 +91,8 @@
   .callout p{margin:3px 0}.callout ul{margin:3px 0 3px 18px;padding:0}
   .callout.c-atencao{background:#fff5f2;border-left-color:#e5483a}.callout.c-atencao .callout-t{color:#e5483a}
   .callout.c-bizu{background:#f0f8ff}
+  .fonte{font-size:10px;font-weight:700;border-radius:20px;padding:1px 7px;margin-right:4px;white-space:nowrap}.fonte.material{background:#e3f1e6;color:#1d6b34}.fonte.novo{background:#fff1d6;color:#8a5a00}.fonte.misto{background:#e4ecfb;color:#1c3a86}
+  .apf{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}.apf .x{cursor:pointer;color:#c0392b}
   .tectab{border-collapse:collapse;width:100%;font-size:12px;margin:6px 0}.tectab th,.tectab td{border:1px solid var(--line);padding:4px 8px;text-align:left}.tectab th{background:#eef2fb}
   /* header */
   header.top{background:linear-gradient(100deg,var(--navy) 0%,var(--navy2) 60%,#1c3a86 100%);color:#fff;box-shadow:0 2px 10px rgba(0,32,96,.18)}
@@ -288,8 +290,12 @@
      obj:"Transpor de 100 a 200 questões (no máximo 200) dos cadernos para o Word, sempre das mais recentes para as mais antigas, já com o gabarito (enviado na etapa anterior), somente as questões, sem comentários. Ao concluir, a IA deixa o arquivo no sistema para você baixar.",
      ativ:["Usar os cadernos revisados e o caderno com gabarito enviado na etapa anterior.","Limitar o Word a no mínimo 100 e no máximo 200 questões. Se os cadernos tiverem mais, entram as mais recentes e as mais antigas ficam de fora.","Ordenar sempre da questão mais recente para a mais antiga (ano decrescente), dentro de cada tópico e banca.","Colocar no template Word: separadas por tópico e por banca.","Não incluir comentários: deixar apenas o espaço reservado para a resolução (etapa de comentários).","Conferir se a quantidade de questões bate com os cadernos do TEC.","Deixar o Word no sistema (campo abaixo) para download."],
      res:"Word de questões (sem comentários) pronto e disponível no sistema para download."},
-    {id:"e4s",num:"1.4.2",trilha:"Teoria",nome:"Definição dos sub-tópicos da teoria (humano)",resp:"Revisão humana",tempo:"30min",panel:"subs",
-     obj:"Antes de produzir a teoria, você define manualmente os sub-tópicos de cada tópico principal (os tópicos principais já foram definidos no planejamento), um tópico por vez. Nº de páginas e comentários são opcionais; a teoria é produzida seguindo esses sub-tópicos.",
+    {id:"e4m",num:"1.4.2",trilha:"Teoria",nome:"Material de apoio: aulas antigas e teoria existente (opcional)",resp:"Revisão humana",tempo:"10min",panel:"apoio",opcional:true,semRodarIA:true,
+     obj:"Se já existem aulas antigas ou teoria sobre os tópicos desta aula, envie aqui (PDF, Word ou texto). Elas servem de BASE para o sumário e para a teoria, mas a IA sempre confere com as questões do Word e inclui o conteúdo novo que o material não traz. Etapa opcional: se não houver material, pule.",
+     ativ:["Reunir as aulas antigas e a teoria existente de cada tópico.","Enviar os arquivos (a IA reconhece o tópico pelo nome do arquivo; você pode ajustar).","Conferir que cada tópico mostra quantos caracteres foram lidos.","Pular a etapa se a aula não tem material anterior."],
+     res:"Material de apoio disponível para o sumário e a teoria (ou etapa pulada)."},
+    {id:"e4s",num:"1.4.3",trilha:"Teoria",nome:"Definição dos sub-tópicos da teoria (com a IA)",resp:"IA + revisão humana",tempo:"30min",panel:"subs",
+     obj:"Antes de produzir a teoria, a IA sugere os sub-tópicos de cada tópico a partir das questões do Word e do material de apoio (se houver), conferindo o que há de conteúdo novo. Você revisa e ajusta, tópico por tópico. Nº de páginas e comentários são opcionais; a teoria é produzida seguindo esses sub-tópicos.",
      ativ:["Conferir os tópicos principais definidos no planejamento.","Cadastrar os sub-tópicos de cada tópico, na ordem da teoria.","Conferir se os sub-tópicos cobrem TODAS as questões do Word de questões (regra obrigatória).","Informar nº de páginas e comentários, se quiser.","Concluir o tópico e seguir para o próximo."],
      res:"Sub-tópicos definidos para todos os tópicos da aula."},
     {id:"e5",num:"1.5",trilha:"Teoria",nome:"Produção da Teoria (um tópico por vez)",resp:"Estagiário / IA",tempo:"10h",panel:"teoria",semRodarIA:true,
@@ -423,13 +429,13 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
   }
   function fmtDur(ms){const m=Math.floor((ms||0)/60000);if(m<60)return m+"min";return Math.floor(m/60)+"h "+(m%60)+"min";}
   function timerCur(e){return (e.timeSpent||0)+(e.timerStart?(Date.now()-e.timerStart):0);}
-  function progress(a){ensure(a);let d=0;STEPS.forEach(s=>{if(a.etapas[s.id].status==="done")d++;});return {done:d,total:STEPS.length,pct:Math.round(d/STEPS.length*100)};}
+  function progress(a){ensure(a);let d=0,tot=0;STEPS.forEach(s=>{const done=a.etapas[s.id].status==="done";if(s.opcional&&!done)return;tot++;if(done)d++;});return {done:d,total:tot,pct:Math.round(d/tot*100)};}
   // criar a aula no painel JÁ é a etapa 1.1 (Planejamento) -> marca como concluída
   function completeStep1(a){const s=STEPS.find(x=>x.id==="e1");const e=a.etapas.e1;
     e.status="done";e.checks=s.ativ.map(()=>true);e.doneAt=Date.now();
     e.notas=e.notas||("Definido ao criar a aula no painel."+(a.paginas?(" Sugestão: ~"+a.paginas+" págs."):""));}
   function statusOf(a,s){return a.etapas[s.id].status;}
-  function curStep(a){for(const s of STEPS){if(a.etapas[s.id].status!=="done")return s;}return null;}
+  function curStep(a){for(const s of STEPS){const st=a.etapas[s.id].status;if(st!=="done"&&!(s.opcional&&st==="todo"))return s;}return null;}
   function openAula(id){const a=getAula(id);ensure(a);openSteps=new Set();const c=curStep(a);if(c)openSteps.add(c.id);view={name:"aula",aulaId:id};render();scrollTop();}
   function scrollTop(){try{window.scrollTo(0,0);}catch(e){}}
 
@@ -615,6 +621,7 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
 
     if(s.manual){left.appendChild(ManualBox(s.manual));}
     if(s.upload){left.appendChild(UploadBox(a,s,e));}
+    if(s.panel==="apoio"){left.appendChild(ApoioPanel(a,s,e));}
     if(s.panel==="subs"){left.appendChild(SubsPanel(a,s,e));}
     if(s.panel==="cadernos"){left.appendChild(CadernosPanel(a,s,e));}
     if(s.panel==="teoria"){left.appendChild(TeoriaPanel(a,s,e));}
@@ -926,6 +933,82 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
     draw();return box;
   }
 
+  // ---------- material de apoio (aulas antigas / teoria existente) por tópico ----------
+  function ApoioPanel(a,s,e){
+    const box=el("div","pnl");const FILES={};let status="";
+    async function carregar(){
+      try{const r=await fetch("/api/apoio?aula="+encodeURIComponent(a.id),{credentials:"include",cache:"no-store"});const d=await r.json();
+        Object.keys(FILES).forEach(k=>delete FILES[k]);(d.files||[]).forEach(f=>{(FILES[f.topicoId]=FILES[f.topicoId]||[]).push(f);});}catch(x){}
+      draw();
+    }
+    function toks(x){return norm(x).replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w.length>=4);}
+    function acharTopico(nome,tops){
+      const fw=toks(nome.replace(/\.[^.]+$/,""));let best=-1,bs=0;
+      tops.forEach((t,i)=>{const tw=toks(t.nome);let sc=0;tw.forEach(w=>{if(fw.some(f=>f.indexOf(w)>=0||w.indexOf(f)>=0))sc++;});if(sc>bs){bs=sc;best=i;}});
+      return best;
+    }
+    async function enviar(f,t){
+      status="Enviando “"+f.name+"” para o tópico “"+t.nome+"”…";draw();
+      const up=await blobUpload(a,f);
+      const r=await fetch("/api/apoio",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({aulaId:a.id,topicoId:t.id,nome:f.name,url:up.url})});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(d.error||("Erro "+r.status));
+      addLog(a,s,"Material de apoio enviado: "+f.name+" → "+t.nome+" ("+d.file.chars.toLocaleString("pt-BR")+" caracteres lidos).");
+      (FILES[t.id]=FILES[t.id]||[]).push(d.file);
+    }
+    async function enviarVarios(files,tops,fixo){
+      let ok=0;const falhas=[];
+      for(const f of files){
+        let t=fixo;
+        if(!t){
+          const i=acharTopico(f.name,tops);
+          if(i>=0)t=tops[i];
+          else{
+            const ans=prompt("Em qual tópico colocar “"+f.name+"”?\n"+tops.map((x,k)=>(k+1)+". "+x.nome).join("\n")+"\n\nDigite o número (ou deixe em branco para pular):");
+            const n=parseInt(ans,10);if(n>=1&&n<=tops.length)t=tops[n-1];
+          }
+        }
+        if(!t){falhas.push(f.name+" (sem tópico)");continue;}
+        try{await enviar(f,t);ok++;}catch(err){falhas.push(f.name+" — "+err.message);}
+      }
+      status=(ok?"✓ "+ok+" arquivo(s) lido(s) e guardado(s). ":"")+(falhas.length?"⚠ Não enviado: "+falhas.join(" | "):"");
+      draw();
+    }
+    function draw(){
+      const tops=topicosOf(a);box.innerHTML="";
+      box.appendChild(el("div","block-lbl","📚 Material de apoio dos tópicos (opcional)"));
+      box.appendChild(el("div","small muted","Envie aulas antigas ou teoria já existente (PDF, Word ou texto). A IA usa como <b>base</b> do sumário e da teoria, mas <b>sempre confere com as questões do Word</b> e inclui o conteúdo novo que o material não traz. Se a aula não tem material anterior, é só pular esta etapa."));
+      if(!tops.length){box.appendChild(el("div","small err","Cadastre os tópicos da aula antes."));return;}
+      const row=el("div","pnl-tools");
+      const fi=el("input");fi.type="file";fi.multiple=true;fi.accept=".pdf,.docx,.txt,.md";fi.style.display="none";
+      const bu=el("button","btn sm","⬆ Subir material (vários de uma vez)");
+      bu.onclick=()=>fi.click();
+      fi.onchange=()=>{const fs=Array.from(fi.files||[]);fi.value="";if(fs.length)enviarVarios(fs,tops,null);};
+      row.appendChild(bu);row.appendChild(fi);row.appendChild(el("span","small muted"," O tópico é reconhecido pelo nome do arquivo (ex.: “…Assinatura_Digital.pdf”); se não reconhecer, o sistema pergunta."));
+      box.appendChild(row);
+      if(status)box.appendChild(el("div","tnote",esc(status)));
+      tops.forEach((t,ti)=>{
+        const card=el("div","tcard");
+        card.appendChild(el("div","tcard-h","<b>Tópico "+(ti+1)+" — "+esc(t.nome)+"</b>"));
+        const lst=FILES[t.id]||[];
+        if(!lst.length)card.appendChild(el("div","small muted","Sem material de apoio (a IA usa só as questões do Word)."));
+        lst.forEach(f=>{
+          const d=el("div","apf");d.innerHTML="📄 <span>"+esc(f.nome)+'</span> <span class="small muted">('+f.chars.toLocaleString("pt-BR")+" caracteres lidos)</span>";
+          const x=el("span","x","✕");x.title="Remover";
+          x.onclick=async()=>{if(!confirm("Remover “"+f.nome+"” do material de apoio?"))return;
+            await fetch("/api/apoio?aula="+encodeURIComponent(a.id)+"&id="+encodeURIComponent(f.id),{method:"DELETE",credentials:"include"});
+            FILES[t.id]=(FILES[t.id]||[]).filter(y=>y.id!==f.id);draw();};
+          d.appendChild(x);card.appendChild(d);
+        });
+        const fi2=el("input");fi2.type="file";fi2.multiple=true;fi2.accept=".pdf,.docx,.txt,.md";fi2.style.display="none";
+        const b2=el("button","btn ghost sm","⬆ Anexar neste tópico");b2.onclick=()=>fi2.click();
+        fi2.onchange=()=>{const fs=Array.from(fi2.files||[]);fi2.value="";if(fs.length)enviarVarios(fs,tops,t);};
+        card.appendChild(b2);card.appendChild(fi2);box.appendChild(card);
+      });
+    }
+    carregar();
+    return box;
+  }
   function SubsPanel(a,s,e){
     const box=el("div","pnl");const abertos=new Set();
     function draw(){
@@ -949,7 +1032,21 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       };
       pa.appendChild(ta);pa.appendChild(fi);pa.appendChild(bok);
       bp.onclick=()=>{pa.style.display=pa.style.display==="none"?"block":"none";};
-      tools.appendChild(bp);box.appendChild(tools);box.appendChild(pa);
+      tools.appendChild(bp);
+      const bAI=el("button","btn sm","🤖 Sugerir sub-tópicos com a IA (tópicos sem sub-tópicos)");
+      const stAI=el("div","small muted","");
+      bAI.onclick=async()=>{
+        const alvo=tops.map((t,ti)=>({t:t,ti:ti})).filter(x=>!(x.t.subs||[]).length);
+        if(!alvo.length){alert("Todos os tópicos já têm sub-tópicos. Para refazer um tópico, abra-o e use o botão da IA dentro dele.");return;}
+        bAI.disabled=true;
+        for(let k=0;k<alvo.length;k++){
+          stAI.textContent="Sugerindo "+(k+1)+" de "+alvo.length+": "+alvo[k].t.nome+"…";
+          try{await sumarioPorIA(a,alvo[k].t,alvo[k].ti,{aprovar:false});}
+          catch(err){stAI.textContent="⚠ Parou em “"+alvo[k].t.nome+"”: "+err.message;bAI.disabled=false;draw();return;}
+        }
+        view.subOpen=null;draw();
+      };
+      tools.appendChild(bAI);tools.appendChild(stAI);box.appendChild(tools);box.appendChild(pa);
 
       if(!tops.length){box.appendChild(el("div","small muted","Nenhum tópico principal cadastrado. Suba o sumário acima ou adicione abaixo."));}
       const nFeitos=tops.filter(t=>t.subStatus==="aprovado").length;
@@ -979,13 +1076,28 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
           const falt=[];for(let q=1;q<=t.totalQ;q++)if(!cov.has(q))falt.push(q);
           card.appendChild(el("div",falt.length?"tnote warn":"tnote ok",falt.length?"⚠ Questões do Word sem lugar no sumário ("+falt.length+" de "+t.totalQ+"): "+falt.map(x=>"Q"+x).join(", ")+". Cada uma precisa ser explicada na teoria.":"✓ Todas as "+t.totalQ+" questões do Word deste tópico estão mapeadas no sumário."));
         }
+        if(t.subResumo){
+          const sr=t.subResumo;
+          card.appendChild(el("div","tnote"+((sr.novidades||[]).length?" warn":""),"🤖 Sumário sugerido pela IA"+(sr.comMaterial?" com base no material de apoio":" a partir das questões do Word")+"."+((sr.novidades||[]).length?" <b>Conteúdo novo (não está no material antigo):</b> "+sr.novidades.map(esc).join("; ")+".":"")+((sr.descartados||[]).length?" <b>Do material, deixado de fora:</b> "+sr.descartados.map(esc).join("; ")+".":"")));
+        }
+        if(!done){
+          const bI=el("button","btn ghost sm","🤖 "+(t.subs.length?"Refazer":"Sugerir")+" sub-tópicos deste tópico com a IA");
+          bI.onclick=async()=>{
+            if(t.subs.length&&!confirm("Substituir os sub-tópicos atuais deste tópico pela sugestão da IA? (suas edições neste tópico serão perdidas)"))return;
+            bI.disabled=true;bI.textContent="A IA está montando o sumário…";
+            try{await sumarioPorIA(a,t,ti,{aprovar:false});}catch(err){alert("Não consegui sugerir os sub-tópicos: "+err.message);}
+            draw();
+          };
+          card.appendChild(bI);
+        }
         card.appendChild(el("div","sublbl","Sub-tópicos e itens:"));
-        if(!t.subs.length)card.appendChild(el("div","small muted","Nenhum sub-tópico ainda. Adicione abaixo ou suba o sumário."));
+        if(!t.subs.length)card.appendChild(el("div","small muted","Nenhum sub-tópico ainda. Peça à IA acima, adicione abaixo ou suba o sumário."));
         function noRow(n,arr,idx,num,depth){
           const wrap=el("div","nd");wrap.style.marginLeft=(depth*18)+"px";
           const row=el("div","sub2 aprovado");
           const top=el("div","sub2-top");
           top.appendChild(el("span","obadge vc",num));
+          if(n.fonte)top.appendChild(el("span","fonte "+n.fonte,n.fonte==="material"?"do material":n.fonte==="misto"?"material + novo":"novo"));
           const ni=el("input","subname");ni.value=n.nome;ni.disabled=done;ni.oninput=()=>{n.nome=ni.value;save();};
           top.appendChild(ni);row.appendChild(top);
           const ctl=el("div","sub2-ctl");
@@ -1133,15 +1245,17 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
     m.querySelector(".mx").onclick=closeModal;m.querySelector("#pd-ok").onclick=closeModal;showModal(m);
   }
   // sub-tópicos definidos pela IA a partir das questões do Word (quando o tópico não tem sumário)
-  async function sumarioPorIA(a,t,ti){
-    const body={tipo:"sumario",aulaId:a.id,aula:a.titulo,disciplina:a.disciplina||"",topico:t.nome,topicoIdx:ti+1,orientacoes:contextoGeracao(a,t).join("\n")};
+  async function sumarioPorIA(a,t,ti,opts){
+    const aprovar=!(opts&&opts.aprovar===false);
+    const body={tipo:"sumario",aulaId:a.id,aula:a.titulo,disciplina:a.disciplina||"",topico:t.nome,topicoId:t.id,topicoIdx:ti+1,orientacoes:contextoGeracao(a,t).join("\n")};
     const r=await fetch("/api/gerar",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok)throw new Error(d.error||("Erro "+r.status));
-    const mk=function(x){const n=novoNo(x.nome);n.origem="ia";n.estado="aprovado";n.qs=(x.qs||[]).join(", ");n.subs=(x.subs||[]).map(mk);return n;};
-    t.subs=(d.itens||[]).map(mk);t.subStatus="aprovado";
+    const mk=function(x){const n=novoNo(x.nome);n.origem="ia";n.estado="aprovado";n.fonte=x.fonte||"novo";n.qs=(x.qs||[]).join(", ");n.subs=(x.subs||[]).map(mk);return n;};
+    t.subs=(d.itens||[]).map(mk);if(aprovar)t.subStatus="aprovado";
+    t.subResumo={novidades:d.novidades||[],descartados:d.descartados||[],comMaterial:!!d.comMaterial,ts:Date.now()};
     const T=t.teoria;T.tokIn=(T.tokIn||0)+((d.usage&&d.usage.entrada)||0);T.tokOut=(T.tokOut||0)+((d.usage&&d.usage.saida)||0);
-    addLog(a,STEPS.find(x=>x.id==="e5"),"Sub-tópicos definidos pela IA: "+t.nome+" ("+contaNos(t.subs)+" itens).");save();
+    addLog(a,STEPS.find(x=>x.id==="e4s"),"Sub-tópicos sugeridos pela IA: "+t.nome+" ("+contaNos(t.subs)+" itens"+(d.comMaterial?", com material de apoio":"")+").");save();
     return t.subs;
   }
   async function gerarTopico(a,t,ti,redraw,opt){
@@ -1249,7 +1363,42 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       brv.title="Substitui só os itens corrigidos: "+Object.keys(rv.itens).join(", ");
       brv.onclick=()=>aplicarRevisado(a,t,ti,redraw,rv);ac.appendChild(brv);
     }
+    // conferência de cobertura: a teoria escrita explica a resposta de TODAS as questões do Word?
+    if(!g.rodando&&feitosN===itens.length&&feitosN>0){
+      const bc=el("button","btn ghost sm","✅ Conferir se a teoria responde todas as questões");
+      bc.onclick=async()=>{
+        bc.disabled=true;bc.textContent="Conferindo… (pode levar um minuto)";
+        try{
+          const textos=itens.filter(x=>tx[x.id]).map(x=>({item:(x.num===x.nome?x.nome:x.num+" "+x.nome),texto:tx[x.id].texto}));
+          const r=await fetch("/api/gerar",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({tipo:"cobertura",aulaId:a.id,aula:a.titulo,disciplina:a.disciplina||"",topico:t.nome,topicoId:t.id,topicoIdx:ti+1,textos:textos})});
+          const d=await r.json().catch(()=>({}));
+          if(!r.ok)throw new Error(d.error||("Erro "+r.status));
+          T.coberturaIA={ts:Date.now(),total:d.total,faltando:d.faltando||[]};
+          T.tokIn=(T.tokIn||0)+((d.usage&&d.usage.entrada)||0);T.tokOut=(T.tokOut||0)+((d.usage&&d.usage.saida)||0);
+          addLog(a,STEPS.find(x=>x.id==="e5"),"Cobertura conferida pela IA: "+t.nome+" — "+(T.coberturaIA.faltando.length?T.coberturaIA.faltando.length+" questão(ões) sem resposta na teoria.":"todas as "+d.total+" questões cobertas."));
+          save();
+        }catch(err){alert("Não consegui conferir a cobertura: "+err.message);}
+        redraw();
+      };
+      ac.appendChild(bc);
+    }
     box.appendChild(ac);
+    if(T.coberturaIA){
+      const ci=T.coberturaIA;const falt=ci.faltando||[];
+      const cb=el("div","tnote"+(falt.length?" warn":" ok"),(falt.length?"⚠ <b>"+falt.length+" de "+ci.total+" questões sem resposta na teoria:</b>":"✓ <b>Todas as "+ci.total+" questões do Word têm a resposta explicada na teoria.</b>")+' <span class="small muted">(conferido em '+fmtTs(ci.ts)+")</span>");
+      if(falt.length){
+        const ul=el("div","");
+        falt.forEach(f=>{
+          const li=el("div","apf","Q"+f.q+" — falta: "+esc(f.conceito)+" <span class=\"small muted\">(incluir em: "+esc(f.item)+")</span>");
+          const alvo=itens.find(x=>x.tipo==="item"&&norm(x.nome)===norm(f.item)||norm(x.num+" "+x.nome)===norm(f.item));
+          if(alvo){const br=el("button","btn ghost sm","↻ Refazer esse item incluindo isto");br.disabled=!!g.rodando;
+            br.onclick=()=>gerarTopico(a,t,ti,redraw,{refazer:true,somente:alvo.id,feedback:"Incluir na explicação o que falta para a questão "+f.q+": "+f.conceito});li.appendChild(br);}
+          ul.appendChild(li);
+        });
+        cb.appendChild(ul);
+      }
+      box.appendChild(cb);
+    }
     // textos gerados
     if(Object.keys(tx).length){
       const lst=el("div","txlist");
