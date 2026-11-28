@@ -183,12 +183,12 @@ function montarPedido(b, questoes) {
   return partes.join('\n\n');
 }
 
-async function chamar(client, pedido) {
+async function chamar(client, pedido, sistema, maxTokens) {
   const base = {
     model: MODELO,
-    max_tokens: 2500,
+    max_tokens: maxTokens || 2500,
     output_config: { effort: 'low' },
-    system: [{ type: 'text', text: SISTEMA, cache_control: { type: 'ephemeral' } }],
+    system: [{ type: 'text', text: sistema || SISTEMA, cache_control: { type: 'ephemeral' } }],
     messages: [{ role: 'user', content: pedido }],
   };
   // Streaming evita timeout; fallback server-side reexecuta em outro modelo se a segurança recusar.
@@ -202,6 +202,86 @@ async function chamar(client, pedido) {
   return msg;
 }
 
+
+// ---------- SUMÁRIO (sub-tópicos) definido pela IA a partir das questões do Word ----------
+const SISTEMA_SUMARIO = `Você define o SUMÁRIO (os sub-tópicos) de um tópico de apostila da TI TOTAL, curso de preparação para concursos de TI. Você recebe o nome do tópico e TODAS as questões do Word de questões que pertencem a ele (número, identificação, enunciado com alternativas e gabarito).
+
+OBJETIVO
+Organizar os conceitos que as questões realmente cobram em um sumário curto, em ordem didática. Cada item do sumário será depois escrito como uma pequena seção de teoria, e toda questão do Word precisa ter a resposta explicada em algum item.
+
+REGRAS
+- Crie de 4 a 8 itens principais (nível 1). Agrupe conceitos que aparecem associados em editais e questões.
+- Ordem didática, do mais básico ao mais avançado: um item só pode depender de conceitos de itens anteriores. Não antecipe o que ainda não foi apresentado.
+- Se um item principal precisa de detalhamento, use de 2 a 5 sub-itens (nível 2). Nunca use mais de 2 níveis. Item simples fica sem sub-itens.
+- Nomes curtos (2 a 6 palavras), em forma de rótulo (substantivo), sem verbo, sem dois pontos e sem sigla sem explicação.
+- Não crie itens genéricos como "Introdução", "Conceitos gerais", "Considerações finais", "Questões" ou "Resumo".
+- Não misture categorias diferentes no mesmo item.
+- Atribua CADA questão a pelo menos um item folha (item sem sub-itens, ou sub-item) em que o conceito cobrado será explicado. Use só números de questão que existem na entrada. Item com sub-itens pode ficar com "qs" vazio.
+
+FORMATO DA RESPOSTA
+Responda APENAS com JSON válido, sem texto antes ou depois e sem comentários:
+{"itens":[{"nome":"...","qs":[1,5],"subs":[{"nome":"...","qs":[2,3]}]}]}`;
+
+function textoQuestoesSumario(questoes) {
+  return questoes.map((q) => `[Questão ${q.n}] ${q.ref}\n${String(q.texto || '').slice(0, 700)}\nGabarito: ${q.gabarito}`).join('\n\n');
+}
+function montarPedidoSumario(b, questoes) {
+  return `AULA: ${b.aula || ''} — ${b.disciplina || ''}\nTÓPICO: ${b.topico}\nTOTAL DE QUESTÕES DO TÓPICO: ${questoes.length}\n` +
+    (b.orientacoes ? `ORIENTAÇÕES DO PROFESSOR (prioridade):\n${b.orientacoes}\n` : '') +
+    `\nQUESTÕES DO WORD DESTE TÓPICO:\n${textoQuestoesSumario(questoes)}`;
+}
+function extrairJson(texto) {
+  const t = String(texto || '').replace(/^```(?:json)?/i, '').replace(/```$/m, '').trim();
+  const i = t.indexOf('{'), j = t.lastIndexOf('}');
+  if (i < 0 || j <= i) throw new Error('A IA não devolveu um sumário em JSON.');
+  return JSON.parse(t.slice(i, j + 1));
+}
+// limpa e valida a árvore devolvida pela IA
+function limparSumario(js, validos) {
+  const num = (a) => Array.from(new Set((Array.isArray(a) ? a : []).map(Number).filter((n) => validos.has(n))));
+  const nome = (x) => String(x || '').replace(/\s+/g, ' ').replace(/[:;.]+$/, '').trim();
+  const itens = (Array.isArray(js.itens) ? js.itens : []).map((it) => ({
+    nome: nome(it.nome), qs: num(it.qs),
+    subs: (Array.isArray(it.subs) ? it.subs : []).map((s2) => ({ nome: nome(s2.nome), qs: num(s2.qs), subs: [] })).filter((s2) => s2.nome),
+  })).filter((it) => it.nome);
+  if (!itens.length) throw new Error('A IA não devolveu itens no sumário.');
+  return itens.slice(0, 12);
+}
+function folhas(itens) {
+  const out = [];
+  itens.forEach((it) => { if (it.subs.length) it.subs.forEach((s2) => out.push(s2)); else out.push(it); });
+  return out;
+}
+async function sumarioPorIA(client, b, questoes) {
+  const validos = new Set(questoes.map((q) => q.n));
+  let usoE = 0, usoS = 0;
+  const msg = await chamar(client, montarPedidoSumario(b, questoes), SISTEMA_SUMARIO, 4000);
+  usoE += msg.usage.input_tokens; usoS += msg.usage.output_tokens;
+  const texto = msg.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
+  const itens = limparSumario(extrairJson(texto), validos);
+  // questões que a IA deixou de fora: segunda chamada só para distribuí-las
+  const cobertas = new Set(); folhas(itens).forEach((f) => f.qs.forEach((n) => cobertas.add(n)));
+  itens.forEach((it) => it.qs.forEach((n) => cobertas.add(n)));
+  let faltam = questoes.filter((q) => !cobertas.has(q.n));
+  if (faltam.length) {
+    const lista = folhas(itens);
+    const ped = `Itens do sumário (use exatamente estes nomes):\n${lista.map((f, i) => `${i + 1}. ${f.nome}`).join('\n')}\n\nQuestões ainda sem item:\n${textoQuestoesSumario(faltam)}\n\nResponda APENAS com JSON: {"atribuicoes":[{"q":NUMERO,"item":NUMERO_DO_ITEM}]}. Use o número do item da lista acima; cada questão vai no item em que o conceito cobrado é explicado.`;
+    const m2 = await chamar(client, ped, 'Você distribui questões de concurso entre itens de um sumário de apostila de TI, pelo conceito cobrado. Responda só com JSON válido.', 2000);
+    usoE += m2.usage.input_tokens; usoS += m2.usage.output_tokens;
+    try {
+      const r = extrairJson(m2.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n'));
+      (r.atribuicoes || []).forEach((x) => {
+        const f = lista[Number(x.item) - 1]; const q = Number(x.q);
+        if (f && validos.has(q) && !cobertas.has(q)) { f.qs.push(q); cobertas.add(q); }
+      });
+    } catch (e) { /* cai no ajuste abaixo */ }
+    faltam = questoes.filter((q) => !cobertas.has(q.n));
+    if (faltam.length) { const f = lista[lista.length - 1]; faltam.forEach((q) => f.qs.push(q.n)); }
+  }
+  itens.forEach((it) => { it.qs.sort((x, y) => x - y); it.subs.forEach((s2) => s2.qs.sort((x, y) => x - y)); });
+  return { itens, usage: { entrada: usoE, saida: usoS }, forcadas: faltam.length };
+}
+
 module.exports = async (req, res) => {
   if (!isAuthed(req)) return res.status(401).json({ error: 'Não autenticado' });
   if (req.method !== 'POST') return res.status(405).end();
@@ -209,8 +289,17 @@ module.exports = async (req, res) => {
   if (!simular && !process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'ANTHROPIC_API_KEY não configurada no Vercel.' });
   try {
     const b = await readBody(req);
-    if (!b || !b.aulaId || !b.topico || !b.no || !b.no.nome) return res.status(400).json({ error: 'Pedido inválido' });
+    if (!b || !b.aulaId || !b.topico || (b.tipo !== 'sumario' && (!b.no || !b.no.nome))) return res.status(400).json({ error: 'Pedido inválido' });
     const questoes = questoesDoTopico(b.aulaId, b.topico, (b.topicoIdx || 1) - 1, b.aula);
+    if (b.tipo === 'sumario') {
+      if (!questoes.length) return res.status(404).json({ error: 'Não encontrei as questões do Word deste tópico no sistema (entregas/<aula>/questoes.json).' });
+      if (simular) {
+        const ped = montarPedidoSumario(b, questoes);
+        return res.status(200).json({ modelo: MODELO, sistema: SISTEMA_SUMARIO, pedido: ped, caracteres: SISTEMA_SUMARIO.length + ped.length, tokensAprox: Math.round((SISTEMA_SUMARIO.length + ped.length) / 3.6) });
+      }
+      const r = await sumarioPorIA(new Anthropic(), b, questoes);
+      return res.status(200).json(r);
+    }
     const pedido = montarPedido(b, questoes);
     if (simular) {
       // Mostra exatamente o que seria enviado, sem chamar a IA e sem custo.

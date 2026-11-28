@@ -1132,14 +1132,35 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       +'<div class="block-lbl">Pedido deste item</div><pre class="pedido">'+esc(d.pedido)+'</pre><div class="foot"><button class="btn" id="pd-ok">Fechar</button></div>';
     m.querySelector(".mx").onclick=closeModal;m.querySelector("#pd-ok").onclick=closeModal;showModal(m);
   }
+  // sub-tópicos definidos pela IA a partir das questões do Word (quando o tópico não tem sumário)
+  async function sumarioPorIA(a,t,ti){
+    const body={tipo:"sumario",aulaId:a.id,aula:a.titulo,disciplina:a.disciplina||"",topico:t.nome,topicoIdx:ti+1,orientacoes:contextoGeracao(a,t).join("\n")};
+    const r=await fetch("/api/gerar",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d.error||("Erro "+r.status));
+    const mk=function(x){const n=novoNo(x.nome);n.origem="ia";n.estado="aprovado";n.qs=(x.qs||[]).join(", ");n.subs=(x.subs||[]).map(mk);return n;};
+    t.subs=(d.itens||[]).map(mk);t.subStatus="aprovado";
+    const T=t.teoria;T.tokIn=(T.tokIn||0)+((d.usage&&d.usage.entrada)||0);T.tokOut=(T.tokOut||0)+((d.usage&&d.usage.saida)||0);
+    addLog(a,STEPS.find(x=>x.id==="e5"),"Sub-tópicos definidos pela IA: "+t.nome+" ("+contaNos(t.subs)+" itens).");save();
+    return t.subs;
+  }
   async function gerarTopico(a,t,ti,redraw,opt){
     const g=GEN[t.id]=GEN[t.id]||{};if(g.rodando)return;
-    const T=t.teoria;const itens=itensDoTopico(t,ti);
-    g.rodando=true;g.parar=false;g.erro="";g.aviso="";g.total=itens.length;
+    const T=t.teoria;
+    g.rodando=true;g.parar=false;g.erro="";g.aviso="";
     const tx=await carregarTextos(a,t);
     const refazer=!!(opt&&opt.refazer);
     const somente=opt&&opt.somente;
-    g.feitos=(refazer&&!somente)?0:itens.filter(x=>tx[x.id]).length;
+    // sem sumário: a IA define os sub-tópicos primeiro (e refaz abertura e Essencial de Prova para acompanhá-lo)
+    let novoSumario=false;
+    if(!somente&&!(t.subs||[]).length){
+      g.atual="Definindo os sub-tópicos…";redraw();
+      try{await sumarioPorIA(a,t,ti);novoSumario=true;}
+      catch(e){g.erro="Não consegui definir os sub-tópicos: "+e.message;g.rodando=false;g.atual="";redraw();return;}
+    }
+    const itens=itensDoTopico(t,ti);g.total=itens.length;
+    const refaz=(x)=>novoSumario&&(x.tipo==="abertura"||x.tipo==="essencial");
+    g.feitos=(refazer&&!somente)?0:itens.filter(x=>tx[x.id]&&!refaz(x)).length;
     const sumario=itens.filter(x=>x.tipo==="item").map(x=>x.num+" "+x.nome);
     const orient=contextoGeracao(a,t);
     redraw();
@@ -1147,7 +1168,7 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       const it=itens[k];
       if(g.parar)break;
       if(somente&&it.id!==somente)continue;
-      if(!refazer&&tx[it.id])continue;
+      if(!refazer&&tx[it.id]&&!refaz(it))continue;
       g.atual=it.num+" "+it.nome;redraw();
       const body=corpoPedido(a,t,ti,itens,k,tx,sumario,orient,opt);
       try{
@@ -1320,7 +1341,11 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
           const br=el("button","btn ghost sm","↺ Reabrir tópico");br.onclick=()=>{T.status="producao";T.versao++;T.cobertura=false;hist(t,"reaberto","");save();if(!syncDone(tops))draw();};
           card.appendChild(br);box.appendChild(card);return;
         }
-        if(t.subStatus!=="aprovado"){card.appendChild(el("div","small err","⚠ Defina antes os sub-tópicos deste tópico (etapa 1.4.2)."));}
+        if(t.subStatus!=="aprovado"){
+          if(!(t.subs||[]).length){
+            card.appendChild(el("div","small muted","ℹ Este tópico não tem sub-tópicos definidos: ao produzir (ou refazer) o tópico, a IA monta o sumário a partir das questões do Word e escreve todos os itens."));
+          }else card.appendChild(el("div","small err","⚠ Defina antes os sub-tópicos deste tópico (etapa 1.4.2)."));
+        }
         if(st==="aguardando"){
           const b=el("button","btn sm","▶ Iniciar produção deste tópico");
           b.onclick=()=>{T.status="producao";hist(t,"iniciado","");addLog(a,s,"Produção iniciada: "+t.nome);save();if(!syncDone(tops))draw();};
