@@ -941,38 +941,40 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
         Object.keys(FILES).forEach(k=>delete FILES[k]);(d.files||[]).forEach(f=>{(FILES[f.topicoId]=FILES[f.topicoId]||[]).push(f);});}catch(x){}
       draw();
     }
-    function toks(x){return norm(x).replace(/[^a-z0-9]+/g," ").split(" ").filter(w=>w.length>=4);}
-    function acharTopico(nome,tops){
-      const fw=toks(nome.replace(/\.[^.]+$/,""));let best=-1,bs=0;
-      tops.forEach((t,i)=>{const tw=toks(t.nome);let sc=0;tw.forEach(w=>{if(fw.some(f=>f.indexOf(w)>=0||w.indexOf(f)>=0))sc++;});if(sc>bs){bs=sc;best=i;}});
-      return best;
-    }
-    async function enviar(f,t){
-      status="Enviando “"+f.name+"” para o tópico “"+t.nome+"”…";draw();
-      const up=await blobUpload(a,f);
-      const r=await fetch("/api/apoio",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify({aulaId:a.id,topicoId:t.id,nome:f.name,url:up.url})});
+    async function chamarApoio(up,nome,payload){
+      const r=await fetch("/api/apoio",{method:"POST",credentials:"include",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({aulaId:a.id,nome:nome,url:up.url},payload))});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(d.error||("Erro "+r.status));
-      addLog(a,s,"Material de apoio enviado: "+f.name+" → "+t.nome+" ("+d.file.chars.toLocaleString("pt-BR")+" caracteres lidos).");
-      (FILES[t.id]=FILES[t.id]||[]).push(d.file);
+      return d;
+    }
+    function guardarLocal(d){(d.files||[]).forEach(f=>{FILES[f.topicoId]=(FILES[f.topicoId]||[]).filter(y=>!(y.nome===f.nome&&y.secao===f.secao));(FILES[f.topicoId]=FILES[f.topicoId]||[]).push(f);});}
+    // Um arquivo: se for a AULA COMPLETA (com sumário), o servidor acha e recorta a seção de cada tópico; se for de um tópico só, usa o nome do arquivo.
+    async function processar(f,tops,fixo){
+      status="Enviando e lendo “"+f.name+"”…";draw();
+      const up=await blobUpload(a,f);
+      const tp=(fixo?[fixo]:tops).map(t=>({id:t.id,nome:t.nome}));
+      let d=await chamarApoio(up,f.name,fixo?{topicoId:fixo.id,topicoNome:fixo.nome,topicos:tp}:{topicos:tp});
+      if(d.precisaTopico){
+        const ans=prompt("Não reconheci o tópico de “"+f.name+"”. Em qual tópico colocar?\n"+tops.map((x,k)=>(k+1)+". "+x.nome).join("\n")+"\n\nDigite o número (ou deixe em branco para pular):");
+        const n=parseInt(ans,10);
+        if(!(n>=1&&n<=tops.length))return {nome:f.name,pulado:true};
+        d=await chamarApoio(up,f.name,{topicoId:tops[n-1].id,topicoNome:tops[n-1].nome,topicos:[{id:tops[n-1].id,nome:tops[n-1].nome}]});
+      }
+      guardarLocal(d);
+      (d.files||[]).forEach(x=>{const t=tops.find(y=>y.id===x.topicoId);addLog(a,s,"Material de apoio: "+f.name+(x.secao?" — seção "+x.secao:"")+" → "+(t?t.nome:"")+" ("+x.chars.toLocaleString("pt-BR")+" caracteres).");});
+      return {nome:f.name,estrutura:!!d.estrutura,n:(d.files||[]).length,semSecao:d.semSecao||[],secoes:d.secoesNoArquivo||0};
     }
     async function enviarVarios(files,tops,fixo){
-      let ok=0;const falhas=[];
+      const msgs=[];
       for(const f of files){
-        let t=fixo;
-        if(!t){
-          const i=acharTopico(f.name,tops);
-          if(i>=0)t=tops[i];
-          else{
-            const ans=prompt("Em qual tópico colocar “"+f.name+"”?\n"+tops.map((x,k)=>(k+1)+". "+x.nome).join("\n")+"\n\nDigite o número (ou deixe em branco para pular):");
-            const n=parseInt(ans,10);if(n>=1&&n<=tops.length)t=tops[n-1];
-          }
-        }
-        if(!t){falhas.push(f.name+" (sem tópico)");continue;}
-        try{await enviar(f,t);ok++;}catch(err){falhas.push(f.name+" — "+err.message);}
+        try{
+          const r=await processar(f,tops,fixo);
+          if(r.pulado)msgs.push("⚠ “"+r.nome+"”: sem tópico, não guardado.");
+          else if(r.estrutura)msgs.push("✓ “"+r.nome+"” reconhecida como aula completa ("+r.secoes+" seções): "+r.n+" tópico(s) com a seção encontrada"+(r.semSecao.length?"; ⚠ sem seção para: "+r.semSecao.join(", "):"")+".");
+          else msgs.push("✓ “"+r.nome+"” guardado.");
+        }catch(err){msgs.push("⚠ “"+f.name+"”: "+err.message);}
       }
-      status=(ok?"✓ "+ok+" arquivo(s) lido(s) e guardado(s). ":"")+(falhas.length?"⚠ Não enviado: "+falhas.join(" | "):"");
-      draw();
+      status=msgs.join("\n");draw();
     }
     function draw(){
       const tops=topicosOf(a);box.innerHTML="";
@@ -984,16 +986,16 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       const bu=el("button","btn sm","⬆ Subir material (vários de uma vez)");
       bu.onclick=()=>fi.click();
       fi.onchange=()=>{const fs=Array.from(fi.files||[]);fi.value="";if(fs.length)enviarVarios(fs,tops,null);};
-      row.appendChild(bu);row.appendChild(fi);row.appendChild(el("span","small muted"," O tópico é reconhecido pelo nome do arquivo (ex.: “…Assinatura_Digital.pdf”); se não reconhecer, o sistema pergunta."));
+      row.appendChild(bu);row.appendChild(fi);row.appendChild(el("span","small muted"," Pode ser o arquivo da <b>aula completa</b> (o sistema acha a seção de cada tópico pelo sumário) ou o de um tópico só (reconhecido pelo nome do arquivo)."));
       box.appendChild(row);
-      if(status)box.appendChild(el("div","tnote",esc(status)));
+      if(status)box.appendChild(el("div","tnote",esc(status).replace(/\n/g,"<br>")));
       tops.forEach((t,ti)=>{
         const card=el("div","tcard");
         card.appendChild(el("div","tcard-h","<b>Tópico "+(ti+1)+" — "+esc(t.nome)+"</b>"));
         const lst=FILES[t.id]||[];
         if(!lst.length)card.appendChild(el("div","small muted","Sem material de apoio (a IA usa só as questões do Word)."));
         lst.forEach(f=>{
-          const d=el("div","apf");d.innerHTML="📄 <span>"+esc(f.nome)+'</span> <span class="small muted">('+f.chars.toLocaleString("pt-BR")+" caracteres lidos)</span>";
+          const d=el("div","apf");d.innerHTML="📄 <span>"+esc(f.nome)+'</span>'+(f.secao?' <span class="small">→ seção <b>'+esc(f.secao)+"</b></span>":"")+' <span class="small muted">('+f.chars.toLocaleString("pt-BR")+" caracteres lidos)</span>";
           const x=el("span","x","✕");x.title="Remover";
           x.onclick=async()=>{if(!confirm("Remover “"+f.nome+"” do material de apoio?"))return;
             await fetch("/api/apoio?aula="+encodeURIComponent(a.id)+"&id="+encodeURIComponent(f.id),{method:"DELETE",credentials:"include"});
