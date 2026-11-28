@@ -1,0 +1,1226 @@
+{
+ "aulas": {
+  "si03": [
+   {
+    "topico": "Criptografia",
+    "questoes": [
+     {
+      "n": 1,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – TNS (SEMA AM))",
+      "gabarito": "Letra A",
+      "texto": "Considere um sistema de troca segura de informações em que um usuário utiliza a chave pública do destinatário para cifrar uma mensagem enviada pela rede.\nNesse modelo de criptografia,\na) a confidencialidade é garantida porque apenas o destinatário possui a chave privada correspondente.\nb) o mesmo par de chaves é utilizado para cifrar grandes volumes de dados.\nc) a necessidade de algoritmos simétricos é eliminada.\nd) a chave pública deve ser mantida em sigilo absoluto.\ne) a integridade da mensagem é assegurada automaticamente pela criptografia."
+     },
+     {
+      "n": 2,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Certo",
+      "texto": "Acerca dos fundamentos de confidencialidade e de não repúdio, julgue o item a seguir.\nA criptografia simétrica, apesar de garantir a confidencialidade com chave secreta, não garante o não repúdio."
+     },
+     {
+      "n": 3,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Errado",
+      "texto": "Acerca dos fundamentos de confidencialidade e de não repúdio, julgue o item a seguir.\nA criptografia assimétrica garante que a chave pública e a chave privada sejam matematicamente sequenciais em termos de números fatorados."
+     },
+     {
+      "n": 4,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Certo",
+      "texto": "Acerca de segurança física e lógica, criptografia e antivírus, julgue o item a seguir.\nEm um ambiente corporativo, a utilização de criptografia simétrica em modos de operação com autenticação associada confere confidencialidade e integridade aos dados protegidos."
+     },
+     {
+      "n": 5,
+      "ref": "(CEBRASPE – 2026 – UDESC – TUD (UDESC))",
+      "gabarito": "Errado",
+      "texto": "Acerca de criptografia, tecnologias de segurança, assinatura e certificação digital, julgue o item subsequente.\nEm sistemas que utilizam criptografia simétrica para a proteção de dados em repouso, a confidencialidade e a integridade dos dados armazenados são propriedades inerentes à resistência criptoanalítica da cifra empregada e ao uso de chaves longas."
+     },
+     {
+      "n": 6,
+      "ref": "(CEBRASPE – 2026 – INFRA S.A. – Analista (INFRA S.A.))",
+      "gabarito": "Errado",
+      "texto": "No que se refere a operações lógicas e propriedades de segurança ligadas a criptografia simétrica e assimétrica, julgue o item a seguir.\nEm criptografia assimétrica, o tamanho da chave privada e o tamanho da chave pública são indiferentes para a segurança do algoritmo."
+     },
+     {
+      "n": 7,
+      "ref": "(CEBRASPE – 2026 – AgSUS – AProj (AgSUS))",
+      "gabarito": "Errado",
+      "texto": "A respeito de segurança da informação, julgue o item a seguir.\nO uso de criptografia simétrica, como o AES, é tecnicamente superior ao da assimétrica em todos os cenários, pois dispensa a infraestrutura de chaves públicas para a troca de segredos."
+     },
+     {
+      "n": 8,
+      "ref": "(CEBRASPE – 2026 – TCE RN – Ana Adm (TCE RN))",
+      "gabarito": "Certo",
+      "texto": "A respeito da criptografia e da proteção de dados, julgue o item a seguir.\nSistemas criptográficos simétricos utilizam a mesma chave para cifrar e decifrar dados, sendo, em geral, mais eficientes em desempenho que os sistemas criptográficos assimétricos."
+     },
+     {
+      "n": 9,
+      "ref": "(CEBRASPE – 2026 – TCE RN – Ana Adm (TCE RN))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item seguinte, a respeito da arquitetura de gerenciamento MIB, redes sem fio, ataques do tipo spoofing, conceito de criptografia, gestão de memória em sistemas operacionais e serviço de diretório LDAP.\nDe acordo com o princípio de Kerckhoffs, a segurança de um sistema criptográfico moderno reside no segredo absoluto do algoritmo utilizado, devendo este ser mantido oculto do público e de especialistas para se evitarem ataques."
+     },
+     {
+      "n": 10,
+      "ref": "(CEBRASPE – 2026 – TCE RN – AudCE (TCE RN))",
+      "gabarito": "Errado",
+      "texto": "Acerca de fundamentos de Linux, de criptografia, de noções de roteamento e switching e de segurança em redes de computadores e dispositivos de proteção, julgue o item a seguir.\nPara assegurar a confidencialidade de um documento por meio de criptografia assimétrica, o remetente deve cifrar a mensagem utilizando sua própria chave privada."
+     },
+     {
+      "n": 11,
+      "ref": "(CEBRASPE – 2026 – TCE RN – AudCE (TCE RN))",
+      "gabarito": "Errado",
+      "texto": "Com relação a sistemas criptográficos simétricos e assimétricos, julgue o item subsecutivo.\nO compartilhamento prévio de chaves secretas entre as partes que desejam se comunicar não é necessário em criptografias simétricas."
+     },
+     {
+      "n": 12,
+      "ref": "(CEBRASPE – 2026 – TCE RN – AudCE (TCE RN))",
+      "gabarito": "Certo",
+      "texto": "Com relação a sistemas criptográficos simétricos e assimétricos, julgue o item subsecutivo.\nNa criptografia assimétrica, para garantir a confidencialidade de uma mensagem, o remetente deve utilizar a chave pública do destinatário para cifrar os dados, permitindo, dessa maneira, que apenas a chave privada correspondente seja capaz de realizar a decifração."
+     },
+     {
+      "n": 13,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – AA (SEMA AM))",
+      "gabarito": "Letra A",
+      "texto": "Na criptografia de chave pública, as entidades utilizam pares de chaves matematicamente relacionados. Para que um remetente consiga enviar uma mensagem cifrada garantindo que apenas o destinatário pretendido possa realizar a leitura do conteúdo original, o remetente deve realizar a cifragem utilizando a chave\na) pública do destinatário.\nb) privada do destinatário.\nc) pública do remetente.\nd) privada do remetente.\ne) simétrica de sessão."
+     },
+     {
+      "n": 14,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – TNS (SEMA AM))",
+      "gabarito": "Letra D",
+      "texto": "Considere que, para a transmissão de grandes volumes de dados sensíveis entre servidores de um tribunal, tenha-se optado por utilizar um algoritmo criptográfico que oferecesse alta eficiência computacional e baixo custo de processamento.\nNessa situação, o tipo de criptografia mais adequado para atender à finalidade pretendida é a\na) esteganografia, que oculta a existência da informação.\nb) assinatura digital, que protege o conteúdo contra acesso indevido.\nc) função de hash criptográfica, que assegura confidencialidade dos dados.\nd) criptografia simétrica, em razão do uso de uma única chave compartilhada.\ne) criptografia assimétrica, devido à inexistência de chaves secretas."
+     },
+     {
+      "n": 15,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Errado",
+      "texto": "No que se refere a criptografia, a proteção de dados em trânsito e em repouso, a sistemas criptográficos e aos principais protocolos em criptografia, bem como a assinatura e certificação digital, julgue o item a seguir.\nA proteção de dados em repouso, comumente implementada em volumes de armazenamento e bancos de dados institucionais, se limita a mitigar os riscos associados ao acesso físico não autorizado aos ativos de hardware, tornando as informações incompreensíveis caso os discos rígidos sejam extraídos ou descartados de forma incorreta."
+     },
+     {
+      "n": 16,
+      "ref": "(CEBRASPE – 2026 – UNEAL – AAD (UNEAL))",
+      "gabarito": "Errado",
+      "texto": "No que se refere a prevenção e combate a ataques a redes de computadores, a sistemas criptográficos simétricos, a antispam e a firewalls, julgue o item a seguir.\nO emprego de algoritmos robustos de criptografia simétrica dispensa mecanismos de distribuição segura de chaves, pois a segurança das chaves decorre do próprio processo de cifragem dos dados."
+     },
+     {
+      "n": 17,
+      "ref": "(CEBRASPE – 2026 – Pref Porto Velho – Assi (Pref Porto Velho))",
+      "gabarito": "Letra A",
+      "texto": "Acerca de criptografia, assinale a opção correta.\na) Em sistemas híbridos, a criptografia assimétrica serve para proteger a chave de sessão, enquanto a criptografia simétrica é utilizada para cifrar os dados trafegados, por ter maior eficiência operacional.\nb) Em protocolos criptográficos modernos, a cifra assimétrica costuma proteger diretamente os dados da sessão, cabendo à criptografia simétrica função acessória de autenticação.\nc) Quando realizada com chave privada, a assinatura digital de uma mensagem assegura simultaneamente o sigilo do conteúdo, a integridade e o não repúdio, dispensando cifragem adicional.\nd) Em criptografia simétrica, o compartilhamento prévio da mesma chave entre emissor e receptor torna secundária a adoção de mecanismos específicos para sua distribuição segura.\ne) Em protocolos criptográficos de chave pública, a robustez do algoritmo tende a prevalecer sobre procedimentos de gestão do ciclo de vida das chaves."
+     },
+     {
+      "n": 18,
+      "ref": "(CEBRASPE – 2026 – UDESC – TUD (UDESC))",
+      "gabarito": "Errado",
+      "texto": "Entre os diversos algoritmos de criptografia assimétrica, há o RSA. Considerando as características do RSA, julgue o item a seguir.\nO processo de exponenciação exigido pelo RSA pode ser ignorado do ponto de vista de uma implementação prática, pois o tempo para executar suas operações é irrelevante matematicamente."
+     },
+     {
+      "n": 19,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Errado",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nOs sistemas de criptografia assimétrica utilizam uma chave compartilhada entre o emissor e o receptor dos dados, sendo indicados para ambientes de baixo nível de segurança."
+     },
+     {
+      "n": 20,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Certo",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nEm sistemas de criptografia, uma chave pública é gerada a partir da chave privada do seu emissor e, após isso, pode ser distribuída livremente."
+     },
+     {
+      "n": 21,
+      "ref": "(CEBRASPE – 2025 – TRT 10 – AJ TRT10)",
+      "gabarito": "Certo",
+      "texto": "Julgue o item subsecutivo, a respeito de técnicas e ferramentas de análise de segurança das aplicações, criptografia e infraestrutura de chaves públicas.\nA combinação de criptografia simétrica, para cifragem eficiente de dados, e de criptografia assimétrica, para troca segura de chaves, juntamente com assinaturas digitais e funções de hash para garantir a integridade e autenticidade das informações, é uma prática comum em protocolos criptográficos."
+     },
+     {
+      "n": 22,
+      "ref": "(CEBRASPE – 2025 – AEB – Tecno (AEB))",
+      "gabarito": "Letra A",
+      "texto": "Assinale a opção em que está apresentado corretamente o tipo de cifra de chave simétrica no qual os dígitos de texto simples são combinados com um fluxo de dígitos cifrados pseudoaleatórios.\na) cifra de fluxo\nb) one time pad\nc) chave pública\nd) curva elíptica\ne) digestor de mensagem"
+     },
+     {
+      "n": 23,
+      "ref": "(CEBRASPE – 2025 – MPE CE – Ana Min (MPE CE))",
+      "gabarito": "Errado",
+      "texto": "Acerca de segurança da informação, segurança de datacenter, segurança de dispositivos e disponibilidade, julgue o item a seguir.\nUm ataque de dicionário é comumente empregado contra criptografias que utilizam chaves longas e complexas."
+     },
+     {
+      "n": 24,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Ana (EMBRAPA))",
+      "gabarito": "Certo",
+      "texto": "Acerca de segurança da informação e de sistemas de informação, julgue o item a seguir.\nA criptografia de ponta a ponta garante que os dados transmitidos entre duas partes sejam mantidos confidenciais e não possam ser acessados por terceiros interceptores, independentemente do canal de comunicação utilizado."
+     },
+     {
+      "n": 25,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Ana (EMBRAPA))",
+      "gabarito": "Errado",
+      "texto": "Acerca de segurança da informação, sistemas de informação e serviços de TI, julgue o item a seguir.\nO uso de criptografia simétrica é sempre preferível ao uso de criptografia assimétrica, pois oferece maior segurança e desempenho."
+     },
+     {
+      "n": 26,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Ana (EMBRAPA))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, referente a práticas de segurança de software contra ameaças cibernéticas e vulnerabilidades.\nA criptografia simétrica é mais segura que a criptografia assimétrica, pois nela são utilizadas duas chaves distintas para criptografar e descriptografar os dados."
+     },
+     {
+      "n": 27,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Pesq (EMBRAPA))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, relativo ao uso de criptografia e suas características.\nEm criptografia simétrica, uma das características mais importantes é o tamanho variável de um bloco de bites. Além disso, a chave secreta sempre é mudada a cada mensagem enviada em um sistema de comunicação cifrado."
+     },
+     {
+      "n": 28,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Pesq (EMBRAPA))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item a seguir, relativo ao uso de criptografia e suas características.\nEm criptografia assimétrica, para garantir confidencialidade, a chave pública do destinatário deve ser utilizada para cifrar uma mensagem."
+     },
+     {
+      "n": 29,
+      "ref": "(CEBRASPE – 2025 – STM – AJ (STM))",
+      "gabarito": "Errado",
+      "texto": "Certa empresa brasileira de médio porte, que desenvolve soluções de software para o setor financeiro e armazena informações sensíveis de clientes, como dados bancários, documentos pessoais e credenciais de acesso, iniciou um processo de adequação à norma ISO/IEC 27001:2022, implementando um sistema de gestão da segurança da informação (SGSI). A equipe de segurança da empresa criou políticas para garantir confidencialidade, integridade, disponibilidade e autenticidade das informações e adotou criptografia assimétrica, controle de acesso baseado em função, eo NIST Cybersecurity Framework para resposta a incidentes. Foram identificadas vulnerabilidades de injeção SQL e a empresa sofreu um ataque DDoS que afetou a disponibilidade do sistema.\nCom base na situação precedente, julgue o item a seguir.\nO uso de criptografia assimétrica pela empresa em apreço permite que um sistema envie dados criptografados por meio da chave privada e os decifre com a mesma chave."
+     },
+     {
+      "n": 30,
+      "ref": "(CEBRASPE – 2025 – STM – AJ (STM))",
+      "gabarito": "Certo",
+      "texto": "Julgue o próximo item, a respeito de princípios de segurança da informação e de criptografia.\nUma cifra de fluxo é um tipo de criptografia simétrica por meio da qual o texto simples pode ser criptografado bit a bit ou byte a byte."
+     },
+     {
+      "n": 31,
+      "ref": "(CEBRASPE – 2025 – STM – AJ (STM))",
+      "gabarito": "Errado",
+      "texto": "Julgue o próximo item, a respeito de princípios de segurança da informação e de criptografia.\nPor padrão, em criptografia assimétrica, a chave pública é utilizada para cifrar uma mensagem sempre que se deseja preservar a integridade da informação."
+     },
+     {
+      "n": 32,
+      "ref": "(CEBRASPE – 2025 – CAESB – Ana SN (CAESB))",
+      "gabarito": "Letra B",
+      "texto": "Com relação à criptografia, julgue os itens subsequentes.\nI O princípio básico da disponibilidade só é implementado com uso da criptografia.\nII O tipo de criptografia baseada em sigilo da chave se divide em sistemas criptográficos simétricos (de chave privada) e sistemas criptográficos assimétricos (de chave pública).\nIII A principal vantagem do algoritmo de chave pública, em comparação ao algoritmo de chave privada, é a maior velocidade no processo criptográfico, em razão do menor tamanho das chaves.\nAssinale a opção correta.\na) Apenas o item I está certo.\nb) Apenas o item II está certo.\nc) Apenas os itens I e III estão certos.\nd) Apenas os itens II e III estão certos.\ne) Todos os itens estão certos."
+     },
+     {
+      "n": 33,
+      "ref": "(CEBRASPE – 2025 – CAESB – Tec SS (CAESB))",
+      "gabarito": "Letra C",
+      "texto": "As substituições e transformações que um algoritmo de criptografia simétrica realizará sobre determinado texto plano dependem, essencialmente,\na) do texto cifrado.\nb) do algoritmo de decriptação.\nc) da chave secreta.\nd) do processador criptográfico em uso.\ne) da estrutura de dados."
+     },
+     {
+      "n": 34,
+      "ref": "(CEBRASPE – 2025 – CAESB – Tec SS (CAESB))",
+      "gabarito": "Letra D",
+      "texto": "A criptografia de chaves públicas estabelece-se por meio de\na) chaves simétricas.\nb) substituições.\nc) permutações.\nd) funções matemáticas.\ne) cifras de blocos."
+     },
+     {
+      "n": 35,
+      "ref": "(CEBRASPE – 2025 – FUB – Tecno (FUB))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, a respeito de criptografia, firewall, modelos de referência OSI e TCP e topologia e arquitetura.\nEm criptografia, redundância consiste na tomada de medidas que assegurem que cada mensagem recebida possa ser confirmada como uma mensagem atual, isto é, enviada muito recentemente."
+     },
+     {
+      "n": 36,
+      "ref": "(CEBRASPE – 2025 – TJ PA – AJ (TJ PA))",
+      "gabarito": "Errado",
+      "texto": "A respeito de criptografia, do clean code e das técnicas de refactoring, julgue o item seguinte.\nConsidere que um tribunal necessite transmitir dados de processos sensíveis para outras varas remotas, mas esteja enfrentando restrições de largura de banda e requisitos de baixa latência. Considere, ainda, que, a fim de proteger os dados, a equipe pretenda usar criptografia simétrica de fluxo, sem impactar o desempenho da transmissão. Nessa situação, para máxima segurança, será necessário gerar uma nova chave simétrica para cada pacote de dados, que deverá ser enviada junto com o pacote criptografado."
+     },
+     {
+      "n": 37,
+      "ref": "(CEBRASPE – 2025 – TCE MS – AECE (TCE MS))",
+      "gabarito": "Letra C",
+      "texto": "Assinale a opção correta no que se refere aos sistemas de criptografia simétricos e assimétricos.\na) Criptografia assimétrica não oferece segurança para assinaturas digitais.\nb) Em sistemas simétricos, são usadas duas chaves diferentes: uma para criptografia e outra para descriptografia.\nc) Nos sistemas simétricos, é usada a mesma chave para criptografia e descriptografia, ao passo que, nos assimétricos, são utilizadas uma chave pública para criptografia e uma chave privada para descriptografia.\nd) Criptografia simétrica não exige troca de chaves entre remetente e destinatário.\ne) O tempo de processamento nos sistemas assimétricos é menor que nos simétricos."
+     },
+     {
+      "n": 38,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Certo",
+      "texto": "No que se refere a segurança de aplicativos web, prevenção e combate a ataques a redes de computadores e sistemas criptográficos, julgue o item a seguir.\nEm um sistema de comunicação em rede, a criptografia assimétrica, como o RSA, pode ser usada para proteger o processo de troca de uma chave secreta entre duas partes; após o compartilhamento seguro dessa chave, um algoritmo de criptografia simétrica, como o AES, pode ser utilizado para proteger a transmissão de grandes volumes de dados, devido à sua maior eficiência em comparação aos algoritmos assimétricos para esse tipo de tarefa."
+     },
+     {
+      "n": 39,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Certo",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nNos algoritmos de criptografia DES e IDEA, a chave utilizada para cifrar dados é a mesma utilizada para decifrá-los, e deve ser conhecida pelo remetente e pelo destinatário da informação."
+     },
+     {
+      "n": 40,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Errado",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nQuando uma chave privada é exposta indevidamente, ela pode ser revogada, mas os dados criptografados anteriormente continuam acessíveis e certificados para os detentores da chave pública equivalente."
+     },
+     {
+      "n": 41,
+      "ref": "(CEBRASPE – 2025 – BDMG – Ana Desen (BDMG))",
+      "gabarito": "Errado",
+      "texto": "No que se refere às caraterísticas e técnicas de criptografia simétrica e assimétrica, julgue o item que se segue.\nDe maneira geral, chaves de algoritmos simétricos devem seguir uma propriedade de aleatoriedade com um vetor deinicialização que é conhecido pelo destino da comunicação."
+     },
+     {
+      "n": 42,
+      "ref": "(CEBRASPE – 2025 – BANRISUL – Tec TI (BANRISUL))",
+      "gabarito": "Letra E",
+      "texto": "A respeito de algoritmos de criptografia simétrica e criptografia assimétrica, assinale a opção correta.\na) Uma das principais vantagens dos algoritmos assimétricos, como RSA e ECC, é o desempenho de processamento superior em relação aos algoritmos simétricos para cifragem de grandes volumes de dados.\nb) O AES (Advanced Encryption Standard) é considerado um algoritmo de chave pública por utilizar blocos de 128 bits e chaves de até 256 bits.\nc) Os algoritmos de criptografia assimétrica, por utilizarem pares de chaves distintas, são menos suscetíveis a ataques de força bruta que os de criptografia simétrica, independentemente do tamanho da chave.\nd) Algoritmos de criptografia simétrica, como DES e 3DES, baseiam-se em aritmética de curvas elípticas para garantirem segurança contra fatoração de inteiros em larga escala.\ne) O algoritmo RSA permite tanto a confidencialidade quanto a autenticação de mensagens, podendo ser usado para criptografar dados e assinar digitalmente documentos"
+     },
+     {
+      "n": 43,
+      "ref": "(CEBRASPE – 2024 – CNPq – Ana CT I (CNPq))",
+      "gabarito": "Errado",
+      "texto": "Julgue o próximo item, relativo a criptografia, assinatura digital, sistemas operacionais e LDAP.\nNos sistemas criptográficos, o princípio da substituição, que se constitui em um dos modos como o texto claro processado, caracteriza-se por fazer que os elementos do texto claro sejam reorganizados."
+     },
+     {
+      "n": 44,
+      "ref": "(CEBRASPE – 2024 – CAU BR – Ana (CAU BR))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item a seguir, a respeito de segurança, criptografia e automação.\nA criptografia de chave assimétrica utiliza duas chaves, privada e pública; ambas podem ser usadas para cifrar uma mensagem."
+     },
+     {
+      "n": 45,
+      "ref": "(CEBRASPE – 2024 – CAU BR – Ana (CAU BR))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item subsequente, relativo a sistemas criptográficos simétricos.\nA segurança em sistemas criptográficos simétricos independe do tamanho da chave."
+     },
+     {
+      "n": 46,
+      "ref": "(CEBRASPE – 2024 – CAU BR – Ana (CAU BR))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item subsequente, relativo a sistemas criptográficos simétricos.\nOs sistemas criptográficos simétricos também são chamados de sistema de segredo compartilhado, seja entre duas ou mais partes, visto que o segredo compartilhado pode ser utilizado para manter uma informação confidencial entre as partes na comunicação."
+     },
+     {
+      "n": 47,
+      "ref": "(CEBRASPE – 2024 – INPI – APGIPI (INPI))",
+      "gabarito": "Certo",
+      "texto": "A respeito de criptografia, julgue o item seguinte.\nUm dos exemplos de criptografia assimétrica é a de chave pública, baseada em funções matemáticas e não em funções de substituição e permutação."
+     },
+     {
+      "n": 48,
+      "ref": "(CEBRASPE – 2024 – INPI – APGIPI (INPI))",
+      "gabarito": "Errado",
+      "texto": "A respeito de criptografia, julgue o item seguinte.\nA autenticidade de sistemas criptográficos garante que o conteúdo de uma mensagem não foi alterado."
+     },
+     {
+      "n": 49,
+      "ref": "(CEBRASPE – 2024 – INPI – APGIPI (INPI))",
+      "gabarito": "Errado",
+      "texto": "A respeito de criptografia, julgue o item seguinte.\nNa criptografia simétrica, é possível obter o texto aberto a partir do texto cifrado quando se conhece qual é o algoritmo de encriptação, sem necessidade de se conhecer a chave secreta."
+     },
+     {
+      "n": 50,
+      "ref": "(CEBRASPE – 2024 – CTI – Tecno Jr (CTI))",
+      "gabarito": "Errado",
+      "texto": "Julgue o próximo item, a respeito da gestão de segurança da informação.\nAs organizações devem, obrigatoriamente, implementar recursos criptográficos para proteger dados pessoais em todos os sistemas."
+     },
+     {
+      "n": 51,
+      "ref": "(CEBRASPE – 2024 – MPE TO – Ana Min (MPE TO))",
+      "gabarito": "Certo",
+      "texto": "Julgue o próximo item, a respeito de ataques, malwares, criptografia e certificação digital.\nNa criptografia simétrica, o texto cifrado resultante depende diretamente da chave secreta e do texto inteligível, usados como entrada para o algoritmo de criptografia."
+     },
+     {
+      "n": 52,
+      "ref": "(CEBRASPE – 2024 – MPE TO – Tec Min (MPE TO))",
+      "gabarito": "Certo",
+      "texto": "Com relação a procedimentos de segurança, julgue o item seguinte.\nAinda que muito eficiente, o uso de criptografia é insuficiente para garantir a segurança das informações em determinado computador."
+     },
+     {
+      "n": 53,
+      "ref": "(CEBRASPE – 2024 – MPE TO – Tec Min (MPE TO))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item subsequente, relativo a conceitos, serviços e tecnologias relacionados a Internet e correio eletrônico, a spyware e criptografia.\nO uso de criptografia end-to-end busca garantir que somente o emissor e o receptor da mensagem consigam acessar o seu conteúdo."
+     },
+     {
+      "n": 54,
+      "ref": "(FCC – 2025 – TRT 6 – AJ TRT6)",
+      "gabarito": "Letra D",
+      "texto": "Uma Analista de nome Maria Cecilia criptografa uma mensagem com sua chave privada e envia pela internet para João Miguel, que recebe a mensagem e a descriptografa com a chave pública de Maria Cecília para ler a mensagem. O uso da criptografia nesse caso está garantindo o princípio da\na) integridade.\nb) confidencialidade.\nc) confiabilidade.\nd) autenticidade.\ne) disponibilidade."
+     },
+     {
+      "n": 55,
+      "ref": "(FCC – 2025 – TRT 1 – TJ TRT1)",
+      "gabarito": "Letra A",
+      "texto": "Paulo deseja enviar uma mensagem confidencial para Ana. Para garantir confidencialidade, Paulo deverá criptografar a mensagem com\na) a chave pública de Ana.\nb) a chave privada de Ana.\nc) sua assinatura digital.\nd) sua chave privada.\ne) sua chave pública."
+     },
+     {
+      "n": 56,
+      "ref": "(FCC – 2025 – TRF 4 – AJ TRF4)",
+      "gabarito": "Letra E",
+      "texto": "Uma Analista está implementando um sistema seguro de troca de mensagens via HTTPS e tem dúvidas sobre os conceitos de criptografia e a infraestrutura de chaves públicas (PKI). Ao discutir com outro analista, um deles esclareceu adequadamente que\na) a PKI elimina a necessidade de criptografia simétrica, uma vez que as chaves públicas da criptografia assimétrica são suficientes para proteger toda a comunicação com desempenho ideal.\nb) a criptografia assimétrica, exemplo RSA, é usada para cifrar toda a comunicação diretamente, pois é mais rápida que a simétrica, enquanto os certificados digitais servem para autenticar o cliente.\nc) certificados digitais dispensam o uso de criptografia assimétrica, pois já incluem chaves simétricas pré-compartilhadas, reduzindo a complexidade da PKI.\nd) tanto a criptografia simétrica quanto a assimétrica são usadas para autenticação, enquanto os certificados digitais garantem a confidencialidade através da PKI.\ne) a criptografia simétrica é utilizada para cifrar o conteúdo da mensagem; a criptografia assimétrica é utilizada para criar a chave simétrica de forma segura; e os certificados digitais validam a identidade do servidor por meio de uma Autoridade Certificadora (AC)."
+     },
+     {
+      "n": 57,
+      "ref": "(FCC – 2025 – SEFAZ PI – ATE (SEFAZ PI))",
+      "gabarito": "Letra D",
+      "texto": "Uma organização desenvolveu um novo sistema para armazenar e transferir dados sensíveis entre unidades operacionais em diferentes localidades. Como parte da estratégia de segurança da informação, um integrante da equipe optou por implementar criptografia tradicional de dados em trânsito e em repouso, sem mecanismos adicionais de autenticação ou verificação, alegando que essa medida seria suficiente para garantir a integridade dos dados durante toda a operação. Nesse caso, é tecnicamente correto afirmar que a criptografia\na) substitui a necessidade de autenticação, pois impede o acesso não autorizado aos dados.\nb) de dados é suficiente para atender aos princípios de confidencialidade, integridade e disponibilidade ao mesmo tempo.\nc) em repouso elimina a necessidade de controle de acesso, já que os dados estão protegidos contra qualquer uso indevido.\nd) garante apenas a confidencialidade dos dados, sendo insuficiente, por si só, para garantir sua integridade.\ne) em trânsito impede que os dados sejam interceptados e alterados, garantindo também a disponibilidade do sistema."
+     },
+     {
+      "n": 58,
+      "ref": "(FGV – 2026 – AMAZUL – EDTND (AMAZUL))",
+      "gabarito": "Letra A",
+      "texto": "Uma empresa precisa implementar um mecanismo de criptografia para proteger a comunicação entre seus servidores e clientes web. O requisito é que a chave de criptografia possa ser compartilhada publicamente sem comprometer a segurança da comunicação.\nO tipo de criptografia que atende a esse requisito é a\na) criptografia assimétrica.\nb) criptografia simétrica.\nc) função hash.\nd) cifra de César.\ne) Esteganografia."
+     },
+     {
+      "n": 59,
+      "ref": "(FGV – 2026 – AMAZUL – TDTND)",
+      "gabarito": "Letra E",
+      "texto": "Nos sistemas criptográficos, os algoritmos podem ser classificados, entre outros critérios, pelo número de chaves utilizadas nos processos de cifração e decifração.\nCom relação aos tipos de criptografia, aquela que se caracteriza pelo uso de uma mesma chave para cifrar (criptografar) e decifrar (decriptar) a mensagem é conhecida como criptografia\na) assimétrica.\nb) assinatura digital.\nc) de curvas elípticas (ECC).\nd) envelope digital.\ne) simétrica."
+     },
+     {
+      "n": 60,
+      "ref": "(FGV – 2026 – TJ RJ – AJ (TJ RJ))",
+      "gabarito": "Letra E",
+      "texto": "O sistema de processo judicial eletrônico utilizado pelo Tribunal de Justiça do Estado X oferece uma série de funcionalidades que tornam o andamento processual mais ágil, seguro e transparente. A área de segurança da informação do tribunal identificou uma tentativa de acesso aos dados sigilosos do sistema. O atacante utilizou credenciais falsas de um funcionário do tribunal e conseguiu capturar alguns pacotes de dados. Após analisar o ataque, o gestor de segurança da informação garantiu que o atacante não conseguiu ler os dados capturados.\nNo cenário descrito, a criptografia:\na) eliminou a necessidade de autenticação;\nb) tornou impossível qualquer fase do ataque;\nc) protegeu a identidade do funcionário do tribunal;\nd) identificou que as credenciais de acesso eram falsas;\ne) impediu que o atacante acessasse o conteúdo dos pacotes."
+     },
+     {
+      "n": 61,
+      "ref": "(FGV – 2026 – TJ RJ – AJ (TJ RJ))",
+      "gabarito": "Letra C",
+      "texto": "O Sistema Eletrônico de Execução Unificado (SEEU) é a ferramenta que centraliza e uniformiza a gestão de processos de execução penal em todo o país.\nO Sistema permite um trâmite processual mais eficiente e proporciona a gestão confiável dos dados da população carcerária do Brasil.\nPara estabelecer conexão com o sistema, o advogado pode utilizar seu certificado digital da Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil) ou efetuar seu login utilizando sua conta de acesso à plataforma Gov.br.\nNo cenário descrito, a criptografia assimétrica:\na) requer que a chave privada seja divulgada publicamente;\nb) emprega a mesma chave privada para cifrar e decifrar as informações;\nc) pode ser usada para assegurar a confidencialidade, integridade e não repúdio;\nd) é mais rápida que a simétrica e, por isso, é utilizada para cifrar grandes volumes de dados;\ne) necessita de um canal de comunicação seguro para compartilhar a chave privada."
+     },
+     {
+      "n": 62,
+      "ref": "(FGV – 2026 – ALEGO – Ass Leg (ALEGO))",
+      "gabarito": "Letra B",
+      "texto": "Criptografia é utilizada para proteger dados sensíveis. Com relação às criptografias baseadas em chaves, analise as alternativas a seguir.\nI. A criptografia de chave simétrica, quando comparada com a de chaves assimétricas, é a mais indicada para garantir a confidencialidade de grandes volumes de dados e seu processamento é mais rápido. No entanto, quando usada para o compartilhamento de informações, se torna complexa e pouco escalável, devido a necessidade de um canal de comunicação seguro e da dificuldade de gerenciamento de grandes quantidades de chaves.\nII. A criptografia de chaves assimétricas, apesar de possuir um processamento mais lento que a de chave simétrica, resolve os problemas de gerenciamento de chaves. Todavia, ela não dispensa a necessidade de um canal de comunicação seguro para o compartilhamento das chaves.\nIII. Exemplos de métodos criptográficos que usam chave simétrica são o AES, Blowfish, 3DES, IDEA e ECC. Já os métodos criptográficos que usam chaves assimétricas são o RC4, RSA, DSA e Diffie-Hellman.\nEstá correto o que se afirma em\na) I, II e III.\nb) I, apenas.\nc) II, apenas.\nd) III, apenas.\ne) II e III, apenas."
+     },
+     {
+      "n": 63,
+      "ref": "(FGV – 2026 – ALERO – Ana Leg (ALERO))",
+      "gabarito": "Letra E",
+      "texto": "Para a transferência de grandes volumes de dados de backup entre dois data centers da Assembleia, em que o desempenho e a velocidade de processamento são fatores críticos, torna-se necessário empregar um mecanismo criptográfico que utilize a mesma chave secreta tanto para a cifragem quanto para a decifragem das informações.\nNesse contexto, assinale o tipo de criptografia caracterizado pelo alto desempenho computacional e pelo uso de uma única chave secreta compartilhada entre as partes envolvidas.\na) Criptografia Baseada em Curvas Elípticas (ECC).\nb) Função Hash.\nc) Criptografia Assimétrica (RSA).\nd) Criptografia de Chave Pública.\ne) Criptografia Simétrica (AES)."
+     },
+     {
+      "n": 64,
+      "ref": "(FGV – 2026 – ALERO – Ass Leg (ALERO))",
+      "gabarito": "Letra B",
+      "texto": "O setor de TI da ALE-RO precisa proteger dados sensíveis em repouso em seus servidores. Para isso, precisa de uma solução que permita criptografia transparente dos dados, em que os arquivos são criptografados automaticamente quando salvos no disco e descriptografados quando acessados por usuários autorizados.\nNesse caso, a solução mais adequada é\na) implementar SSL/TLS para transferência de dados.\nb) utilizar BitLocker Drive Encryption.\nc) configurar autenticação multifator para acesso.\nd) implementar assinatura digital nos documentos.\ne) usar PGP para criptografia de arquivos individuais."
+     },
+     {
+      "n": 65,
+      "ref": "(FGV – 2026 – TJ SC – Ana (TJ SC))",
+      "gabarito": "Letra B",
+      "texto": "Um Analista de Tecnologia da Informação do Tribunal de Justiça de Santa Catarina foi encarregado de adequar os sistemas corporativos às exigências da Lei Geral de Proteção de Dados Pessoais (LGPD). Para reduzir os riscos decorrentes de eventual incidente de segurança envolvendo dados processuais e administrativos, ele adotou duas ações distintas:\n1. aplicou um algoritmo para transformar o campo \"Informação Sigilosa\" em um código cifrado, de modo que o conteúdo original somente possa ser acessado mediante o uso da chave apropriada; e\n2. no campo \"Nome da Parte\", substituiu as identidades reais por códigos alfanuméricos aleatórios, mantendo a tabela de correspondência entre os códigos e as identidades em ambiente segregado e seguro, permitindo que equipes de estatística e inteligência de dados realizem análises sem identificar diretamente os indivíduos, embora a associação possa ser restabelecida pelo Tribunal quando necessário.\nAs técnicas aplicadas pelo analista nas ações 1 e 2 são, respectivamente,\na) Hash Robusto e Pseudonimização.\nb) Criptografia Assimétrica e Pseudonimização.\nc) Criptografia Simétrica e Anonimização Irreversível.\nd) Esteganografia e Tokenização de Sessão.\ne) Codificação de Base64 e Criptografia de Chave Única."
+     },
+     {
+      "n": 66,
+      "ref": "(FGV – 2026 – ALEGO – Ana Leg (ALEGO))",
+      "gabarito": "Letra E",
+      "texto": "A Criptografia de chave simétrica (ou, criptografia de chave privada, ou criptografia de chave secreta ou Symmetric Key Encryption ou Symmetric-key cryptography) usa apenas uma chave no processo de criptografia e descriptografia. Existem dois tipos de algoritmos de chave simétrica: Cifra de bloco e Cifra de fluxo.\nExemplos de criptografia simétrica correspondem aos algoritmos\na) Advanced Encryption Standard, RSA e Triplo DES.\nb) RSA, Triplo DES e Blowfish.\nc) Triplo DES, Data Encryption Standard e ECC.\nd) Advanced Encryption Standard, RSA e Blowfish.\ne) Data Encryption Standard, Triplo DES e Blowfish."
+     },
+     {
+      "n": 67,
+      "ref": "(FGV – 2026 – PC PI – Per OC (PC PI))",
+      "gabarito": "Letra C",
+      "texto": "Durante a análise de imagens enviadas repetidamente por um suspeito, o perito nota que as imagens parecem normais, mas possuem tamanhos quase idênticos e apenas pequenas variações entre elas.\nA técnica de estenografia provavelmente utilizada denomina-se\na) Codificação Huffman.\nb) Esteganografia por LSB (Least Significant Bit).\nc) JSteg (esteganografia em coeficientes DCT de JPEG).\nd) Artefato de “blockiness”.\ne) Calibração JPEG (técnica de detecção)."
+     },
+     {
+      "n": 68,
+      "ref": "(FGV – 2025 – PC MG – Inv Pol (PC MG))",
+      "gabarito": "Letra B",
+      "texto": "Considere o uso de criptografia assimétrica em uma transação online. Maria deseja enviar uma mensagem confidencial para João, garantindo que apenas ele possa ler o conteúdo. Para que essa segurança seja alcançada, Maria deve criptografar a mensagem\na) usando a chave privada dela, garantindo que apenas João consiga descriptografar.\nb) usando a chave pública de João, garantindo que somente João possa descriptografar com sua chave privada.\nc) usando a chave pública dela, para que João possa descriptografar com sua chave privada.\nd) com a chave privada de João, pois apenas João poderá descriptografá-la com sua chave pública.\ne) com uma chave simétrica gerada por João, garantindo que ambos tenham acesso à mesma chave."
+     },
+     {
+      "n": 69,
+      "ref": "(FGV – 2025 – TCE RR – AAD (TCE-RR))",
+      "gabarito": "Letra B",
+      "texto": "Durante uma auditoria no setor de TI de TCE-RR, foi constatado que os analistas estavam utilizando criptografia por chave pública para o envio de informações confidenciais. Para garantir que os dados sejam protegidos contra acessos não autorizados, cada servidor precisa configurar corretamente as chaves de criptografia antes de iniciar a troca de mensagens.\nCom base no funcionamento da criptografia assimétrica, sobre o processo de envio de uma mensagem criptografada é correto afirmar que\na) o remetente deve gerar um par de chaves, enviar sua chave privada ao destinatário e encriptar os dados usando sua própria chave pública.\nb) o remetente deve encriptar a mensagem utilizando a chave pública do destinatário e manter sua chave privada protegida para garantir a segurança na decriptação.\nc) o destinatário deve compartilhar sua chave privada com o remetente para que este possa utilizá-la no processo de encriptação e garantir a confidencialidade da mensagem.\nd) o remetente e o destinatário devem compartilhar uma chave pública comum e utilizá-la tanto para encriptar quanto para descriptografar as mensagens.\ne) o remetente deve encriptar a mensagem utilizando a chave privada do destinatário e manter sua chave pública protegida para garantir a segurança na decriptação."
+     },
+     {
+      "n": 70,
+      "ref": "(FGV – 2025 – MPU – Ana MPU)",
+      "gabarito": "Letra A",
+      "texto": "O Departamento de Segurança da Informação implementou um sistema de segurança no Ministério Público da União (MPU) para detectar intrusão e vírus em sua rede local. Eles efetuaram o cálculo da função de hash dos arquivos existentes e guardaram-no de forma segura. Caso houvesse dúvida quanto a algum arquivo malicioso, seu hash seria calculado e comparado com o hash arquivado anteriormente.\nA garantia da integridade dos dados para a aplicação de detecção de intrusão e vírus deverá ser conseguida, no mínimo, pela propriedade de resistência:\na) à segunda pré-imagem somente;\nb) à primeira pré-imagem somente;\nc) a nenhuma pré-imagem nem colisões;\nd) às primeira e segunda pré-imagens além de colisões;\ne) a colisões somente."
+     },
+     {
+      "n": 71,
+      "ref": "(FGV – 2025 – DPE RO – TDP (DPE RO))",
+      "gabarito": "Letra C",
+      "texto": "Considerando o funcionamento da criptografia assimétrica, avalie as afirmativas a seguir e assinale a correta.\na) Na criptografia assimétrica, a mesma chave é utilizada tanto para criptografar quanto para descriptografar a mensagem, garantindo maior simplicidade no processo.\nb) A chave privada é compartilhada publicamente para que qualquer pessoa possa descriptografar a mensagem.\nc) A chave pública é usada para criptografar a mensagem, enquanto a chave privada correspondente é usada para descriptografá-la.\nd) A criptografia assimétrica é mais segura em comparação com a criptografia simétrica pois ninguém conhece as chaves de criptografia além da fonte e do receptor.\ne) Na criptografia assimétrica, a segurança é baseada na confidencialidade da chave pública, que deve ser mantida em segredo para evitar ataques."
+     },
+     {
+      "n": 72,
+      "ref": "(FGV – 2025 – AgSUS – Ana Gest (AgSUS))",
+      "gabarito": "Letra E",
+      "texto": "A criptografia protege a informação, tornando-a incompreensível para qualquer pessoa que não seja o destinatário pretendido. Seu principal objetivo é garantir a segurança de dados e comunicações em ambientes digitais. Considerando as diferenças entre a criptografia assimétrica e simétrica, analise as afirmativas a seguir.\nI. A criptografia simétrica difere da criptografia assimétrica porque usa uma única chave para criptografar e descriptografar dados, enquanto a assimétrica usa duas chaves: uma pública e uma privada.\nII. Usar uma chave compartilhada significa que a criptografia simétrica geralmente é mais rápida e eficiente, mas também mais vulnerável a agentes de ameaças. A criptografia simétrica requer uma troca de chaves, na qual as partes que se comunicam estabelecem uma chave secreta compartilhada.\nIII. As organizações optam pela criptografia simétrica quando a velocidade e a eficiência são fundamentais ou quando se trata de grandes volumes de dados em um sistema fechado, como em uma rede privada. A criptografia assimétrica é escolhida quando a segurança é fundamental, como no caso de dados confidenciais\nou proteção da comunicação em sistemas abertos.\nEstá correto o que se afirma em\na) I, apenas.\nb) II, apenas.\nc) I e III, apenas.\nd) II e III, apenas.\ne) I, II e III."
+     },
+     {
+      "n": 73,
+      "ref": "(FGV – 2025 – CPRM – Ana Geo (CPRM))",
+      "gabarito": "Letra A",
+      "texto": "No contexto da proteção a arquivos digitais, é feita a distinção entre criptografia simétrica ou assimétrica, com distintas características e aplicações.\nAssinale a opção que caracteriza corretamente a criptografia assimétrica.\na) Utiliza um par de chaves, uma pública e outra privada, de modo que a informação criptografada com aquela pode ser descriptografada por esta.\nb) É mais veloz e adequada para grandes volumes de dados, sendo por isso empregada na criptografia de discos e backups.\nc) Exige que a chave seja compartilhada de maneira descentralizada entre todos os participantes com acesso aos arquivos para que o processo funcione.\nd) Foi projetada para eliminar a necessidade de distribuição de chaves, garantindo sigilo por meio de algoritmos matemáticos irreversíveis.\ne) Garante confidencialidade apenas enquanto a chave pública não for compartilhada, devendo ser mantida em segredo pelo emissor e pelo receptor."
+     },
+     {
+      "n": 74,
+      "ref": "(FGV – 2025 – ALEAM – Ag Leg (ALEAM))",
+      "gabarito": "Letra B",
+      "texto": "Um notebook corporativo contendo dados pessoais criptografados foi furtado. O gestor de segurança avalia que o risco de vazamento é mínimo. Essa avaliação é justificada porque\na) o firewall bloqueia conexões externas.\nb) a criptografia protege os dados mesmo que o equipamento seja fisicamente acessado.\nc) o rastreamento por GPS impede acesso aos arquivos.\nd) a senha de login do Windows impede acesso a disco.\ne) o notebook possuía antivírus atualizado."
+     },
+     {
+      "n": 75,
+      "ref": "(FGV – 2025 – PC MG – Per Crim (PC MG))",
+      "gabarito": "Letra C",
+      "texto": "Os algoritmos simétricos e assimétricos desempenham um papel fundamental na proteção de dados em processos de criptografia. Os algoritmos RSA, Diffie- Hellman, AES e RC4 são comumente utilizados para garantir segurança em várias aplicações.\nNesse sentido, assinale a opção que indica um exemplo de criptografia simétrica segura e amplamente recomendada nos padrões modernos, que utiliza a mesma chave para criptografar e descriptografar dados\na) RSA.\nb) Diffie-Hellman.\nc) AES.\nd) RC4.\ne) RSA2."
+     },
+     {
+      "n": 76,
+      "ref": "(FGV – 2024 – TJ AP – TJ (TJ AP))",
+      "gabarito": "Letra C",
+      "texto": "Maria está implementando um novo módulo de segurança em uma aplicação de uma grande rede bancária. Ela já conseguiu garantir que a informação trafegada seja protegida contra um terceiro qualquer. Contudo, existe o fato de não haver confiança completa no envio de mensagens entre o emissor e o receptor.\nCom o objetivo de garantir que um receptor da mensagem prove sua origem e integridade e a proteja contra falsificação, Maria deverá implementar o conceito de:\na) autenticação;\nb) confidencialidade;\nc) assinatura digital;\nd) integridade;\ne) irretratabilidade."
+     },
+     {
+      "n": 77,
+      "ref": "(FGV – 2024 – TJ AP – TJ (TJ AP))",
+      "gabarito": "Letra D",
+      "texto": "Lara está buscando uma solução para a implementação da criptografia das mensagens na rede interna do Tribunal de Justiça do Amapá (TJAP). Ela iniciou efetuando comparações entre os tipos de algoritmos existentes, com o objetivo de garantir uma melhor velocidade com um nível de segurança aceitável.\nLara fez uso de algoritmos simétricos e assimétricos e concluiu que deverá usar o(s) algoritmo(s):\na) assimétrico, pois possui maior velocidade de processamento comparado com o algoritmo simétrico;\nb) simétrico, pois é o mais indicado para o compartilhamento de informações;\nc) assimétrico, pois é mais seguro e exige um canal de comunicação confiável para compartilhamento da chave;\nd) simétrico, pois, quando comparado com o assimétrico, é mais indicado para grandes volumes de dados;\ne) assimétrico e simétrico, em que este é usado para compartilhamento de chave e aquele para codificação da informação."
+     },
+     {
+      "n": 78,
+      "ref": "(FGV – 2024 – TJ AP – TJ (TJ AP))",
+      "gabarito": "Letra B",
+      "texto": "O computador de Jorge, ao conectar uma aplicação cliente SSH (Secure Shell) pela primeira vez ao servidor SSH XYZ, deve estabelecer a relação de confiança inicial com o servidor.\nPara isso, após o computador de Jorge se conectar ao servidor XYZ, este envia ao computador de Jorge sua chave:\na) secreta;\nb) pública;\nc) privada;\nd) de sessão;\ne) de usuário."
+     },
+     {
+      "n": 79,
+      "ref": "(FGV – 2024 – Pref SJC – ATM (Pref SJC))",
+      "gabarito": "Letra B",
+      "texto": "Com relação à criptografia, avalie se as afirmativas a seguir são verdadeiras (V) ou falsas (F).\n( ) A criptografia é uma ciência que usa a matemática para criptografar e descriptografar dados.\n( ) A criptologia abrange apenas a criptografia.\n( ) A criptografia permite armazenar informações confidenciais ou transmiti-las através de redes inseguras para que não possam ser lidas por ninguém, exceto pelo destinatário pretendido.\nAs afirmativas são, respectivamente,\na) V – V – F.\nb) V – F – V.\nc) F – F – V.\nd) F – V – V.\ne) F – V – F."
+     },
+     {
+      "n": 80,
+      "ref": "(FGV – 2024 – CM SP – Cons Leg (CM SP))",
+      "gabarito": "Letra B",
+      "texto": "Sobre criptografia, avalie as afirmativas a seguir e assinale (V) para a verdadeira e (F) para a falsa.\n( ) Os algoritmos que usam uma só chave secreta para criptografar e descriptografar dados empregam a criptografia de chave secreta, sendo exemplos as técnicas de codificação de matrizes: DES (Data Encryption Standard), AES (Advanced Encryption Standard) e TripleAES.\n( ) Algoritmos assimétricos possuem duas chaves, que necessariamente devem ter tamanhos diferentes, sendo uma chave pública e uma chave privada, onde a chave pública pode ser distribuída abertamente enquanto a chave privada é mantida em segredo.\n( ) Os algoritmos assimétricos são capazes de operar assinaturas digitais para estabelecer uma relação única, exclusiva e intransferível entre um elemento criptográfico e uma pessoa física ou jurídica, onde os dados criptografados com a chave pública só podem ser descriptografados com a chave privada, e os dados assinados com a chave privada só podem ser verificados com a chave pública.\nAs afirmativas são, respectivamente,\na) V – V – F.\nb) F – F – V.\nc) V – F – V.\nd) F – V – F.\ne) V – V – V."
+     },
+     {
+      "n": 81,
+      "ref": "(FGV – 2024 – CVM – Ana (CVM))",
+      "gabarito": "Letra B",
+      "texto": "João foi incumbido de implementar criptografia em seus sistemas de informação para aprimorar o nível de segurança na troca de informações sigilosas entre os analistas da CVM. Entre outras decisões, deve definir se e quando empregar os modelos de criptografia simétrica e assimétrica.\nPara isso, é necessário levar em consideração que:\na) a criptografia assimétrica utiliza um par de chaves, em que a chave pública é usada para decriptação de mensagens encriptadas pela chave privada correspondente;\nb) na criptografia assimétrica, a chave pública pode ser utilizada tanto para autenticação de uma mensagem encriptada pela chave privada correspondente, como para encriptação de mensagens, as quais só podem ser decriptadas pela chave privada correspondente;\nc) para autenticação de mensagens na criptografia assimétrica, gera-se um hash da mensagem, que é encriptado com a chave pública, gerando uma assinatura digital;\nd) a criptografia assimétrica veio substituir os algoritmos de criptografia simétrica, principalmente em grandes volumes de dados, em virtude de o esforço computacional envolvido na criptografia assimétrica ser normalmente muito menor;\ne) a criptografia assimétrica e a simétrica coexistem, sendo a simétrica normalmente utilizada para compartilhar as chaves utilizadas na criptografia assimétrica."
+     },
+     {
+      "n": 82,
+      "ref": "(FGV – 2024 – TCE PA – Aud CE (TCE-PA))",
+      "gabarito": "Letra C",
+      "texto": "Esta tecnologia é um recurso criado para proteger dados confidenciais, como números de cartão de crédito ou números de identificação nacional/regional (por exemplo, números do seguro social dos EUA), armazenados no banco de dados. Ela permite que clientes criptografem dados confidenciais dentro de aplicativos cliente e nunca revelem as chaves de criptografia ao mecanismo de banco de dados. Isso diferencia aqueles que possuem os dados e podem visualizá-los e aqueles que gerenciam os dados, mas não devem ter acesso: administradores de banco de dados locais, operadores de banco de dados em nuvem ou outros usuários não autorizados de alto privilégio. Como resultado, os clientes podem armazenar seus dados confidenciais na nuvem com confiança e reduzir a probabilidade de roubo de dados por pessoas mal- intencionadas.\nA tecnologia em questão é:\na) Transparent Data Encryption.\nb) Criptografia em nível de objeto.\nc) Always Encrypted.\nd) Transport Layer Security.\ne) Secure Sockets Layer."
+     },
+     {
+      "n": 83,
+      "ref": "(FGV – 2024 – TCE PA – Aud CE (TCE-PA))",
+      "gabarito": "Letra D",
+      "texto": "Dadas as medidas de proteção de dados de backups em repouso, a mais eficaz para proteger os dados de um acesso não autorizado é\na) manter sistemas atualizados.\nb) fazer testes regulares de recuperação.\nc) manter controle rígido de acesso aos dados.\nd) fazer criptografia dos dados.\ne) zelar pela segurança física e por localização segura."
+     },
+     {
+      "n": 84,
+      "ref": "(VUNESP – 2026 – CM Matão – Ag Leg (CM Matão))",
+      "gabarito": "Letra B",
+      "texto": "É comum na Administração Pública o uso de sistemas de protocolo eletrônico, a exemplo do SEI e 1Doc. Em ambos, existe a funcionalidade de assinatura eletrônica de documentos.\nAcerca das assinaturas eletrônicas, é correto afirmar que\na) possuem validade interna e não jurídica.\nb) têm também a função de assegurar que o documento não foi alterado após a sua assinatura.\nc) dependem sempre de uma segunda forma de autenticação, como identificação facial ou token.\nd) precisam de validação através da Plataforma Gov.BR.\ne) apenas são disponibilizadas aos servidores estáveis."
+     },
+     {
+      "n": 85,
+      "ref": "(VUNESP – 2025 – TJM SP – Ana SIJ (TJM SP))",
+      "gabarito": "Letra D",
+      "texto": "Um determinado arquivo ZIP está encriptado pelo algoritmo AES (que é suportado por algumas ferramentas de compactação) e requer uma senha para ter seu conteúdo extraído. Isso significa que\na) a decriptação necessária para a extração do conteúdo precisa ser feita por um serviço na nuvem, o que possibilita manter o algoritmo em segredo.\nb) a senha consiste em uma chave privada.\nc) embora o conteúdo esteja encriptado, a senha precisa estar armazenada no próprio arquivo em uma área não encriptada, o que não é seguro.\nd) o arquivo está encriptado por criptografia simétrica.\ne) a senha consiste em uma chave pública."
+     },
+     {
+      "n": 86,
+      "ref": "(VUNESP – 2025 – TJM SP – Ana CPDJ (TJM SP))",
+      "gabarito": "Letra D",
+      "texto": "O participante A de um sistema de envio de mensagens encriptadas por criptografia assimétrica, ponta a ponta, envia uma mensagem ao participante B. A plataforma intermediária que provê o serviço não realiza encriptação ou decriptação, sendo essas tarefas responsabilidade dos participantes. A plataforma garante que\napenas o destinatário de cada mensagem consegue ter acesso a elas, e que nem mesmo a plataforma consegue decifrá-las. PrivA, PubA, PrivB e PubB denotam, respectivamente, a chave privada de A, chave pública de A, chave privada de B e chave pública de B.\nNesse contexto, para que B consiga decifrar a mensagem recebida de A, é correto afirmar que\na) o participante A precisa conhecer PrivB para encriptar a mensagem antes do envio.\nb) o participante A precisa encriptar a mensagem utilizando PrivA.\nc) o participante B precisa conhecer PrivA para decriptar a mensagem recebida.\nd) o participante A precisa encriptar a mensagem utilizando PubB.\ne) tanto A quanto B precisam conhecer PrivA, PubA, PrivB e PubB."
+     },
+     {
+      "n": 87,
+      "ref": "(VUNESP – 2025 – UNESP – Ass Inf II (UNESP))",
+      "gabarito": "Letra B",
+      "texto": "A respeito do conceito conhecido como criptografia de dados em repouso, assinale a alternativa correta.\na) É aplicável a dados presentes na memória RAM do dispositivo computacional, no intervalo de tempo em que esses dados estão em uso por uma aplicação.\nb) Oferece proteção contra o roubo físico de computadores ou servidores que possuam dados armazenados em dispositivos de armazenamento não voláteis.\nc) Quando aplicado, torna o sistema imune a ataques de ransomware.\nd) Requer o uso de algoritmos de criptografia assimétrica, não sendo possível a utilização de criptografia simétrica.\ne) Aplica-se exclusivamente a dados armazenados em discos rígidos de computadores do tipo desktop, mas não a dados em discos rígidos de notebooks."
+     },
+     {
+      "n": 88,
+      "ref": "(VUNESP – 2025 – UNESP – Doc (UNESP))",
+      "gabarito": "Letra A",
+      "texto": "No contexto da criptografia baseada em curva elíptica, é correto afirmar que\na) a chave pública pode ser obtida a partir da chave privada.\nb) a chave privada pode ser obtida a partir da chave pública.\nc) esse tipo de criptografia é classificado como simétrica.\nd) ela possui o AES como seu algoritmo de encriptação/ decriptação mais utilizado.\ne) ela possui o DES como seu algoritmo de encriptação/ decriptação mais utilizado."
+     },
+     {
+      "n": 89,
+      "ref": "(VUNESP – 2024 – Pref Santo André – ATI (Pref Santo André))",
+      "gabarito": "Letra B",
+      "texto": "A prática conhecida como encriptação de dados em repouso, ou data encryption at rest, tem o potencial de evitar o roubo de dados em caso de\na) ataques de ransomware.\nb) furto ou perda do computador que contém o dispositivo físico de armazenamento.\nc) ataques do tipo man-in-the-middle em redes corporativas ou na Internet.\nd) registro indevido de teclas digitadas por um malware do tipo keylogger.\ne) ataques do tipo SQL Injection em aplicações web que utilizam bancos de dados relacionais."
+     },
+     {
+      "n": 90,
+      "ref": "(VUNESP – 2024 – Pref Mogi Cruzes – Op Red (Pref Mogi das Cruzes))",
+      "gabarito": "Letra C",
+      "texto": "Assinale a alternativa correta sobre criptografia.\na) Na criptografia simétrica, há o uso de um par de chaves: pública e privada.\nb) A criptografia assimétrica garante a integridade de uma mensagem, assim como sua confidencialidade e disponibilidade.\nc) A chave pública está disponível ao público em geral, enquanto a chave privada fica disponível apenas para um indivíduo ou organização.\nd) A chave privada não pode ser utilizada para decodificação da mensagem, apenas em sua codificação.\ne) Na criptografia de chave assimétrica, o emissor usa uma chave e um algoritmo de criptografia para criptografar os dados e o receptor usa a mesma chave e o algoritmo de descriptografia correspondente para descriptografar os dados."
+     },
+     {
+      "n": 91,
+      "ref": "(CESGRANRIO – 2026 – CEF – Arq (CEF))",
+      "gabarito": "Letra B",
+      "texto": "Os mecanismos de segurança são utilizados para implementar serviços de segurança. Um mecanismo pode operar por conta própria ou em conjunto com outros para fornecer um serviço específico. Um dos principais mecanismos de segurança usa algoritmos matemáticos para transformar os dados em um código secreto e, subsequentemente, permite a recuperação dos dados através de um algoritmo e um ou mais segredos.\nEsse mecanismo de segurança é o de\na) assinatura digital\nb) cifragem de dados simétrica\nc) resumo de mensagem\nd) certificação de chave pública\ne) certificação de carimbo de tempo"
+     },
+     {
+      "n": 92,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra A",
+      "texto": "Os sistemas bancários adotam regras rigorosas de segurança da informação para proteger transações financeiras e dados sensíveis dos clientes. Essas regras baseiam-se nos pilares da segurança da informação. Considerando-se esse contexto, utilizar algoritmos de criptografia simétrica para cifrar mensagens garante\na) confidencialidade\nb) disponibilidade\nc) integridade\nd) autenticidade\ne) irretratabilidade"
+     },
+     {
+      "n": 93,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra D",
+      "texto": "Um remetente precisa transmitir um documento digital através de uma rede de dados não confiável. Para assegurar a confidencialidade (sigilo) do documento digital, o remetente pode criptografá-lo usando um algoritmo de cifragem simétrica e uma chave secreta. Dessa forma, o texto cifrado do documento pode ser enviado com segurança para o destinatário através da rede de dados. Para compartilhar a chave secreta de forma segura com o destinatário através da rede de dados, de modo que essa chave seja exposta apenas para o destinatário, o remetente deve criptografar a chave secreta com\na) outra chave secreta gerada pelo remetente e enviar essa nova chave para o destinatário através da rede de dados.\nb) a sua chave privada e enviar o resultado da cifragem assimétrica para o destinatário através da rede de dados.\nc) a chave privada do destinatário e enviar o resultado da cifragem assimétrica para o destinatário através da rede de dados.\nd) a chave pública do destinatário e enviar o resultado da cifragem assimétrica para o destinatário através da rede de dados.\ne) a chave pública de um terceiro confiável e enviar o resultado da cifragem assimétrica para o destinatário através da rede de dados."
+     }
+    ]
+   },
+   {
+    "topico": "Funções Hash",
+    "questoes": [
+     {
+      "n": 94,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – Ass Amb (SEMA AM))",
+      "gabarito": "Letra A",
+      "texto": "O método de criptografia que utiliza uma mesma chave na origem e no destino para codificar e decodificar mensagens é denominado\na) criptografia simétrica.\nb) criptografia de curvas elípticas.\nc) criptografia híbrida.\nd) criptografia de chaves públicas.\ne) função hash."
+     },
+     {
+      "n": 95,
+      "ref": "(CEBRASPE – 2026 – SEFAZ PR – AFE (SEFAZ PR))",
+      "gabarito": "Letra E",
+      "texto": "Texto 6A3\nCerta agência de fiscalização submeteu os dados de cada autuação registrada a uma função hash e, em seguida, assinou digitalmente o resultado obtido. Um sistema verificador recebeu os dados, verificou a assinatura digital e recalculou o hash desses dados para comparação. Algum tempo depois, em uma auditoria, um analista observou que, para uma autuação específica, o hash dos dados armazenados no sistema receptor não correspondia ao hash contido no pacote assinado inicialmente, embora a verificação da assinatura digital tivesse sido bem-sucedida.\nCom base na situação hipotética apresentada no texto 6A3, é correto afirmar que o problema observado pelo auditor ao recalcular o hash dos dados do sistema receptor pode ter ocorrido porque\nI o hash foi recalculado pela auditoria abrangendo um conjunto de dados diferente daquele submetido ao cálculo inicial e à subsequente assinatura digital.\nII a auditoria cometeu um equívoco ao recalcular o hash dos dados no sistema receptor empregando um algoritmo diferente daquele usado originalmente.\nIII houve alteração intencional dos dados no sistema receptor, provocada por agente externo, entre o momento da recepção dos dados e a verificação pela auditoria.\nIV o sistema receptor interpretou e armazenou os dados em formato de codificação de caracteres diferente do formato que ensejou o cálculo realizado no primeiro sistema.\nAssinale a opção correta.\na) Apenas os itens I, II e III estão certos.\nb) Apenas os itens I, II e IV estão certos.\nc) Apenas os itens I, III e IV estão certos.\nd) Apenas os itens II, III e IV estão certos.\ne) Todos os itens estão certos."
+     },
+     {
+      "n": 96,
+      "ref": "(CEBRASPE – 2026 – AgSUS – AProj (AgSUS))",
+      "gabarito": "Certo",
+      "texto": "A respeito de segurança da informação, julgue o item a seguir.\nO hashing é uma função unidirecional (one-way) que transforma um dado de qualquer tamanho em uma string de comprimento fixo, sendo computacionalmente inviável reverter o hash para obter o dado original."
+     },
+     {
+      "n": 97,
+      "ref": "(CEBRASPE – 2026 – SEPLAG AL – EGP (SEPLAG AL))",
+      "gabarito": "Certo",
+      "texto": "Acerca da propriedade de não repúdio, julgue o item a seguir.\nPara se implementar técnicas de não repúdio, é comum o uso funções hash criptográficas."
+     },
+     {
+      "n": 98,
+      "ref": "(CEBRASPE – 2026 – SEPLAG AL – EGP (SEPLAG AL))",
+      "gabarito": "Errado",
+      "texto": "Considerando protocolos e algoritmos criptográficos utilizados na Internet, julgue o item.\nO MD5 é um algoritmo de criptografia assimétrico, já que sua saída é medida em bits."
+     },
+     {
+      "n": 99,
+      "ref": "(CEBRASPE – 2026 – Pref Porto Velho – TCI (Pref Porto Velho))",
+      "gabarito": "Letra E",
+      "texto": "No âmbito da segurança da informação, as funções de criptografia unidirecional, também denominadas funções hash, executam cálculos de natureza matemática irreversível sobre um conjunto de dados. Considerando-se as propriedades operacionais desse mecanismo, é correto afirmar que o processo de verificação e comparação dos valores numéricos gerados visa garantir a\na) disponibilidade das credenciais de acesso no servidor.\nb) irretratabilidade da mensagem enviada pelo remetente.\nc) reversibilidade do dado original por usuários administradores.\nd) confidencialidade do canal de comunicação.\ne) integridade do dado transmitido ou armazenado."
+     },
+     {
+      "n": 100,
+      "ref": "(CEBRASPE – 2025 – ANM – ERM (ANM))",
+      "gabarito": "Errado",
+      "texto": "Acerca de hashes, ICP-Brasil, métodos de autenticação e autenticação baseada em múltiplos fatores, julgue o item que se segue.\nAlgoritmos de hash modernos, como o SHA-256, eliminam sistematicamente a possibilidade de colisões devido à sua alta capacidade de processamento, garantindo que entradas diferentes gerem saídas únicas indefinidamente."
+     },
+     {
+      "n": 101,
+      "ref": "(CEBRASPE – 2025 – BANRISUL – Tec TI (BANRISUL))",
+      "gabarito": "Letra D",
+      "texto": "Considerando os algoritmos de hash criptográfico e suas aplicações em segurança da informação, assinale a opção correta.\na) Em sistemas de deduplicação de dados, utiliza-se a função de hash para maximizar colisões, identificar conteúdos similares e reduzir o volume de armazenamento.\nb) Em transmissões com protocolos TLS, a função de hash substitui a criptografia simétrica ao tornar os dados transmitidos autênticos e invioláveis.\nc) Em verificação de integridade de arquivos, é recomendável utilizar funções de hash reversíveis para permitir a reconstrução dos dados originais em caso de corrupção.\nd) Em assinaturas digitais, a função de hash produz um resumo criptográfico da mensagem, que é assinado com a chave privada do emissor, garantindo integridade e autenticidade.\ne) Em sistemas de blockchain, a função de hash é usada para criptografar os dados da transação e, assim, garantir a confidencialidade entre os nós da rede."
+     },
+     {
+      "n": 102,
+      "ref": "(CEBRASPE – 2025 – TJ PA – AJ (TJ PA))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item que se segue, acerca de princípios e tecnologias de criptografia aplicados à segurança da informação.\nEntre as propriedades fundamentais de uma função hash segura destaca-se a resistência à segunda pré-imagem, que inviabiliza, do ponto de vista computacional, a identificação de uma entrada alternativa capaz de gerar o mesmo resumo criptográfico de uma entrada específica preexistente."
+     },
+     {
+      "n": 103,
+      "ref": "(CEBRASPE – 2025 – TCE RS – APE (TCE-RS))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item subsequente, relativos aos conceitos de confidencialidade e integridade.\nA confidencialidade é uma propriedade verificável por meio do hash de uma mensagem."
+     },
+     {
+      "n": 104,
+      "ref": "(CEBRASPE – 2024 – CNPq – Ana CT I (CNPq))",
+      "gabarito": "Certo",
+      "texto": "Acerca de disposições gerais, orientações básicas, conceitos e definições relativos à segurança da informação, julgue o item subsecutivo, considerando as normas complementares do GSI.\nHash é um método criptográfico que, quando aplicado sobre uma informação, gera um resultado único e de tamanho fixo, independentemente do tamanho da informação."
+     },
+     {
+      "n": 105,
+      "ref": "(CEBRASPE – 2024 – TST – TJ TST)",
+      "gabarito": "Letra E",
+      "texto": "Uma das finalidades da utilização das funções de hashing é\na) converter um número inteiro para uma sequência de caracteres.\nb) criptografar um arquivo com senha.\nc) recuperar informações a partir de um arquivo criptografado.\nd) garantir a autenticidade de uma mensagem.\ne) mapear os dados de um objeto para um valor inteiro representativo."
+     },
+     {
+      "n": 106,
+      "ref": "(CEBRASPE – 2024 – CTI – Tecno Jr (CTI))",
+      "gabarito": "Errado",
+      "texto": "Acerca dos mecanismos de proteção da propriedade intelectual relacionados aos registros de marcas e de programa de computador, julgue o item seguinte.\nO resumo digital denominado crossover compreende o mecanismo de verificação de integridade de arquivos, largamente utilizado como prova eletrônica, e é necessário para o registro de programa de computador no órgão competente."
+     },
+     {
+      "n": 107,
+      "ref": "(CEBRASPE – 2024 – LNA – Tecno (LNA))",
+      "gabarito": "Letra B",
+      "texto": "Assinale a opção em que é apresentada a propriedade das funções hash que garante ser impossível encontrar uma mensagem alternativa com o mesmo valor de determinada mensagem.\na) eficiência\nb) resistência à pré-imagem\nc) pseudoaleatoriedade\nd) resistência à colisão forte\ne) tamanho de entrada variável"
+     },
+     {
+      "n": 108,
+      "ref": "(CEBRASPE – 2024 – TCE PR – ACE (TCE PR))",
+      "gabarito": "Letra A",
+      "texto": "A área de auditoria de uma organização recomendou que se incluísse algum mecanismo de verificação de integridade em uma base corporativa de imagens com milhões de arquivos. Em vista disso, a área de tecnologia da informação da organização propôs a associação dos arquivos de imagens a valores calculados de hash e a verificação desses valores sempre que os arquivos fossem usados. A principal preocupação para o processo incide no desempenho dos cálculos e na verificação dos hashes pelas aplicações internas. Nessa situação hipotética, a opção de algoritmo de hash mais indicada seria\na) MD5.\nb) SHA-512.\nc) WHIRLPOOL.\nd) RIPEMD-160.\ne) SHA-1."
+     },
+     {
+      "n": 109,
+      "ref": "(CEBRASPE – 2024 – TCE AC – ATI (TCE AC))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, a respeito de estratégia de criptografia para dados em trânsito em uma rede de computadores.\nComo solução de verificação de integridade, o algoritmo MD5 seria uma boa escolha, já que ele é resistente a colisões e garante confidencialidade."
+     },
+     {
+      "n": 110,
+      "ref": "(CEBRASPE – 2024 – TCE AC – ATI (TCE AC))",
+      "gabarito": "Certo",
+      "texto": "Acerca de criptografia e proteção de dados, julgue o item a seguir.\nUma função hash permite a transformação de uma grande quantidade de dados (de tamanho variado) em uma pequena quantidade de informações com saída de tamanho fixo."
+     },
+     {
+      "n": 111,
+      "ref": "(CEBRASPE – 2023 – AGER MT – Ana Reg (AGER MT))",
+      "gabarito": "Letra D",
+      "texto": "Funções de hash são muito utilizadas para verificação da propriedade básica da segurança da informação denominada\na) disponibilidade.\nb) confidencialidade.\nc) não-repúdio.\nd) integridade.\ne) perímetro."
+     },
+     {
+      "n": 112,
+      "ref": "(FCC – 2025 – CGE PI – Aud Gov (CGE PI))",
+      "gabarito": "Letra E",
+      "texto": "Em 2023, um Auditor gerou o hash criptografico SHA-256 de um relatório digital e armazenou tanto o relatório quanto seu hash correspondente em um sistema seguro, garantindo que nao houvesse corrupção de dados ou acesso nao autorizado durante o armazenamento. Em 2024, ao acessar o relatório original e recalcular seu hash utilizando o mesmo algoritmo SHA-256, corretamente aplicado, o Auditor constatou que o valor obtido era diferente do hash armazenado em 2023. Considerando que o objetivo principal do hash SHA-256 é detectar alterações no conteúdo de um arquivo, essa diferença nos hashes indica que o relatório perdeu, tecnicamente, sua\na) confiabilidade.\nb) autenticidade.\nc) disponibilidade.\nd) confidencialidade.\ne) integridade."
+     },
+     {
+      "n": 113,
+      "ref": "(FGV – 2026 – TCE SC – AFCE (TCE-SC))",
+      "gabarito": "Letra B",
+      "texto": "Para garantir a validade jurídica de uma prova digital coletada em auditoria forense, o Auditor deve gerar um resumo criptográfico do arquivo de imagem do disco rígido.\nSe o Auditor utilizar o algoritmo SHA-256 e, posteriormente, alterar apenas um único bit (0 para 1) no arquivo original de 1 Terabyte, ocorrerá o seguinte com o novo valor de hash gerado:\na) o valor de hash permanecerá idêntico, devido à alta capacidade de compressão do algoritmo.\nb) o valor de hash mudará de forma drástica e imprevisível.\nc) o valor de hash mudará apenas em seu último caractere hexadecimal.\nd) o tempo de geração do novo hash será significativamente menor.\ne) o algoritmo SHA-256 detectará o erro e restaurará o bit original automaticamente."
+     },
+     {
+      "n": 114,
+      "ref": "(FGV – 2026 – TCE PE – AUCE (TCE-PE))",
+      "gabarito": "Letra C",
+      "texto": "Para a troca segura de grandes volumes de documentos de fiscalização com seus jurisdicionados, a equipe de infraestrutura de um tribunal projeta uma solução criptográfica híbrida.\nSobre os mecanismos criptográficos envolvidos, é correto afirmar que\na) na criptografia assimétrica, remetente e destinatário compartilham previamente uma única chave secreta, utilizada tanto para cifrar quanto para decifrar todo o conteúdo transmitido.\nb) na criptografia simétrica, utiliza-se um par de chaves relacionadas, sendo a chave pública empregada para cifrar e a chave privada utilizada para recuperar os dados.\nc) no esquema híbrido, a criptografia assimétrica protege o estabelecimento de uma chave simétrica de sessão, posteriormente utilizada para cifrar o volume principal de dados.\nd) no esquema híbrido, o algoritmo AES protege a chave de sessão por ser assimétrico, enquanto o RSA cifra os dados por apresentar maior desempenho como algoritmo simétrico.\ne) no esquema híbrido, uma função de hash substitui a chave simétrica, pois o resumo produzido pode ser revertido para recuperar integralmente o conteúdo original."
+     },
+     {
+      "n": 115,
+      "ref": "(FGV – 2024 – DATAPREV – Ana TI (DATAPREV))",
+      "gabarito": "Letra E",
+      "texto": "Em um ambiente de rede de computadores, utilizado para transmissão e recepção de mensagens, implementou-se um sistema para envio e admissão segura das mesmas, utilizando algoritmos com funções criptográficas, que são aplicados para prover a integridade das mensagens, permitindo-se verificar se a mensagem enviada foi ou não alterada. Um exemplo de algoritmo que utiliza esse modelo de função é o\na) CRC3.\nb) DSA.\nc) L2TP.\nd) PPTP.\ne) SHA-1."
+     },
+     {
+      "n": 116,
+      "ref": "(VUNESP – 2025 – MPE SP – AnaTC MPE SP)",
+      "gabarito": "Letra C",
+      "texto": "Ao se aplicar uma string vazia como entrada para a função de hash SHA-256, é obtido um resultado\na) de 256 bytes.\nb) de 512 bytes.\nc) de 32 bytes.\nd) vazio, de 0 bytes.\ne) de 16 bytes."
+     },
+     {
+      "n": 117,
+      "ref": "(VUNESP – 2024 – CM Campinas – Ana Leg (CM Campinas))",
+      "gabarito": "Letra D",
+      "texto": "No contexto computacional, quando duas chaves diferentes têm o mesmo valor hash, a função de hashing produz uma\na) colisão e leva essas chaves para posições distintas na tabela de hash.\nb) interrupção vetorada, que permite localizar uma subrotina na memória RAM.\nc) parada do processador, por haver uma dúvida sobre qual deve ser a próxima instrução a ser executada.\nd) colisão e leva essas chaves para a mesma posição na tabela de hash.\ne) interrupção não vetorada, que aciona uma subrotina na memória RAM."
+     },
+     {
+      "n": 118,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra C",
+      "texto": "O controle de integridade de dados é um dos pilares de segurança da informação que visa assegurar que os dados não foram alterados de maneira não autorizada desde que foram criados, transmitidos ou armazenados. Um mecanismo de segurança usado para essa finalidade produz um código de verificação de integridade (CVI) calculado sobre os dados usando um algoritmo de resumo de mensagem. Um algoritmo usado para essa finalidade é o\na) AES\nb) DES\nc) MD5\nd) RC4\ne) RSA"
+     },
+     {
+      "n": 119,
+      "ref": "(CESGRANRIO – 2024 – BNDES – Ana (BNDES))",
+      "gabarito": "Letra E",
+      "texto": "A implementação dos controles de segurança da informação é realizada com os mecanismos de segurança. Pode-se usar um método ou processo para assegurar a integridade de uma unidade de dados ou de um fluxo de unidade de dados, produzindo um código de verificação de integridade representado por um bloco de bits de tamanho fixo. Esse bloco é conhecido como\na) marca d’água\nb) certificado digital\nc) carimbo de tempo\nd) valor de enchimento\ne) resumo de mensagem"
+     }
+    ]
+   },
+   {
+    "topico": "Assinatura Digital",
+    "questoes": [
+     {
+      "n": 120,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Certo",
+      "texto": "No que se refere às características e ao uso de assinatura digital e certificação digital, julgue o item a seguir.\nPara a assinatura digital funcionar corretamente, o fluxo técnico clássico pressupõe que se deve aplicar uma função hash criptográfica sobre o conteúdo a ser assinado com a chave privada do signatário, e o verificador deve recalcular o hash e verificar a assinatura usando a chave pública do signatário."
+     },
+     {
+      "n": 121,
+      "ref": "(CEBRASPE – 2026 – SEFAZ PR – AFE (SEFAZ PR))",
+      "gabarito": "Letra E",
+      "texto": "Texto 6A3\nCerta agência de fiscalização submeteu os dados de cada autuação registrada a uma função hash e, em seguida, assinou digitalmente o resultado obtido. Um sistema verificador recebeu os dados, verificou a assinatura digital e recalculou o hash desses dados para comparação. Algum tempo depois, em uma auditoria, um analista observou que, para uma autuação específica, o hash dos dados armazenados no sistema receptor não correspondia ao hash contido no pacote assinado inicialmente, embora a verificação da assinatura digital tivesse sido bem-sucedida.\nAinda com base na situação hipotética apresentada no texto 6A3, é correto afirmar que o sistema verificador opera sobre a assinatura digital do conjunto de dados de determinada autuação ao\na) aplicar a função hash sobre a assinatura digital e comparar o resultado com o hash armazenado no certificado digital.\nb) usar a chave pública do signatário para calcular novamente o hash do conjunto de dados e compará-lo com a assinatura digital.\nc) gerar uma nova chave pública a partir do certificado, utilizando-a para recompor o hash do conjunto de dados, e comparar esse certificado com a assinatura digital.\nd) recalcular o hash do conjunto de dados e cifrá-lo novamente com a chave privada do signatário, comparando o resultado com o hash original e a assinatura digital.\ne) decifrar a assinatura digital, utilizando a chave pública do signatário, e comparar o resultado com o hash recalculado do conjunto de dados referido."
+     },
+     {
+      "n": 122,
+      "ref": "(CEBRASPE – 2026 – UDESC – TUD (UDESC))",
+      "gabarito": "Certo",
+      "texto": "Acerca de conceitos básicos de segurança da informação, OAuth 2.0, OpenID Connect e JWT, julgue o item a seguir.\nEm um sistema de assinatura digital baseado em criptografia assimétrica, a assinatura vinculada a um certificado digital permite verificar a integridade do documento assinado e atribuir sua autoria ao titular da chave privada, em conformidade com o atributo do não repúdio."
+     },
+     {
+      "n": 123,
+      "ref": "(CEBRASPE – 2026 – UDESC – TUD (UDESC))",
+      "gabarito": "Certo",
+      "texto": "Acerca de criptografia, tecnologias de segurança, assinatura e certificação digital, julgue o item subsequente.\nEm infraestruturas de chaves públicas, a validação de uma assinatura digital inclui a verificação criptográfica da assinatura sobre o hash do documento e a validação da cadeia de certificação associada ao certificado do signatário para estabelecer a autenticidade e a integridade do documento."
+     },
+     {
+      "n": 124,
+      "ref": "(CEBRASPE – 2026 – INFRA S.A. – Analista (INFRA S.A.))",
+      "gabarito": "Errado",
+      "texto": "Acerca dos aspectos técnicos importantes para que uma assinatura digital ocorra e dos tipos de formatos de certificados digitais, julgue o item a seguir.\nO uso de HMAC é uma forma de garantir que uma assinatura digital seja efetiva."
+     },
+     {
+      "n": 125,
+      "ref": "(CEBRASPE – 2026 – TCE RN – Ana Adm (TCE RN))",
+      "gabarito": "Certo",
+      "texto": "A respeito dos princípios de segurança da informação, julgue o item a seguir.\nO uso de assinaturas digitais contribui para garantir simultaneamente a integridade, a autenticidade e o não repúdio da informação."
+     },
+     {
+      "n": 126,
+      "ref": "(CEBRASPE – 2026 – TCE RN – Ana Adm (TCE RN))",
+      "gabarito": "Errado",
+      "texto": "Acerca das tecnologias de segurança, bem como da assinatura e da certificação digital, julgue o item que se segue.\nA assinatura digital é gerada com o uso da chave pública do emissor, permitindo que qualquer destinatário verifique sua autenticidade com a chave privada correspondente."
+     },
+     {
+      "n": 127,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – AA (SEMA AM))",
+      "gabarito": "Letra E",
+      "texto": "Considerando que, na infraestrutura de chaves públicas brasileira, o certificado digital funciona como uma identidade virtual, assinale a opção em que é apresentada a tecnologia que permite vincular uma chave pública a uma pessoa, assegurando que uma mensagem eletrônica provém de um remetente específico e que o seu conteúdo permanece íntegro desde a sua emissão.\na) herança de permissões\nb) barramento de serviços\nc) tunelamento de dados\nd) espelhamento de disco\ne) assinatura digital"
+     },
+     {
+      "n": 128,
+      "ref": "(CEBRASPE – 2026 – SEMA AM – TNS (SEMA AM))",
+      "gabarito": "Letra E",
+      "texto": "Se um documento eletrônico for assinado digitalmente e validado por meio de um certificado emitido por uma autoridade certificadora confiável, esse procedimento assegurará que o documento\na) impeça qualquer forma de acesso não autorizado ao sistema.\nb) esteja protegido contra a hipótese de indisponibilidade do sistema.\nc) utilize exclusivamente criptografia simétrica.\nd) permaneça confidencial durante todo o seu ciclo de vida.\ne) mantenha os atributos de integridade, autenticidade do autor e não repúdio."
+     },
+     {
+      "n": 129,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Errado",
+      "texto": "Considerando técnicas de controle de acesso e seus respectivos mecanismos, julgue o item.\nA assinatura digital com uso de nonce garante a confidencialidade da mensagem transmitida."
+     },
+     {
+      "n": 130,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Errado",
+      "texto": "No que se refere a não repúdio, julgue o item.\nEm criptografia assimétrica, a cifragem de uma mensagem com a chave pública do destinatário é suficiente para garantir não repúdio acerca do envio da mensagem."
+     },
+     {
+      "n": 131,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Errado",
+      "texto": "Acerca de métodos de autenticação, certificados e protocolos de autenticação, julgue o item a seguir.\nNo padrão JWT (JSON Web Token), a assinatura digital contida na terceira seção do token garante a confidencialidade dos dados trafegados na carga útil (payload), impedindo, de forma criptográfica, que terceiros não autorizados visualizem as informações e as alegações estruturadas no corpo do arquivo."
+     },
+     {
+      "n": 132,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Certo",
+      "texto": "No que se refere a criptografia, a proteção de dados em trânsito e em repouso, a sistemas criptográficos e aos principais protocolos em criptografia, bem como a assinatura e certificação digital, julgue o item a seguir.\nNo âmbito da Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil), a integridade e a autoria de um documento eletrônico assinado digitalmente são garantidas por meio do uso da chave privada do remetente para a geração do resumo criptográfico criptografado, viabilizando o posterior não repúdio pelo destinatário."
+     },
+     {
+      "n": 133,
+      "ref": "(CEBRASPE – 2026 – UNEAL – AAD (UNEAL))",
+      "gabarito": "Certo",
+      "texto": "Acerca de assinatura e certificação digital e da proteção de dados pessoais, julgue o item que se segue.\nNo processo de verificação de uma assinatura digital em infraestrutura de chaves públicas, além da validação da cadeia de certificação, realiza-se a checagem do status de revogação do certificado, por meio de mecanismos como CRL ou OCSP, bem como da vigência do certificado no instante da assinatura."
+     },
+     {
+      "n": 134,
+      "ref": "(CEBRASPE – 2026 – Pref Porto Velho – AFRM (Pref Porto Velho))",
+      "gabarito": "Letra A",
+      "texto": "Em uma comunicação eletrônica, Alice envia a Bruno um documento assinado digitalmente. Ao receber o arquivo, Bruno utiliza a chave pública correspondente para verificar a assinatura. A chave pública de Alice está vinculada à sua identidade por um certificado digital emitido por autoridade certificadora confiável.\nA partir dessa situação hipotética, assinale a opção correta.\na) Bruno conseguirá verificar a integridade e a autoria do documento, e o certificado digital permitirá associar a chave pública utilizada na verificação à identidade de Alice.\nb) A assinatura digital e o certificado digital têm a mesma finalidade: ocultar o conteúdo da comunicação contra terceiros.\nc) A verificação da assinatura digital exige que Bruno utilize sua própria chave privada, juntamente com o certificado digital de Alice, para validar o documento.\nd) Bruno conseguirá verificar a confidencialidade e a integridade do documento, pois a assinatura digital cifra o conteúdo com a chave privada da remetente.\ne) O certificado digital substitui a necessidade de uso de criptografia assimétrica, pois comprova, por si só, a integridade do documento recebido."
+     },
+     {
+      "n": 135,
+      "ref": "(CEBRASPE – 2026 – FAPEAL – GECT (FAPEAL))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, relativo a DNS spoofing e certificação digital.\nPara assinar digitalmente uma requisição de certificado, a autoridade certificadora (AC) utiliza a chave privada do titular do certificado, de modo que apenas ele possa validar sua autenticidade."
+     },
+     {
+      "n": 136,
+      "ref": "(CEBRASPE – 2025 – BDMG – Ana Desen (BDMG))",
+      "gabarito": "Errado",
+      "texto": "Acerca de assinaturas digitais, julgue o item a seguir.\nPor padrão, assinaturas digitais garantem a confidencialidade dos documentos."
+     },
+     {
+      "n": 137,
+      "ref": "(CEBRASPE – 2025 – BDMG – Ana Desen (BDMG))",
+      "gabarito": "Certo",
+      "texto": "Acerca de assinaturas digitais, julgue o item a seguir.\nTécnicas de assinatura digital visam garantir integridade em documentos digitais."
+     },
+     {
+      "n": 138,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Pesq (EMBRAPA))",
+      "gabarito": "Errado",
+      "texto": "Acerca de protocolos de certificação digital e assinaturas digitais, julgue o item a seguir. Nesse sentido, considere que a sigla AC, sempre que empregada, se refere a autoridade certificadora.\nAssinatura digitalizada e assinatura digital, para fins de integridade, possuem as mesmas propriedades de integridade quanto à verificação de documentos eletrônicos."
+     },
+     {
+      "n": 139,
+      "ref": "(FCC – 2026 – MPE SE – Ana (MPE SE))",
+      "gabarito": "Letra B",
+      "texto": "Um Ministério Público precisa implementar um sistema de assinatura e verificação de documentos digitais para tramitação segura entre promotores. Alguns analistas sugeriram utilizar apenas criptografia simétrica, outros propuseram criptografia assimétrica.\nNesse contexto, a solução para garantir autenticidade e não repúdio dos documentos é:\na) adotar criptografia simétrica, mas com múltiplas chaves diferentes para cada par de promotores, garantindo que apenas os envolvidos possam validar as assinaturas.\nb) utilizar criptografia assimétrica corretamente, pois a chave privada do promotor assina o documento e a chave pública correspondente permite a qualquer pessoa verificar a assinatura.\nc) usar criptografia assimétrica, mas com a chave pública para assinar o documento e a chave privada para validar, pois isso garante que todos possam verificar a identidade do autor.\nd) implementar hashing SHA-256 sobre os documentos e armazenar os valores em planilha, sem usar chaves; assim é possível verificar a autoria e integridade.\ne) entregar certificados digitais autoassinados a cada promotor, pois assim não é necessária uma infraestrutura de chave pública (PKI)."
+     },
+     {
+      "n": 140,
+      "ref": "(FCC – 2026 – MPE SE – Ana (MPE SE))",
+      "gabarito": "Letra B",
+      "texto": "O setor de segurança da informação de um órgão público está planejando a comunicação de dados sigilosos entre diferentes varas e com sistemas externos. Para garantir a confidencialidade e a integridade das informações processuais, a equipe precisa adotar uma solução de criptografia robusta.\nConsiderando o grande volume de dados e que a autenticação e a integridade das partes (assinaturas digitais) são essenciais, a combinação de técnicas e características criptográficas mais adequada para esse cenário é:\na) Utilizar a criptografia simétrica para o transporte dos dados, pois ela é a mais segura para grandes volumes, e certificados digitais para garantir que apenas as partes autorizadas possam descriptografar a mensagem.\nb) Empregar a criptografia simétrica para a codificação do grande volume de dados por sua alta velocidade, enquanto a criptografia assimétrica é usada para a troca segura da chave simétrica. Para garantir a autenticidade e a integridade, são usados hashes e assinaturas digitais.\nc) Aplicar apenas a criptografia assimétrica para todo o processo, pois ela é mais segura e dispensa o uso de chaves simétricas, simplificando a gestão de chaves em larga escala.\nd) Utilizar a função hash para criptografar os dados em trânsito, pois ela garante a integridade e a confidencialidade dos dados de forma eficiente, sem a necessidade de chaves.\ne) Adotar a criptografia simétrica para a codificação de todas as mensagens e usar um certificado digital apenas para a identificação do servidor, sem a necessidade de chaves assimétricas para a troca de chaves."
+     },
+     {
+      "n": 141,
+      "ref": "(FCC – 2026 – MPE SE – Tec (MPE SE))",
+      "gabarito": "Letra E",
+      "texto": "Um escritório de advocacia precisa enviar petições eletrônicas a um Tribunal. Para isso, os advogados utilizam um certificado digital ICP-Brasil. Antes do envio, o sistema exige que o documento seja assinado digitalmente.\nA principal função da assinatura digital nesse processo é\na) permitir que o documento seja aberto somente com senha definida pelo advogado.\nb) substituir a necessidade de protocolo junto ao Tribunal.\nc) garantir que o documento foi criptografado com a chave pública do Tribunal.\nd) garantir a confidencialidade absoluta do conteúdo do documento.\ne) garantir a autoria e a integridade do documento enviado."
+     },
+     {
+      "n": 142,
+      "ref": "(FCC – 2026 – MPE SE – Ana (MPE SE))",
+      "gabarito": "Letra C",
+      "texto": "No âmbito do Poder Judiciário, a proteção da integridade, confidencialidade e autenticidade das informações é essencial, sobretudo em processos eletrônicos. Considerando os conceitos de criptografia simétrica, criptografia assimétrica, certificados digitais e funções de hash, é correto afirmar que\na) a criptografia simétrica é utilizada exclusivamente para autenticação de usuários nos sistemas judiciais, substituindo a necessidade de senha ou certificado digital.\nb) a criptografia simétrica é mais segura que a criptografia assimétrica porque utiliza chaves públicas e privadas diferentes, reduzindo a chance de ataque por força bruta.\nc) em sistemas de processo eletrônico, utiliza-se criptografia assimétrica para assinatura digital, garantindo autoria e não repúdio, enquanto as funções de hash asseguram a integridade dos documentos judiciais.\nd) os certificados digitais não têm relação com a Autoridade Certificadora (AC); sua validação depende apenas do par de chaves criptográficas gerado pelo usuário.\ne) as funções de hash podem ser revertidas para recuperar o documento original, sendo por isso utilizadas em conjunto com a assinatura digital para sigilo do conteúdo."
+     },
+     {
+      "n": 143,
+      "ref": "(FGV – 2026 – AMAZUL – ADTND (AMAZUL))",
+      "gabarito": "Letra D",
+      "texto": "A assinatura digital é um mecanismo crucial na segurança da informação que utiliza a criptografia assimétrica para garantir determinados princípios.\nAssinale a opção que descreve incorretamente um dos princípios fundamentais da segurança da informação, garantidos tecnicamente pelo uso de uma assinatura digital válida, atrelada a um certificado digital emitido por uma Autoridade Certificadora (AC).\na) Autenticidade: Garante a identidade do signatário, confirmando quem assinou o documento.\nb) Integridade: Assegura que o conteúdo do documento não foi alterado após a assinatura.\nc) Não repúdio: Impede que o signatário negue ter assinado o documento, pois a assinatura é única e pessoal.\nd) Confidencialidade: Garante que a informação contida no documento só possa ser acessada por usuários autorizados.\ne) Validade jurídica: No Brasil, a assinatura digital possui validade legal e reconhecimento jurídico, amparada por legislação específica."
+     },
+     {
+      "n": 144,
+      "ref": "(FGV – 2026 – ALEGO – Ana Leg (ALEGO))",
+      "gabarito": "Letra A",
+      "texto": "Um servidor da ALEGO foi solicitado a colocar a assinatura digital em um documento. Ele procurou o setor de TI para responder a algumas dúvidas sobre o adequado manejo de documentos com assinatura digital.\nCom relação ao uso de assinaturas digitais, analise os itens a seguir:\nI. Em um documento PDF uma assinatura digital colocada em local diferente do local esperado não é válida, pois o selo deveria aparecer adequadamente no local da assinatura esperado.\nII. A boa prática aponta que documentos assinados digitalmente quando impressos diretamente perdem a(s) assinatura(s), no entanto, sua validade impressa pode ser mantida quando enviados digitalmente ao cartório oficial onde o documento será validado digitalmente, depois impresso e será reconhecido o documento como válido.\nIII. A data que aparece no “selo” (representação visual) das assinaturas em um documento PDF corresponde a prova final e tem valor legal.\nEstá correto o que se afirma em\na) II, apenas.\nb) I e II, apenas.\nc) II e III, apenas.\nd) I e III, apenas.\ne) I, II e III."
+     },
+     {
+      "n": 145,
+      "ref": "(FGV – 2026 – ALERO – Ana Leg (ALERO))",
+      "gabarito": "Letra C",
+      "texto": "Com o objetivo de assegurar a autenticidade, a integridade e o não repúdio de documentos digitais oficiais produzidos pelo setor jurídico da Assembleia, torna-se necessária a adoção de um mecanismo de assinatura digital fundamentado na Infraestrutura de Chaves Públicas (ICP).\nNesse contexto, assinale o conceito de criptografia essencial para a geração de uma assinatura digital, baseado no uso de um par de chaves matematicamente relacionadas, no qual a chave privada, de conhecimento exclusivo do signatário, é utilizada para proteger o resumo criptográfico (hash) da informação.\na) Criptografia Simétrica.\nb) Função Hash Criptográfica.\nc) Criptografia Assimétrica.\nd) Esteganografia.\ne) Criptografia de Fluxo."
+     },
+     {
+      "n": 146,
+      "ref": "(VUNESP – 2026 – UNESP – Ana Inf (UNESP))",
+      "gabarito": "Letra E",
+      "texto": "Uma das funcionalidades oferecidas pela criptografia assimétrica é a assinatura digital de mensagens ou documentos. Um usuário A deseja assinar digitalmente um documento, garantindo sua integridade e autenticidade, com a intenção de que os usuários B e C possam verificar se essa assinatura é válida.\nNesse contexto, assinale a alternativa correta.\na) O documento deve ser assinado com as chaves públicas de B e C e validado por cada um deles com sua própria chave privada.\nb) O documento deve ser assinado com as chaves privadas de B e C e validado com a chave privada de A.\nc) O documento deve ser assinado com a chave privada de A e validado por B e C, cada um com sua própria chave pública.\nd) O documento deve ser assinado com a chave pública de A e validado com a chave privada de A.\ne) O documento deve ser assinado com a chave privada de A e validado com a chave pública de A."
+     },
+     {
+      "n": 147,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra C",
+      "texto": "F1 é funcionária da área de tecnologia de um determinado banco e precisa enviar mensagem com informação importante para seu colega F2, funcionário de outra agência desse mesmo banco, e garantir a ele que ela é realmente a remetente. Para isso, F1 resolveu usar recursos de criptografia assimétrica.\nNesse contexto, F1 deve\na) utilizar um algoritmo de chave única compartilhada, que permite cifrar e decifrar a mensagem, revelando a informação.\nb) utilizar sua chave pública para assinar digitalmente a mensagem, permitindo que F2, com o uso da chave secreta correspondente, verifique a origem da mensagem.\nc) empregar sua chave privada para assinar digitalmente a mensagem, permitindo que F2, com a chave pública correspondente, verifique a origem da mensagem.\nd) codificar a mensagem com a chave pública de F2, de modo que apenas ele possa descriptografá-la.\ne) usar a chave pública de F2 para assinar digitalmente a mensagem, permitindo que ele, com o uso da chave secreta correspondente, verifique a origem da mensagem."
+     },
+     {
+      "n": 148,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra A",
+      "texto": "O controle de autenticidade de dados tem um papel fundamental na segurança da informação e visa assegurar que os dados sejam genuínos, confiáveis e originários de sua fonte declarada. Tal controle é uma proteção importante contra a falsificação de identidade e outros tipos de fraude de identidade. Um mecanismo de\nsegurança amplamente usado para assegurar a autenticidade de dados é a(o)\na) assinatura digital\nb) chave pública\nc) chave simétrica\nd) envelope digital\ne) hash"
+     }
+    ]
+   },
+   {
+    "topico": "Certificado Digital",
+    "questoes": [
+     {
+      "n": 149,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Errado",
+      "texto": "No que se refere às características e ao uso de assinatura digital e certificação digital, julgue o item a seguir.\nUm certificado digital válido garante que a chave privada correspondente nunca foi comprometida."
+     },
+     {
+      "n": 150,
+      "ref": "(CEBRASPE – 2026 – FUNPRESP-JUD – Ana (FUNPRESP-JUD))",
+      "gabarito": "Errado",
+      "texto": "No que se refere a criptografia, a proteção de dados em trânsito e em repouso, a sistemas criptográficos e aos principais protocolos em criptografia, bem como a assinatura e certificação digital, julgue o item a seguir.\nO certificado digital do tipo A1, emitido sob a cadeia de confiança da ICP-Brasil, caracteriza-se pelo armazenamento do par de chaves criptográficas em um dispositivo de hardware móvel dedicado, como cartões inteligentes ou tokens criptográficos, o que demanda o uso de leitores específicos para a validação."
+     },
+     {
+      "n": 151,
+      "ref": "(CEBRASPE – 2026 – SEPLAG AL – EGP (SEPLAG AL))",
+      "gabarito": "Certo",
+      "texto": "No que concerne à certificação digital, julgue o seguinte item.\nArquivos .pem são arquivos de texto baseados em codificação Base64."
+     },
+     {
+      "n": 152,
+      "ref": "(CEBRASPE – 2026 – SEPLAG AL – EGP (SEPLAG AL))",
+      "gabarito": "Errado",
+      "texto": "No que concerne à certificação digital, julgue o seguinte item.\nO formato PEM permite que, em um arquivo, possa haver um único certificado ou uma cadeia inteira, mas não um certificado com chave privada."
+     },
+     {
+      "n": 153,
+      "ref": "(CEBRASPE – 2026 – TCE RN – Ana Adm (TCE RN))",
+      "gabarito": "Certo",
+      "texto": "Acerca das tecnologias de segurança, bem como da assinatura e da certificação digital, julgue o item que se segue.\nA confiança em um certificado digital depende de uma cadeia de certificação válida, na qual uma autoridade certificadora confiável atesta a associação entre a chave pública e a identidade do titular."
+     },
+     {
+      "n": 154,
+      "ref": "(CEBRASPE – 2026 – UNEAL – AAD (UNEAL))",
+      "gabarito": "Errado",
+      "texto": "A respeito de segurança em redes e tratamento de incidentes, das propriedades avançadas de algoritmos criptográficos, da gestão de processos em sistemas operacionais Linux e da arquitetura lógica em serviços de diretório, julgue o item seguinte.\nAo emitir um certificado digital no padrão ICP-Brasil, a autoridade certificadora valida o documento, assinando-o com a chave privada do próprio usuário, o que garante o não repúdio de ponta a ponta."
+     },
+     {
+      "n": 155,
+      "ref": "(CEBRASPE – 2026 – TELEBRAS – Esp GT (TELEBRAS))",
+      "gabarito": "Certo",
+      "texto": "Em relação a sistemas de detecção de intrusão, segurança de servidores e de sistemas operacionais, certificação digital e políticas de segurança, julgue o item seguinte.\nA verificação de uma assinatura digital baseada em certificado X.509 permite comprovar a integridade do conteúdo assinado e a vinculação da chave pública ao titular do certificado, desde que a cadeia de certificação e o estado de revogação sejam devidamente validados."
+     },
+     {
+      "n": 156,
+      "ref": "(CEBRASPE – 2026 – UDESC – TUD (UDESC))",
+      "gabarito": "Certo",
+      "texto": "Acerca de criptografia, tecnologias de segurança, assinatura e certificação digital, julgue o item subsequente.\nEm uma aplicação corporativa que estabelece conexões TLS com autenticação baseada em certificados X.509, a aceitação do certificado apresentado pelo servidor exige a validação da cadeia de certificação até uma âncora de confiança presente no repositório confiável do cliente, bem como a verificação do período de validade, da correspondência do nome do servidor e do status de revogação, antes do estabelecimento da sessão segura."
+     },
+     {
+      "n": 157,
+      "ref": "(CEBRASPE – 2026 – INFRA S.A. – Analista (INFRA S.A.))",
+      "gabarito": "Certo",
+      "texto": "Acerca dos aspectos técnicos importantes para que uma assinatura digital ocorra e dos tipos de formatos de certificados digitais, julgue o item a seguir.\nUm certificado digital no formato PEM normalmente é um texto ASCII, codificado em Base64, delimitado por -----BEGIN CERTIFICATE-----."
+     },
+     {
+      "n": 158,
+      "ref": "(CEBRASPE – 2026 – TCE RN – AudCE (TCE RN))",
+      "gabarito": "Certo",
+      "texto": "No que se refere a autenticação por meio de certificados e de biometria, julgue o item a seguir.\nA autenticação baseada em certificados digitais no padrão X.509 utiliza criptografia de chave pública, em que o usuário comprova a posse da chave privada correspondente ao certificado durante o processo de autenticação, e o servidor é capaz de validar a assinatura utilizando a chave pública contida no certificado."
+     },
+     {
+      "n": 159,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, relativo à certificação digital, à gestão de riscos e ao disposto na Lei n.º 13.709/2018 (Lei Geral de Proteção de Dados Pessoais − LGPD).\nUm certificado digital X.509 pode ser considerado confiável para estabelecer a identidade de uma entidade se o campo CN (common name) contiver o nome correto da entidade, pois o CN é suficiente para validar a autenticidade do certificado."
+     },
+     {
+      "n": 160,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "A respeito da certificação digital, julgue o item a seguir.\nDevido a suas normas, seus padrões e seus procedimentos específicos, a assinatura eletrônica avançada é a que possui nível mais elevado de confiabilidade."
+     },
+     {
+      "n": 161,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "A respeito da certificação digital, julgue o item a seguir.\nA certificação digital é entendida como a declaração de autenticidade das reproduções dos documentos arquivísticos digitais, emitida pela instituição responsável por sua preservação."
+     },
+     {
+      "n": 162,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "A respeito da certificação digital, julgue o item a seguir.\nPara os atos de transferência e registro de bens imóveis, é permitido o uso da assinatura eletrônica avançada."
+     },
+     {
+      "n": 163,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Certo",
+      "texto": "A respeito da certificação digital, julgue o item a seguir.\nNegociar e aprovar acordos de certificação bilateral estão entre as competências do Comitê Gestor da ICP Brasil."
+     },
+     {
+      "n": 164,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Certo",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nOs certificados digitais para pessoas físicas são emitidos pelas autoridades certificadoras, possuem prazo de validade e dependem da validação de identidade do solicitante."
+     },
+     {
+      "n": 165,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Errado",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nCaso um certificado digital seja revogado, permanecem válidas todas as assinaturas realizadas com este certificado anteriormente à sua revogação, independentemente de haver ou não mecanismos de carimbo de tempo associados às assinaturas antigas."
+     },
+     {
+      "n": 166,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – TJ TRF6)",
+      "gabarito": "Certo",
+      "texto": "Acerca de prevenção e combate a ataques a redes de computadores, criptografia e certificação digital, julgue o item a seguir.\nUm certificado digital possibilita a assinatura de documentos, a prova de identidade, a criptografia de dados e a garantia da integridade da informação gerada por seu detentor."
+     },
+     {
+      "n": 167,
+      "ref": "(CEBRASPE – 2025 – AEB – Tecno (AEB))",
+      "gabarito": "Letra B",
+      "texto": "O padrão utilizado para certificados digitais com chave pública é o\na) IETF.\nb) X.509.\nc) BASE64.\nd) CRL.\ne) ECDSA."
+     },
+     {
+      "n": 168,
+      "ref": "(CEBRASPE – 2025 – SEFAZ RJ – AFRE RJ)",
+      "gabarito": "Letra D",
+      "texto": "Os certificados digitais autoassinados são utilizados com baixo ou nenhum risco de segurança para as organizações\na) para criptografia de conteúdo de email pela Internet.\nb) no acesso de usuários externos a redes corporativas por meio de VPN.\nc) na proteção de tráfego entre servidores web e navegadores e de comunicações.\nd) em ambiente de desenvolvimento de software para testagem da comunicação segura pela rede.\ne) para assinatura digital de códigos de software em ambientes de produção."
+     },
+     {
+      "n": 169,
+      "ref": "(CEBRASPE – 2025 – TCE RS – APE (TCE-RS))",
+      "gabarito": "Certo",
+      "texto": "No que se refere a firewall e a filtro de pacotes, bem como a assinatura e certificado digitais, julgue os itens a seguir.\nOperações feitas com chave pública RSA pertencente a um certificado digital somente podem ser desfeitas com a chave privada correspondente."
+     },
+     {
+      "n": 170,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Certo",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nCompete ao Comitê Gestor da ICP Brasil definir níveis da cadeia de certificação e das regras operacionais das autoridades certificadoras e das autoridades de registro."
+     },
+     {
+      "n": 171,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Certo",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nDesde que previamente aprovados pelo Comitê Gestor da ICP Brasil, os acordos de certificação lateral ou cruzada poderão ser certificados por autoridade certificadora em nível imediatamente subsequente ao seu."
+     },
+     {
+      "n": 172,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nA função de autoridade gestora de políticas da ICP Brasil será exercida pelo Instituto Nacional de Tecnologia da Informação."
+     },
+     {
+      "n": 173,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nEntre as competências das autoridades certificadoras (AC) da ICP Brasil estão a de identificar e cadastrar usuários."
+     },
+     {
+      "n": 174,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Certo",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nDevem ser aceitas pelas pessoas jurídicas de direito público e pela administração pública direta e indireta as assinaturas eletrônicas qualificadas contidas em atas deliberativas de assembleias das pessoas jurídicas de direito privado."
+     },
+     {
+      "n": 175,
+      "ref": "(CEBRASPE – 2025 – PC DF – GAAPC (PC DF))",
+      "gabarito": "Errado",
+      "texto": "Em relação à Infraestrutura de Chaves Públicas Brasileira (ICP Brasil), julgue o item a seguir.\nO Instituto Brasileiro de Informação em Ciência e Tecnologia (IBICT) é a autoridade certificadora raiz da ICP Brasil."
+     },
+     {
+      "n": 176,
+      "ref": "(CEBRASPE – 2025 – ANM – ERM (ANM))",
+      "gabarito": "Certo",
+      "texto": "Acerca de hashes, ICP-Brasil, métodos de autenticação e autenticação baseada em múltiplos fatores, julgue o item que se segue.\nNa ICP-Brasil, autoridades certificadoras de segundo nível podem ser órgãos públicos ou privados, sendo responsáveis pelo processo de distribuição, gerenciamento e emissão de certificados digitais para outras entidades, como autoridades de registro."
+     },
+     {
+      "n": 177,
+      "ref": "(CEBRASPE – 2025 – TRT 10 – AJ TRT10)",
+      "gabarito": "Errado",
+      "texto": "Julgue o item subsecutivo, a respeito de técnicas e ferramentas de análise de segurança das aplicações, criptografia e infraestrutura de chaves públicas.\nA Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil), responsável por emitir certificados digitais e chaves públicas, não segue padrões internacionais de segurança como os definidos pela ISO e pelo NIST."
+     },
+     {
+      "n": 178,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Pesq (EMBRAPA))",
+      "gabarito": "Certo",
+      "texto": "Acerca de protocolos de certificação digital e assinaturas digitais, julgue o item a seguir. Nesse sentido, considere que a sigla AC, sempre que empregada, se refere a autoridade certificadora.\nSabendo-se que uma AC funciona como um terceiro confiável, se um documento for assinado digitalmente por um certificado digital de uma AC, esse tipo de identidade virtual permitirá a identificação segura e inequívoca do autor de uma mensagem."
+     },
+     {
+      "n": 179,
+      "ref": "(CEBRASPE – 2025 – TJ PA – AJ (TJ PA))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item que se segue, acerca de princípios e tecnologias de criptografia aplicados à segurança da informação.\nA autoridade certificadora do tempo (ACT) da ICP-Brasil administra os mecanismos de sincronização e adaptação temporal dos carimbos criptográficos em transações nacionais que perpassam diferentes fusos horários."
+     },
+     {
+      "n": 180,
+      "ref": "(CEBRASPE – 2024 – CAU BR – Ana (CAU BR))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item a seguir, a respeito de segurança, criptografia e automação.\nUm certificado digital do tipo A1 armazena a chave no próprio equipamento do usuário; no tipo A3, a chave é armazenada em dispositivos físicos portáteis, como tokens e cartões."
+     },
+     {
+      "n": 181,
+      "ref": "(FCC – 2026 – MPE AL – Tec (MPE AL))",
+      "gabarito": "Letra A",
+      "texto": "Em um Órgão Público Estadual, servidores relataram que, ao acessar o sistema interno de protocolo eletrônico pelo endereço https://intranet.portal.gov.br (URL Fictícia), o navegador passou a exibir o aviso Sua conexão não é privada e informa que o certificado apresentado não é confiável.\nO Técnico em Informática foi acionado para orientar os usuários e realizar verificação inicial do problema. Ao analisar o certificado exibido no navegador, constatou que ele está válido quanto à data de expiração, porém foi emitido por uma autoridade certificadora interna não reconhecida automaticamente pelos navegadores das estações de trabalho.\nConhecendo este cenário, a providência tecnicamente adequada é\na) instalar o certificado da autoridade certificadora interna como confiável nas estações de trabalho.\nb) reinstalar o navegador nas estações de trabalho afetadas para restaurar as configurações padrão de segurança.\nc) orientar os usuários a ignorarem o aviso de segurança e prosseguirem com o acesso ao sistema.\nd) desativar a verificação de certificados no navegador para impedir que novos alertas sejam exibidos.\ne) substituir o protocolo HTTPS por HTTP para evitar alertas relacionados ao certificado digital."
+     },
+     {
+      "n": 182,
+      "ref": "(FCC – 2025 – Pref SP – AMCI (CGM SP))",
+      "gabarito": "Letra D",
+      "texto": "Uma Prefeitura anunciou recentemente a expansão de serviços online, como agendamento de consultas médicas, solicitação de documentos e regularização de imóveis. Para garantir a autenticidade e a segurança das informações, a Administração Pública planeja implementar o uso de certificação digital. Nesse contexto, a certificação digital pode garantir autenticidade e segurança nas transações eletrônicas gerenciadas pela Prefeitura, pois\na) exige que o usuário compartilhe sua chave privada com a autoridade de saúde para validar sua identidade.\nb) utiliza criptografia simétrica, que é mais eficiente para autenticação do usuário do que métodos assimétricos.\nc) é baseada em senhas compartilhadas entre o emissor e o receptor, o que garante a autenticidade de documentos digitais.\nd) utiliza um par de chaves criptográficas assimétricas (privada e pública) para verificar a identidade do usuário e garantir a integridade dos documentos.\ne) cria um token de acesso único para cada transação, eliminando a necessidade de criptografia."
+     },
+     {
+      "n": 183,
+      "ref": "(FGV – 2026 – TCE SC – AFCE (TCE-SC))",
+      "gabarito": "Letra B",
+      "texto": "Um Auditor do TCE-SC utiliza um token com certificado digital para assinar eletronicamente um despacho. Esse processo garante a integridade e o não repúdio.\nA tecnologia que utiliza um par de chaves, uma pública e uma privada, sendo a privada usada para assinar o documento, e a pública, para verificar a assinatura, é a(o)\na) Criptografia Simétrica.\nb) Criptografia Assimétrica.\nc) Criptografia por Substituição.\nd) Algoritmo de Hashing MD5.\ne) Autenticação de Fator Único."
+     },
+     {
+      "n": 184,
+      "ref": "(FGV – 2026 – AMAZUL – ADTND (AMAZUL))",
+      "gabarito": "Letra B",
+      "texto": "Os certificados digitais no padrão ICP-Brasil são classificados em diferentes tipos, sendo os mais comuns o A1 e o A3. Cada tipo possui características específicas quanto ao seu armazenamento e nível de segurança. A principal diferença prática entre um certificado tipo A1 e um tipo A3 reside no local onde a chave privada é gerada e armazenada.\nAssinale a opção que descreve corretamente o armazenamento e a validade típicos do certificado digital tipo A3.\na) É armazenado diretamente no navegador web do computador ou em um arquivo no disco rígido, com validade máxima de 12 meses.\nb) É armazenado em um dispositivo físico seguro e inviolável, como um smart card (cartão inteligente) ou token USB, com validade de 12 ou 36 meses.\nc) É um certificado de software que oferece o menor nível de segurança, sendo ideal para transações de baixo risco e com validade de até 5 anos.\nd) É um certificado exclusivo para servidores web (SSL/TLS), garantindo a segurança de sites, e não pode ser usado para assinar documentos pessoais.\ne) É um tipo de certificado em nuvem (cloud), que dispensa o uso de hardware específico e possui validade indeterminada."
+     },
+     {
+      "n": 185,
+      "ref": "(FGV – 2026 – TCE PE – AUCE (TCE-PE))",
+      "gabarito": "Letra E",
+      "texto": "Ao planejar a aquisição de certificados digitais ICP-Brasil para seus servidores públicos, a equipe de infraestrutura de um órgão estadual discute as diferenças entre os certificados A1 e A3 e os mecanismos utilizados para verificar a situação dos certificados emitidos.\nNesse contexto, é correto afirmar que\na) no certificado A1, a chave privada fica exclusivamente em dispositivo criptográfico físico, e sua situação é verificada apenas pelo prazo de validade indicado no certificado.\nb) no certificado A3, a chave privada fica em arquivo exportável instalado no computador do titular, e sua revogação é verificada exclusivamente pela Autoridade de Registro.\nc) os certificados A1 e A3 diferem apenas quanto ao prazo de validade, pois ambos armazenam a chave privada em arquivo de software mantido no equipamento do titular.\nd) no certificado A1, a chave privada fica armazenada em software, enquanto o certificado A3 exige necessariamente token ou cartão, dispensando consulta sobre eventual revogação.\ne) no certificado A1, a chave privada fica armazenada em software; no A3, fica protegida em dispositivo criptográfico físico ou remoto, e sua situação pode ser verificada por LCR ou OCSP."
+     },
+     {
+      "n": 186,
+      "ref": "(FGV – 2026 – ALEGO – Ana Leg (ALEGO))",
+      "gabarito": "Letra D",
+      "texto": "O certificado digital é um documento eletrônico que identifica uma pessoa, uma empresa, um site ou um servidor. Este documento é emitido por uma Autoridade Certificadora, que é a entidade responsável por emitir, distribuir, renovar, revogar e gerenciar os certificados digitais. Com relação ao uso de certificados digitais, analise os itens a seguir:\nI. No Brasil o modelo adotado é o de certificação com raiz única, sendo que o Instituto Nacional de Tecnologia da Informação (ITI), além de desempenhar o papel de Autoridade Certificadora Raiz (AC-Raiz) também tem a função de credenciar e descredenciar os demais participantes da cadeia, supervisionar e auditar os processos.\nII. A Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil) é uma cadeia hierárquica de confiança que viabiliza a emissão de certificados digitais para a identificação virtual, sendo que um certificado emitido por qualquer autoridade certificadora ICP- Brasil deva funcionar em qualquer sistema, inclusive nos sites e serviços de entidades de organização profissional.\nIII. No âmbito da ICP-Brasil é necessário um certificado digital, dos tipos diferentes A1 ou A3, emitido por uma autoridade certificadora credenciada junto à ICP- Brasil, com prazo indeterminado de validade após iniciar seu prazo de criação do certificado digital, para que determinado documento digital seja validado.\nEstá correto o que se afirma em\na) I, apenas.\nb) II, apenas.\nc) III, apenas.\nd) I e II, apenas.\ne) II e III, apenas."
+     },
+     {
+      "n": 187,
+      "ref": "(FGV – 2026 – TJ RJ – AJ (TJ RJ))",
+      "gabarito": "Letra C",
+      "texto": "O Instituto Nacional de Tecnologia da Informação (ITI) é uma autarquia federal, vinculada ao Ministério da Gestão e da Inovação em Serviços Públicos, com a finalidade de ser a Autoridade Certificadora Raiz (AC Raiz) da Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil).\nA cadeia de confiança no uso de certificados digitais é assegurada pelo(a):\na) uso de tokens criptográficos conectados ao computador;\nb) envio da chave privada para a AC Raiz por uma conexão segura;\nc) hierarquia entre AC Raiz, AC Intermediária e certificados emitidos;\nd) estabelecimento da comunicação por meio de uma rede virtual privada;\ne) redundância gerada pelo armazenamento da chave privada em múltiplos servidores."
+     },
+     {
+      "n": 188,
+      "ref": "(FGV – 2026 – MPE ES – AE (MPE ES))",
+      "gabarito": "Letra E",
+      "texto": "A integridade da identidade digital e a autenticidade de documentos em ambientes de rede dependem de uma arquitetura estruturada conhecida como Infraestrutura de Chaves Públicas (PKI – Public Key Infrastructure).\nGraças ao uso de certificados digitais e a uma hierarquia de confiança, é possível garantir que uma chave pública pertence, de fato, à entidade que a apresenta, evitando ataques de personificação.\nCom relação aos componentes desse ecossistema e o seu funcionamento, assinale a afirmativa correta.\na) O certificado X.509 armazena, primordialmente, a chave simétrica do usuário, funcionando como um repositório público para simplificar a decifragem de informações.\nb) A Autoridade de Registro (AR) é a entidade responsável por assinar digitalmente o certificado final, substituindo a necessidade de uma Autoridade Certificadora (AC) em redes locais.\nc) A Autoridade Certificadora (AC) utiliza a sua própria chave pública para realizar a assinatura digital dos certificados dos usuários, garantindo que o conteúdo do documento seja criptografado e ilegível para terceiros.\nd) As Listas de Revogação de Certificados (Certificate Revocation List – CRL) armazenam todas as chaves privadas que já foram utilizadas em uma PKI, permitindo que qualquer usuário recupere sua chave em caso de perda.\ne) A confiança em um certificado digital baseia-se em uma \"cadeia de confiança\", onde a validade do certificado de um site é atestada pela assinatura digital de uma Autoridade Certificadora (AC) reconhecida pelo sistema ou navegador."
+     },
+     {
+      "n": 189,
+      "ref": "(FGV – 2025 – AGESAN RS – Ag (AGESAN RS))",
+      "gabarito": "Letra B",
+      "texto": "Ao acessar um site com certificado SSL expirado no Google Chrome, o usuário vê o seguinte erro: NET::ERR_CERT_DATE_INVALID Sobre o erro, avalie as afirmativas a seguir.\nI. O usuário pode ignorá-lo temporariamente clicando em “Avançado > Continuar”.\nII. É solucionado permanentemente por meio da atualização do certificado no servidor de origem.\nIII. É resolvido por meio da desativação do “Use secure DNS”.\nEstá correto o que se afirma em\na) I, apenas.\nb) II, apenas.\nc) I e II, apenas.\nd) II e III, apenas.\ne) I, II e III."
+     },
+     {
+      "n": 190,
+      "ref": "(FGV – 2025 – MPU – Ana MPU)",
+      "gabarito": "Letra E",
+      "texto": "Joana estava acessando algumas páginas na Internet e recebia a mensagem com problemas por falta de verificação de certificado. Ela sabe que, para evitar um gargalo no acesso a certificados, não existe uma única raiz, e sim várias raízes com suas autoridades de registro e autoridades certificadoras. Contudo, Joana identificou que seu problema consistia no não carregamento, efetuado por padrão, das chaves públicas das raízes principais em seu navegador.\nPara resolver o problema, Joana, corretamente, fez uma recarga manual:\na) da corrente de confiança;\nb) do caminho de certificação;\nc) da lista de certificados revogados;\nd) nos dados de autoridades regionais;\ne) da âncora de confiança."
+     },
+     {
+      "n": 191,
+      "ref": "(FGV – 2025 – TCE PE – AUCE (TCE-PE))",
+      "gabarito": "Letra B",
+      "texto": "A Infraestrutura de Chaves Públicas (PKI) é um conjunto de políticas, procedimentos, tecnologias e entidades responsáveis por gerenciar a emissão, renovação, revogação e uso de certificados digitais. Entre seus principais componentes estão entidades como a Autoridade Certificadora (CA), a Autoridade de Registro (RA), o Diretório e o Módulo de Validação.\nA esse respeito, relacione os componentes da Infraestrutura de Chaves Públicas (PKI) listados a seguir às respectivas funções.\n1. Autoridade Certificadora\n2. Autoridade de Registro\n3. Diretório\n4. Módulo de Validação\n( ) Verifica a identidade dos solicitantes de certificados e encaminha a solicitação.\n( ) Armazena e disponibiliza certificados públicos e listas de revogação.\n( ) Verifica, em tempo real, o status dos certificados quanto à sua validade ou revogação.\n( ) Emite, assina digitalmente e revoga certificados digitais.\nA relação correta, segundo a ordem apresentada, é:\na) 1 – 2 – 3 – 4.\nb) 2 – 3 – 4 – 1.\nc) 3 – 1 – 2 – 4.\nd) 2 – 4 – 3 – 1.\ne) 4 – 2 – 1 – 3."
+     },
+     {
+      "n": 192,
+      "ref": "(FGV – 2025 – TCE PE – ACE (TCE-PE))",
+      "gabarito": "Letra C",
+      "texto": "O certificado digital é um componente fundamental da Infraestrutura de Chave Pública (PKI) e desempenha papel fundamental na segurança digital.\nAssinale a afirmativa que descreve corretamente a principal função de um certificado digital.\na) Armazenar senhas de usuários de forma criptografada para acesso a sistemas.\nb) Gerar chaves de criptografia simétricas e assimétricas para comunicação ponto a ponto em tempo real.\nc) Associar uma chave pública à identidade de uma pessoa, servidor ou dispositivo, validada por uma Autoridade Certificadora.\nd) Garantir a integridade de dados transmitidos por meio de assinatura digital com chave privada.\ne) Criptografar, por meio da função hash, o tráfego de internet de um usuário para garantir seu anonimato."
+     },
+     {
+      "n": 193,
+      "ref": "(FGV – 2025 – CGE SP – AEC (CGE SP))",
+      "gabarito": "Letra B",
+      "texto": "No âmbito da ICP-Brasil, certificados digitais podem ser revogados antes do término da validade quando há comprometimento da chave privada.\nNesse contexto, assinale a opção que apresenta o mecanismo usado para verificar o estado de revogação de certificados digitais em tempo real.\na) LCR (Lista de Certificados Revogados)\nb) OCSP (Online Certificate Status Protocol)\nc) Timestamp Authority.\nd) CRL Distribution Point.\ne) Certificate Pinning."
+     },
+     {
+      "n": 194,
+      "ref": "(FGV – 2025 – MPE RJ – Ana (MPE RJ))",
+      "gabarito": "Letra E",
+      "texto": "Uma arquitetura de chaves públicas (PKI) oferece suporte à distribuição e identificação de chaves criptográficas públicas, permitindo que os participantes (usuários e computadores) troquem dados com segurança através da Internet e verifiquem as identidades das partes.\nConsiderando as arquiteturas PKI, analise as afirmativas a seguir.\nI. Somente alguns participantes podem ler um certificado para determinar se o nome ou a chave pública do proprietário do certificado são válidas.\nII. Qualquer participante pode verificar se o certificado foi originado pela autoridade de certificação e se não é falsificado.\nIII. Somente a autoridade de certificação pode criar e atualizar certificados.\nIV. Qualquer participante pode verificar se o certificado está válido no momento.\nEstá correto o que se afirma em\na) I e II, apenas.\nb) II e III, apenas.\nc) III e IV, apenas.\nd) I, II e III, apenas.\ne) II, III e IV, apenas."
+     },
+     {
+      "n": 195,
+      "ref": "(FGV – 2025 – ALEAM – Ag Leg (ALEAM))",
+      "gabarito": "Letra A",
+      "texto": "Durante a implantação de autenticação segura em uma rede corporativa, o administrador de sistemas decidiu emitir certificados digitais para todos os servidores e usuários. Após o processo de instalação, um dos certificados precisou ser revogado, pois foi identificado que a chave privada correspondente havia sido exposta durante uma manutenção. Considerando o funcionamento da infraestrutura de chaves públicas (ICP) e o ciclo de vida dos certificados digitais, assinale a afirmativa correta.\na) A revogação de um certificado digital deve ser solicitada à Autoridade Certificadora (AC), que o inclui em uma lista de certificados revogados (CRL).\nb) Um certificado digital pode ser reutilizado indefinidamente, desde que a chave pública permaneça válida, mesmo após a exposição da chave privada.\nc) O processo de instalação de um certificado substitui automaticamente a chave privada comprometida, dispensando revogação manual.\nd) A solicitação de um novo certificado é feita diretamente ao servidor de destino, sem envolvimento de Autoridade Certificadora (AC).\ne) A revogação de um certificado é irreversível apenas se o certificado estiver expirado."
+     },
+     {
+      "n": 196,
+      "ref": "(FGV – 2024 – Pref SJC – Ana GM (Pref SJC))",
+      "gabarito": "Letra A",
+      "texto": "Um importante procedimento de segurança da informação, que é a garantia da integridade e autenticidade dos documentos trocados pela Internet, pode ser obtido com o uso de certificados digitais.\nAvalie as seguintes afirmativas sobre o uso de certificados digitais:\nI. Certificados digitais podem ser usados para gerar assinaturas digitais em documentos.\nII. Certificados digitais aumentam o desempenho e a velocidade de transferência de informações na Internet.\nIII. Um certificado digital, uma vez emitido, não pode ser revogado antes do fim de sua validade.\nEstá correto o que se afirma em\na) I, apenas.\nb) II, apenas.\nc) I e III, apenas.\nd) II e III, apenas.\ne) I, II e III."
+     },
+     {
+      "n": 197,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban I (BANESE))",
+      "gabarito": "Letra A",
+      "texto": "A integridade é um dos pilares da segurança da informação. O controle de integridade permite determinar alteração ou destruição intencional e alteração ou perda acidental de dados, ou seja, assegura que as alterações nos dados sejam detectáveis. Um mecanismo de segurança amplamente usado para produzir o código de verificação de integridade é o(a)\na) resumo de mensagem\nb) certificado digital\nc) envelope digital\nd) cifragem simétrica\ne) senha de uso único"
+     },
+     {
+      "n": 198,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra A",
+      "texto": "Uma Autoridade Certificadora (AC), participante de uma cadeia de autoridades certificadoras com uma Autoridade Certificadora Raiz (ACRaiz), emitiu um certificado digital para uma pessoa física (PF). Esse certificado contém vários campos importantes, como os dados do requerente do certificado e os dados do emissor do certificado.\nEsse certificado obrigatoriamente deve conter\na) a chave pública da PF\nb) a chave pública da AC\nc) a chave pública da ACRaiz\nd) ambas as chaves públicas da AC e da PF\ne) ambas as chaves públicas da AC e da ACRaiz"
+     },
+     {
+      "n": 199,
+      "ref": "(CESGRANRIO – 2025 – BANESE – Tec Ban III (BANESE))",
+      "gabarito": "Letra C",
+      "texto": "Mecanismos de segurança combinam técnicas e ações para implementar serviços de segurança. Dentre esses mecanismos, há um que visa à comprovação da autoria e da integridade de documentos em forma eletrônica, com a utilização de processo de certificação disponibilizado pela ICP-Brasil, e que possui o nível mais elevado de confiabilidade a partir de suas normas, de seus padrões e de seus procedimentos específicos. Tal mecanismo é a assinatura\na) eletrônica simples\nb) eletrônica avançada\nc) eletrônica qualificada\nd) digitalizada simples\ne) digitalizada avançada"
+     },
+     {
+      "n": 200,
+      "ref": "(CESGRANRIO – 2024 – IPEA – TPP (IPEA))",
+      "gabarito": "Letra A",
+      "texto": "A entidade J enviou uma mensagem (M) assinada para a entidade K, utilizando o padrão RSA de assinatura digital. A assinatura digital (AD) de M está acompanhada do certificado digital de J (CertJ/AC), emitido pela Autoridade Certificadora (AC). A entidade K tem confiança na AC; logo, o certificado digital da AC (CertAC/AC), emitido pela própria AC, está armazenado na sua base de certificados digitais confiáveis. Ambos os certificados digitais CertJ/AC e CertAC/AC passaram no teste de validação de certificados digitais, e a cadeia de certificados está verificada com sucesso.\nComo parte do processo de verificação da AD de M, a entidade K deve decriptar a AD com a(as) chave(s)\na) pública de J, presente em CertJ/AC\nb) pública de AC, presente em CertAC/AC\nc) públicas de J e de AC, presentes, respectivamente, em CertJ/AC e CertAC/AC\nd) pública de J e a privada de AC, presentes, respectivamente, em CertJ/AC e CertAC/AC\ne) privada de J e a pública de AC, presentes, respectivamente, em CertJ/AC e CertAC/AC"
+     }
+    ]
+   }
+  ]
+ }
+}
