@@ -137,16 +137,22 @@ QUALIDADE
 - Retorne somente o texto do item, sem introdução nem despedida.
 - Quadro "Essencial de Prova": siga o modelo acima (uma linha por conceito, até 12 palavras cada).`;
 
-function questoesDoTopico(aulaId, topicoNome, topicoIdx) {
-  try {
-    const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'entregas', String(aulaId).replace(/[^\w-]/g, ''), 'questoes.json'), 'utf8'));
-    const lista = (all.aulas || {})[aulaId];
-    if (!lista) return [];
-    const t = lista.find((x) => norm(x.topico) === norm(topicoNome)) || lista[topicoIdx];
-    return t ? t.questoes : [];
-  } catch (e) {
-    return [];
+function questoesDoTopico(aulaId, topicoNome, topicoIdx, aulaTitulo) {
+  // As questões do Word ficam em entregas/<aula>/questoes.json. A pasta é achada pelo id da aula ou pelo código no título (ex.: SI03 -> si03).
+  const limpa = (x) => String(x || '').replace(/[^\w-]/g, '');
+  const cod = ((/([A-Za-z]{2}\d+)/.exec(String(aulaTitulo || '')) || [])[1] || '').toLowerCase();
+  const chaves = [limpa(aulaId), limpa(cod)].filter(Boolean);
+  for (const k of chaves) {
+    try {
+      const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'entregas', k, 'questoes.json'), 'utf8'));
+      const aulas = all.aulas || {};
+      const lista = aulas[aulaId] || aulas[k] || aulas[cod] || Object.values(aulas)[0];
+      if (!lista) continue;
+      const t = lista.find((x) => norm(x.topico) === norm(topicoNome)) || lista[topicoIdx];
+      return t ? t.questoes : [];
+    } catch (e) { /* tenta a próxima chave */ }
   }
+  return [];
 }
 
 function montarPedido(b, questoes) {
@@ -204,7 +210,7 @@ module.exports = async (req, res) => {
   try {
     const b = await readBody(req);
     if (!b || !b.aulaId || !b.topico || !b.no || !b.no.nome) return res.status(400).json({ error: 'Pedido inválido' });
-    const questoes = questoesDoTopico(b.aulaId, b.topico, (b.topicoIdx || 1) - 1);
+    const questoes = questoesDoTopico(b.aulaId, b.topico, (b.topicoIdx || 1) - 1, b.aula);
     const pedido = montarPedido(b, questoes);
     if (simular) {
       // Mostra exatamente o que seria enviado, sem chamar a IA e sem custo.
