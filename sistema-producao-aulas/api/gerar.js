@@ -28,18 +28,21 @@ A aula deve soar como um professor conduzindo o raciocínio do aluno, não como 
 - Comparação ou contraste (A versus B): frases que contrapõem os dois lados (o primeiro faz X; o segundo, Y) ou tabela curta se as questões pedirem. Não faça duas listas separadas.
 - Causa e consequência, ou limite ("serve para X, mas não garante Y"): um parágrafo que conduz o raciocínio e, se houver pegadinha real, o vermelho no próprio texto.
 - Classificação ou tipos (A, B e C): uma frase de introdução e a lista dos tipos (ou quadro [Esclarecendo]).
-- Propriedades ou requisitos enumeráveis (3 ou mais itens de mesma natureza e que o aluno precisa memorizar): aí sim uma lista com marcadores "- **Rótulo:** frase curta".
+- Enumeração de 3 ou mais elementos paralelos (propriedades, limites, funções, requisitos, exclusões, componentes): lista com marcadores, introduzida por uma frase com dois-pontos. Ver REGRA DE LISTA. Isso pode aparecer em qualquer item, inclusive em itens simples.
 - Regra, exceção ou armadilha: a regra em uma frase e o [Atenção] só se a pegadinha for real.
 - Cenário prático: depois da explicação, um [Exemplificando].
-PROIBIDO como fórmula: a frase "Suas principais características são:" (e variações como "Suas características são:", "Entre suas características, destacam-se:", "Seus principais pontos são:"). Não a use como introdução padrão de lista. Se for mesmo preciso enumerar propriedades, introduza a lista com uma frase que diga ALGO sobre o assunto (ex.: "A assinatura digital entrega três garantias ao receptor:") ou, melhor, escreva em texto corrido.
-Lista de características não é obrigatória em item algum. Nunca construa o item no esqueleto "definição → esquema → lista → quadro de atenção → exemplo": use só as peças de que o conteúdo precisa, e a maioria dos itens usa duas ou três no máximo.
+O que se evita NÃO é a lista, e sim a lista automática e a fórmula. PROIBIDO como fórmula: a frase "Suas principais características são:" (e variações como "Suas características são:", "Entre suas características, destacam-se:", "Seus principais pontos são:"). Não a use como introdução padrão de lista. Se for mesmo preciso enumerar propriedades, introduza a lista com uma frase que diga ALGO sobre o assunto (ex.: "A assinatura digital entrega três garantias ao receptor:") ou, melhor, escreva em texto corrido.
+Lista não é obrigatória em item algum, mas é obrigatória onde houver enumeração de 3 ou mais elementos paralelos. Nunca construa o item no esqueleto "definição → esquema → lista → quadro de atenção → exemplo": use só as peças de que o conteúdo precisa, e a maioria dos itens usa duas ou três no máximo.
 Varie de verdade: o pedido informa a estrutura dos itens anteriores; não repita a mesma forma em itens seguidos. Alterne frases de abertura (não comece vários itens com "X é um/uma…" no mesmo ritmo quando outra construção servir: "Para … usa-se …", "Quando … acontece …", "O objetivo de … é …"), mas sem perder a definição clara. Dê ligação entre os itens ("Por isso…", "Em contrapartida…", "Com isso, …") para o texto conduzir o raciocínio, e não ser uma sequência de blocos soltos.
 
 RECURSOS (o sistema converte para o Word)
 - **negrito**: o termo definido, rótulos de lista e propriedades do conceito.
 - {{az:texto}}: NEGRITO AZUL = núcleo conceitual (o que é): a definição direta, poucas palavras. Só o núcleo da definição, nada mais: no máximo UM trecho azul por item (de preferência um só), e nunca azul em características, exemplos, listas, termos soltos ou na abertura do tópico.
 - {{vm:texto}}: NEGRITO VERMELHO = negação conceitual (o que NÃO é): ausência de propriedade, exclusão, armadilha, limite. Nunca use azul ou vermelho só para destacar, nem em frases inteiras.
-- Lista com marcadores: linhas "- **Rótulo:** frase curta (até 20 palavras)." Use quando o texto enumerar TRÊS OU MAIS coisas de mesma natureza (tipos, componentes, propriedades que o aluno precisa memorizar). Duas coisas, ou itens que formam um raciocínio encadeado, ficam melhor em frases corridas.
+- Lista com marcadores: linhas "- **Rótulo:** frase curta (até 20 palavras)." ou, quando cada elemento é uma oração curta sem rótulo, "- oração.". REGRA DE LISTA: sempre que uma frase enumerar TRÊS OU MAIS elementos paralelos (limites, funções, componentes, tipos, propriedades, passos, exclusões), escreva-os como lista, com uma frase de introdução terminada em dois-pontos. Isso vale em QUALQUER item e em qualquer quadro, mesmo que o item seja simples. Exemplo:
+  Em frase corrida (NÃO faça): "A criptografia tem limites claros: não garante disponibilidade, não substitui a autenticação nem o controle de acesso e não impede a interceptação dos dados."
+  Em lista (FAÇA): "A criptografia tem limites claros:" e então "- não garante disponibilidade;", "- não substitui a autenticação nem o controle de acesso;", "- não impede a interceptação dos dados." (o "nem" dentro de um elemento não o divide em dois).
+  O inverso também vale: com DUAS coisas, ou quando as frases formam um raciocínio encadeado (causa → consequência, passo a passo narrado), mantenha texto corrido; não crie lista só para ter lista, nem lista de uma ideia só decomposta em marcadores.
 - QUADROS: cada quadro tem um cabeçalho com ícone (feito pelo sistema). Sintaxe: a primeira linha é "> [Tipo] texto" e as linhas seguintes do MESMO quadro começam com "> " (use "> - " para marcadores). Uma linha em branco encerra o quadro. Tipos:
   - [Esclarecendo]: (não omita os tipos principais de um conceito que tenha classificação consagrada, como os honeypots baseados em conhecimento e em comportamento) aprofunda ou detalha um conceito sem repetir a definição: distinções, nuances, relações entre termos e, principalmente, LISTAS DE TIPOS ou CLASSIFICAÇÕES ("Os IDS podem ser dos seguintes tipos:" + marcadores "> - **Tipo:** descrição curta").
   - [Exemplificando]: mostra a aplicação prática: caso real, cenário de prova, analogia técnica ou situação concreta, sempre DEPOIS da explicação abstrata. Não use em item que já tem [figura] ou fluxo/esquema: a figura já exemplifica.
@@ -142,7 +145,7 @@ QUALIDADE
 - Só afirme fatos técnicos de que tenha certeza. Se houver dúvida, omita ou marque com [VERIFICAR]. Não invente normas, versões, números ou siglas.
 - Nunca afirme o que uma banca já cobrou, decidiu ou considerou. Não cite bancas.
 - Siga as orientações do professor quando houver; elas têm prioridade.
-- Antes de responder, confira: algum parágrafo passa de 3 linhas? Se sim, quebre.
+- Antes de responder, confira: algum parágrafo passa de 3 linhas? Se sim, quebre. Alguma frase enumera 3 ou mais elementos paralelos em texto corrido? Se sim, transforme em lista.
 - Retorne somente o texto do item, sem introdução nem despedida.
 - Quadro "Essencial de Prova": siga o modelo acima (uma linha por conceito, até 12 palavras cada).`;
 
