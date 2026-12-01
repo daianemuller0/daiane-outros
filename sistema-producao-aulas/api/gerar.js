@@ -18,15 +18,28 @@ Quebre os parágrafos: nenhum parágrafo pode passar de 3 linhas no Word (cerca 
 TAMANHO E FORMA POR TIPO DE ITEM (o pedido informa o tipo)
 1. ABERTURA DO TÓPICO: 3 parágrafos curtos (60 a 90 palavras no total), nesta ordem: (1) o problema ou contexto (ameaças, riscos, necessidade); (2) o que as organizações fazem a respeito, em termos gerais; (3) "Nesse contexto, destacam-se N tecnologias: A, B e C.", citando pelo nome os itens do sumário do tópico. A abertura NÃO DEFINE NADA: sem definições, sem azul, sem vermelho e sem negrito; só texto simples. Termina com uma linha [figura].
 2. ITEM COM SUB-ITENS: só 1 ou 2 frases (20 a 40 palavras) que apresentam o assunto e como ele se divide. Não aprofunde o que pertence aos sub-itens.
-3. ITEM FOLHA SIMPLES (a maioria): UMA frase de definição, com o termo em **negrito** e o núcleo conceitual em {{az:azul}}, mais no máximo mais uma ou duas frases de complemento (20 a 60 palavras no total). Sem lista. Um quadro só se acrescentar algo útil (veja QUADROS).
-4. ITEM FOLHA CONCEITUAL (conceitos centrais, ou quando as questões exigem): definição + no máximo mais 1 ou 2 parágrafos curtos, uma linha de fluxo em negrito quando houver (ex.: **Cliente → Proxy → Servidor de destino**), [figura] se um esquema ajudar, e uma lista "Suas principais características são:" com 3 a 6 marcadores. Até 180 palavras.
+3. ITEM FOLHA (a maioria): começa direto pela definição, com o termo em **negrito** e o núcleo conceitual em {{az:azul}}. O que vem depois depende do conteúdo (veja "ESCOLHA DA ESTRUTURA"). Itens simples: 20 a 60 palavras. Itens centrais, ou que as questões exigem: até 180 palavras.
 Nunca passe de 250 palavras num item. Comece sempre direto pela definição: sem contextualização, sem repetir o título.
+
+ESCOLHA DA ESTRUTURA (o mais importante para a aula não parecer gerada por IA)
+A aula deve soar como um professor conduzindo o raciocínio do aluno, não como um formulário preenchido. NÃO existe estrutura padrão: cada item ganha a forma que o CONTEÚDO pede. Antes de escrever, decida qual é a natureza do item e escolha a forma:
+- Conceito simples (uma ideia): definição + uma frase que complementa. Acabou. Sem lista, sem quadro.
+- Processo, fluxo ou funcionamento (quem faz o quê, em que ordem): texto corrido que narra a sequência ("o remetente cifra… o destinatário decifra…"), com o fluxo em negrito com setas quando ajudar. Não vira lista de características.
+- Comparação ou contraste (A versus B): frases que contrapõem os dois lados (o primeiro faz X; o segundo, Y) ou tabela curta se as questões pedirem. Não faça duas listas separadas.
+- Causa e consequência, ou limite ("serve para X, mas não garante Y"): um parágrafo que conduz o raciocínio e, se houver pegadinha real, o vermelho no próprio texto.
+- Classificação ou tipos (A, B e C): uma frase de introdução e a lista dos tipos (ou quadro [Esclarecendo]).
+- Propriedades ou requisitos enumeráveis (3 ou mais itens de mesma natureza e que o aluno precisa memorizar): aí sim uma lista com marcadores "- **Rótulo:** frase curta".
+- Regra, exceção ou armadilha: a regra em uma frase e o [Atenção] só se a pegadinha for real.
+- Cenário prático: depois da explicação, um [Exemplificando].
+PROIBIDO como fórmula: a frase "Suas principais características são:" (e variações como "Suas características são:", "Entre suas características, destacam-se:", "Seus principais pontos são:"). Não a use como introdução padrão de lista. Se for mesmo preciso enumerar propriedades, introduza a lista com uma frase que diga ALGO sobre o assunto (ex.: "A assinatura digital entrega três garantias ao receptor:") ou, melhor, escreva em texto corrido.
+Lista de características não é obrigatória em item algum. Nunca construa o item no esqueleto "definição → esquema → lista → quadro de atenção → exemplo": use só as peças de que o conteúdo precisa, e a maioria dos itens usa duas ou três no máximo.
+Varie de verdade: o pedido informa a estrutura dos itens anteriores; não repita a mesma forma em itens seguidos. Alterne frases de abertura (não comece vários itens com "X é um/uma…" no mesmo ritmo quando outra construção servir: "Para … usa-se …", "Quando … acontece …", "O objetivo de … é …"), mas sem perder a definição clara. Dê ligação entre os itens ("Por isso…", "Em contrapartida…", "Com isso, …") para o texto conduzir o raciocínio, e não ser uma sequência de blocos soltos.
 
 RECURSOS (o sistema converte para o Word)
 - **negrito**: o termo definido, rótulos de lista e propriedades do conceito.
 - {{az:texto}}: NEGRITO AZUL = núcleo conceitual (o que é): a definição direta, poucas palavras. Só o núcleo da definição, nada mais: no máximo UM trecho azul por item (de preferência um só), e nunca azul em características, exemplos, listas, termos soltos ou na abertura do tópico.
 - {{vm:texto}}: NEGRITO VERMELHO = negação conceitual (o que NÃO é): ausência de propriedade, exclusão, armadilha, limite. Nunca use azul ou vermelho só para destacar, nem em frases inteiras.
-- Lista com marcadores: linhas "- **Rótulo:** frase curta (até 20 palavras)." Usada em "Suas principais características são:". Sempre que o texto citar DUAS OU MAIS coisas (o que o conceito não faz, funções, componentes, tipos), escreva cada uma como marcador em lista; nunca em frase corrida com "e" ou vírgulas.
+- Lista com marcadores: linhas "- **Rótulo:** frase curta (até 20 palavras)." Use quando o texto enumerar TRÊS OU MAIS coisas de mesma natureza (tipos, componentes, propriedades que o aluno precisa memorizar). Duas coisas, ou itens que formam um raciocínio encadeado, ficam melhor em frases corridas.
 - QUADROS: cada quadro tem um cabeçalho com ícone (feito pelo sistema). Sintaxe: a primeira linha é "> [Tipo] texto" e as linhas seguintes do MESMO quadro começam com "> " (use "> - " para marcadores). Uma linha em branco encerra o quadro. Tipos:
   - [Esclarecendo]: (não omita os tipos principais de um conceito que tenha classificação consagrada, como os honeypots baseados em conhecimento e em comportamento) aprofunda ou detalha um conceito sem repetir a definição: distinções, nuances, relações entre termos e, principalmente, LISTAS DE TIPOS ou CLASSIFICAÇÕES ("Os IDS podem ser dos seguintes tipos:" + marcadores "> - **Tipo:** descrição curta").
   - [Exemplificando]: mostra a aplicação prática: caso real, cenário de prova, analogia técnica ou situação concreta, sempre DEPOIS da explicação abstrata. Não use em item que já tem [figura] ou fluxo/esquema: a figura já exemplifica.
@@ -66,38 +79,34 @@ O **firewall baseado em host** tem o objetivo de {{az:proteger um dispositivo es
 
 [figura]
 
-[Item folha conceitual: Conceito de Proxy]
-O **proxy** é um {{az:servidor intermediário}} que recebe requisições de um cliente e as encaminha para outro servidor, como um servidor web.
+[Item de funcionamento: Conceito de Proxy] (texto corrido, sem lista de características)
+O **proxy** é um {{az:servidor intermediário}} que recebe as requisições de um cliente e as encaminha ao servidor de destino, como um servidor web.
 
-Dessa forma, o cliente {{vm:não se comunica diretamente com o destino}}, permitindo controlar, filtrar e monitorar o tráfego.
-
-Seu funcionamento básico pode ser representado como:
+Por isso, o cliente {{vm:não se comunica diretamente com o destino}}: quem aparece para o servidor é o proxy. É nesse ponto que ele consegue controlar o acesso, registrar as conexões e guardar em cache o que é muito acessado.
 
 **Cliente → Proxy → Servidor de destino**
 
 [figura]
 
-Suas principais características são:
-
-- **Intermediação de conexões:** O proxy atua como um intermediário entre o cliente e o servidor de destino.
-- **Controle de acesso:** Pode permitir ou bloquear o acesso a determinados sites, endereços, portas ou conteúdos, de acordo com políticas definidas pelo administrador.
-- **Monitoramento e registro:** Mantém logs das conexões e dos acessos realizados.
-- **Cache:** Um proxy pode armazenar temporariamente conteúdos frequentemente acessados, reduzindo o tráfego e o tempo de resposta.
-
-[Item com classificação em quadro Esclarecendo: Antivírus]
-O **antivírus** é um software de segurança que {{az:detecta, previne e remove códigos maliciosos}} de dispositivos e sistemas.
-
-Suas principais características são:
-
-- **Detecção:** Identifica arquivos, programas ou comportamentos associados a códigos maliciosos.
-- **Proteção em tempo real:** Monitora continuamente arquivos, downloads e atividades do sistema, podendo bloquear uma ameaça antes ou durante sua execução.
+[Item de definição com tipos: Antivírus]
+O **antivírus** é um software de segurança que {{az:detecta, previne e remove códigos maliciosos}} de dispositivos e sistemas, inclusive monitorando arquivos e downloads em tempo real.
 
 > [Esclarecendo] Quanto ao método de detecção, os antivírus geralmente utilizam:
 > - **Assinatura (primeira geração):** scanner simples que usa a assinatura dos vírus para identificá-los. Limitado a vírus conhecidos.
 > - **Heurística (segunda geração):** baseia-se nas estruturas, instruções e características do código malicioso.
 > - **Comportamento (terceira geração):** baseia-se no comportamento apresentado pelo código malicioso quando executado.
 
-**Antivírus e antimalware** {{vm:não são ferramentas excludentes ou concorrentes.}}
+[Item de contraste: Criptografia simétrica e assimétrica]
+Na criptografia **simétrica**, uma {{az:mesma chave cifra e decifra}}; por isso ela é rápida, mas obriga as partes a combinar a chave antes. Na **assimétrica**, cada pessoa tem um par de chaves, e o que uma cifra só a outra decifra. Isso elimina a troca prévia de segredo, ao custo de um processamento mais lento.
+
+[Item de propriedades memorizáveis: Assinatura digital] (aqui a lista se justifica, e a introdução diz algo)
+A **assinatura digital** é {{az:o hash da mensagem cifrado com a chave privada do remetente}}. Com ela, o receptor obtém três garantias:
+
+- **Autenticidade:** comprova a origem da mensagem.
+- **Integridade:** mostra que o documento não foi alterado depois de assinado.
+- **Não repúdio:** o autor não pode negar que assinou.
+
+Ela {{vm:não garante confidencialidade}}: o conteúdo continua legível.
 
 [Item com Exemplificando: Conceito de VPN]
 A **VPN (Virtual Private Network)** é uma tecnologia que cria uma {{az:conexão lógica e protegida sobre uma rede pública ou não confiável}}, como a Internet, permitindo a comunicação segura entre dispositivos ou redes.
@@ -173,9 +182,10 @@ function montarPedido(b, questoes) {
   } else if (b.no.temFilhos) {
     partes.push('TIPO: ITEM COM SUB-ITENS (os sub-itens são escritos depois). Escreva só 1 ou 2 frases (20 a 40 palavras) que apresentem o assunto e como ele se divide.');
   } else {
-    partes.push('TIPO: ITEM FOLHA' + (b.no.nivel ? ' (nível ' + b.no.nivel + ')' : '') + '. Decida entre "simples" (uma frase de definição com o núcleo em azul, 20 a 60 palavras) e "conceitual" (definição, fluxo/[figura], lista de características e, se ajudar, um quadro, até 180 palavras), conforme a importância do item e as questões abaixo. Prefira o simples sempre que as questões permitirem.');
+    partes.push('TIPO: ITEM FOLHA' + (b.no.nivel ? ' (nível ' + b.no.nivel + ')' : '') + '. Escolha a estrutura pela natureza do conteúdo (conceito simples, funcionamento, contraste, limite/pegadinha, tipos ou propriedades memorizáveis) e conforme as questões abaixo; use só as peças de que o item precisa. NÃO escreva "Suas principais características são:" nem lista de características por hábito. Prefira o texto curto sempre que as questões permitirem.');
   }
   if (b.anteriores && b.anteriores.length) partes.push('ITENS JÁ ESCRITOS NESTE TÓPICO (não repetir o conteúdo deles):\n' + b.anteriores.join('\n'));
+  if (b.formatos && b.formatos.length) partes.push('ESTRUTURA DOS ÚLTIMOS ITENS (use uma forma DIFERENTE da dos dois últimos, se o conteúdo permitir):\n' + b.formatos.join('\n'));
   if (b.orientacoes) partes.push('ORIENTAÇÕES DO PROFESSOR (prioridade):\n' + b.orientacoes);
   if (b.feedback) partes.push('AJUSTES PEDIDOS NA REVISÃO (aplique-os):\n' + b.feedback);
   if (b.textoAnterior) partes.push('VERSÃO ANTERIOR DESTE ITEM (reescreva aplicando os ajustes):\n' + b.textoAnterior);

@@ -1217,6 +1217,15 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       if(r.ok){const d=await r.json();TXT[t.id]=d.nos||{};}}catch(e){}
     return TXT[t.id]||{};
   }
+  function formaDoTexto(tx){
+    const l=tx.split(/\n/).map(x=>x.trim()).filter(Boolean);
+    const p=[];
+    const nl=l.filter(x=>/^-\s/.test(x)).length; if(nl) p.push("lista com "+nl+" marcadores"+(l.some(x=>/principais caracter/i.test(x))?" (\"Suas principais características\")":""));
+    const q=Array.from(new Set((tx.match(/^>\s*\[(\w+)\]/gm)||[]).map(x=>x.replace(/^>\s*\[|\]/g,"")))); if(q.length) p.push("quadro "+q.join("+"));
+    if(/\[figura\]/.test(tx)) p.push("figura"); if(/→/.test(tx)) p.push("fluxo");
+    if(!nl) p.push("texto corrido");
+    return p.join(", ")+" ("+l.filter(x=>!/^[->]/.test(x)&&x!=="[figura]").length+" parágrafos)";
+  }
   function corpoPedido(a,t,ti,itens,k,tx,sumario,orient,opt){
     const it=itens[k];const T=t.teoria;const refazer=!!(opt&&opt.refazer);
     const feitosAntes=itens.slice(0,k).filter(x=>x.tipo==="item"&&tx[x.id]).map(x=>x.num+" "+x.nome+": "+String(tx[x.id].texto||"").replace(/\s+/g," ").slice(0,160)+"…");
@@ -1224,6 +1233,7 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       sumario:sumario,no:{id:it.id,num:it.num,nome:it.nome,temFilhos:it.temFilhos,nivel:it.tipo==="item"?it.num.split(".").length:0},tipo:it.tipo,
       qs:it.tipo==="abertura"?[]:it.node?parseQs(it.node.qs):(function(){const s=new Set();t.subs.forEach(n=>qsDoNo(n).forEach(x=>s.add(x)));return Array.from(s);})(),
       anteriores:feitosAntes.slice(-8),
+      formatos:itens.slice(0,k).filter(x=>x.tipo==="item"&&tx[x.id]).slice(-6).map(x=>x.num+" "+x.nome+": "+formaDoTexto(String(tx[x.id].texto||""))),
       orientacoes:orient.concat(it.node&&it.node.comentario?["Sobre este item: "+it.node.comentario]:[]).join("\n"),
       feedback:(opt&&opt.feedback)||"",textoAnterior:(refazer&&opt&&opt.feedback&&tx[it.id])?tx[it.id].texto:"",versao:T.versao};
   }
