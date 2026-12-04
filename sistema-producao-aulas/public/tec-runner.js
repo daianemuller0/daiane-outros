@@ -113,6 +113,10 @@
       let p = CFG.pastasFav && CFG.pastasFav[t.n] ? pastas.find((x) => String(x.id) === String(CFG.pastasFav[t.n])) : null;
       if (!p) p = pastas.find((x) => { const m = reCod.exec(x.nome || ''); return m && Number(m[1]) === t.n; });
       if (!p) p = pastas.find((x) => norm(x.nome).includes(norm(t.nome).slice(0, 14)));
+      if (!p && CFG.topicos.length === 1) {   // aula de um tópico só: a pasta de favoritas é a que começa com o código da aula (ex.: "FD10 - DTL")
+        const doCod = pastas.filter((x) => new RegExp('^\\s*' + CFG.codigo + '(\\b|\\D)', 'i').test(x.nome || '') && !/integrad/i.test(x.nome || ''));
+        if (doCod.length === 1) p = doCod[0]; else if (doCod.length > 1) L('Mais de uma pasta de favoritas começa com', CFG.codigo, ':', doCod.map((x) => x.nome + ' (' + x.id + ')').join(' | '), '→ informe o ID da certa no sistema.');
+      }
       return { ...t, pasta: p || null };
     });
     console.table(topicos.map((t) => ({ tópico: t.n + ' ' + t.nome, pasta: t.pasta ? t.pasta.nome + ' (' + t.pasta.id + ')' : '— NÃO ENCONTRADA —' })));
