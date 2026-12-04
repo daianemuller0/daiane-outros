@@ -123,21 +123,40 @@
       // CESGRANRIO: id informado no sistema ou detectado na página do TEC
       let idc = String(CFG.idCesgranrio || '').replace(/\D/g, '');
       if (!idc) {
+        // 1) varre o estado da página (qualquer campo de texto que seja CESGRANRIO, com um id numérico ao lado)
         try {
-          const root = angular.element(document.querySelector('.ng-scope')).scope();
-          const vm = root && (root.vm || root.$ctrl || root);
+          const raizes = [];
+          document.querySelectorAll('.ng-scope, [ng-controller], [ng-app]').forEach((n) => { try { const sc = angular.element(n).scope(); if (sc) raizes.push(sc); } catch (e) {} });
           const vistos = new Set();
+          const ehCes = (v) => typeof v === 'string' && /^\s*cesgranrio\s*$/i.test(v.replace(/\(.*\)/, ''));
           const busca = (o, d) => {
-            if (!o || typeof o !== 'object' || d > 4 || vistos.has(o)) return null; vistos.add(o);
-            if (!Array.isArray(o) && typeof o.nome === 'string' && /cesgranrio/i.test(o.nome) && o.id != null) return o.id;
+            if (!o || typeof o !== 'object' || d > 6 || vistos.has(o)) return null; vistos.add(o);
+            if (!Array.isArray(o)) {
+              const temNome = Object.keys(o).some((k) => k[0] !== '$' && ehCes(o[k]));
+              if (temNome) { const idk = ['id', 'idBanca', 'codigo', 'valor', 'value'].find((k) => o[k] != null && /^\d+$/.test(String(o[k]))); if (idk) return o[idk]; }
+            }
             for (const k of Object.keys(o)) { if (k[0] === '$') continue; let r; try { r = busca(o[k], d + 1); } catch (e) { r = null; } if (r != null) return r; }
             return null;
           };
-          const f = busca(vm, 0); if (f != null) idc = String(f);
+          for (const r0 of raizes) { const f = busca(r0, 0); if (f != null) { idc = String(f); break; } }
+        } catch (e) {}
+      }
+      if (!idc) {
+        // 2) varre a página (opções/itens com o texto CESGRANRIO e um número em value, id ou data-*)
+        try {
+          const els = Array.from(document.querySelectorAll('option, label, li, a, span, div')).filter((n) => n.children.length < 3 && /^\s*cesgranrio\s*$/i.test(n.textContent || ''));
+          for (const n of els) {
+            for (let x = n, i = 0; x && i < 3 && !idc; x = x.parentElement, i++) {
+              const cand = [x.value, x.getAttribute && x.getAttribute('data-id'), x.getAttribute && x.getAttribute('data-value'), x.getAttribute && x.getAttribute('value'), x.id].concat(Array.from((x.querySelector && x.querySelector('input')) ? [x.querySelector('input').value] : []));
+              const ok = cand.find((v) => v != null && /^\d{1,4}$/.test(String(v)));
+              if (ok) idc = String(ok);
+            }
+            if (idc) break;
+          }
         } catch (e) {}
       }
       if (idc) { BANCAS[idc] = Object.assign({}, BANCAS[7], { id: Number(idc) }); bancas = bancas.map((b) => (b === 7 ? Number(idc) : b)); L('CESGRANRIO = banca', idc); }
-      else { bancas = bancas.filter((b) => b !== 7); L('CESGRANRIO ignorada: não achei o código da banca no TEC. Informe no sistema (campo CESGRANRIO) e copie o script de novo.'); }
+      else { bancas = bancas.filter((b) => b !== 7); L('⚠️ CESGRANRIO IGNORADA: não achei o código da banca no TEC. As questões dela ficam fora dos cadernos por banca. Informe o número no campo CESGRANRIO do sistema e copie o script de novo.'); try { alert('ATENÇÃO: não achei o código da CESGRANRIO no TEC.\nOs cadernos dessa banca NÃO serão criados.\nInforme o número no campo CESGRANRIO do sistema, copie o script de novo e rode.'); } catch (e) {} }
     }
 
     // ---- 2) plano (só bancas com questões) ----
