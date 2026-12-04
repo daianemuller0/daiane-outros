@@ -275,10 +275,10 @@
      ativ:["Pesquisar questões recentes das principais bancas (Cebraspe, FGV, FCC, Vunesp).","Selecionar entre 200 e 250 questões representativas do tema.","Priorizar as mais recentes.","Favoritar no TEC dentro dos tópicos definidos."],
      res:"Questões relevantes favoritadas no TEC."},
     {id:"e3",num:"1.3",trilha:"Questões",nome:"Criação dos cadernos de questões",panel:"cadernos",resp:"Assistente editorial / IA",tempo:"1h",
-     obj:"Transformar as questões favoritas no TEC em cadernos organizados (produção + estudo dos alunos).",
-     ativ:["Acessar as questões favoritadas no TEC.","Criar o caderno geral da aula (todas as favoritadas).","Criar cadernos gerais por banca principal (CEBRASPE, FCC, FGV, VUNESP, CESGRANRIO).","Criar caderno por tópico.","Criar cadernos por tópico para cada banca principal."],
+     obj:"Transformar as questões favoritadas no TEC em cadernos organizados (produção + estudo dos alunos). O sistema monta o plano sozinho: caderno geral da aula e um por banca (e, em aulas com vários tópicos, um por tópico e por banca).",
+     ativ:["Conferir no quadro abaixo o código, o nome da aula e os tópicos (ajuste em “Ajustes” só se algo estiver errado).","Passo 1: copiar o script, colar no console do TEC (logada) e deixar rodar até aparecer “PRONTO”.","Passo 2: voltar aqui e clicar em “Importar resultado copiado”.","Conferir o aviso verde (cadernos criados e conferidos) e as quantidades."],
      res:"Cadernos de questões organizados no TEC."},
-    {id:"e3r",num:"1.3.1",trilha:"Questões",nome:"Revisão da criação dos cadernos (humana)",resp:"Revisão humana",tempo:"30min",
+    {id:"e3r",num:"1.3.1",trilha:"Questões",nome:"Revisão da criação dos cadernos (opcional: o sistema já confere as quantidades)",resp:"Revisão humana",tempo:"30min",opcional:true,semRodarIA:true,
      obj:"Toda entrega feita pela IA passa por revisão humana. Aqui, conferir manualmente os cadernos criados pela IA no TEC antes de seguir para a etapa seguinte.",
      ativ:["Conferir se todos os cadernos previstos foram criados (por tópico, integradas e geral da aula).","Verificar as contagens de questões de cada caderno.","Conferir a nomenclatura padronizada (Caderno TI TOTAL - SI0X - ...).","Excluir os cadernos de teste/duplicados sinalizados pela IA.","Validar que as bancas sem questões foram corretamente puladas.","Confirmar que todos estão na pasta correta."],
      res:"Cadernos revisados e aprovados por um humano."},
@@ -838,10 +838,11 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
     const box=el("div","pnl");
     const mCod=/([A-Za-z]{2}\d+)/.exec(a.titulo||"");
     const cod0=mCod?mCod[1].toUpperCase():"";
-    e.cfgTEC=e.cfgTEC||{codigo:cod0,pastaDestino:"",bancas:[4,3,5,6,7],idCesgranrio:"",pastasFav:{},limpeza:true,integradas:true};
+    e.cfgTEC=e.cfgTEC||{codigo:cod0,pastaDestino:"",bancas:[4,3,5,6,7],idCesgranrio:"7",pastasFav:{},limpeza:true,integradas:true};
     const C=e.cfgTEC;
     if(C.nomeAula==null){C.nomeAula=String(a.titulo||"").replace(/^\s*TI\s*TOTAL\s*[-–]\s*/i,"").replace(new RegExp("^\\s*"+(C.codigo||"")+"\\s*[-–]\\s*","i"),"").trim();}
-    if(C.v!==2){C.v=2;if(!C.bancas.includes(7))C.bancas.push(7);if(C.idCesgranrio==null)C.idCesgranrio="";}
+    if(C.v!==2&&C.v!==3){C.v=2;if(!C.bancas.includes(7))C.bancas.push(7);if(C.idCesgranrio==null)C.idCesgranrio="";}
+    if(C.v!==3){C.v=3;if(!String(C.idCesgranrio||"").trim())C.idCesgranrio="7";}
     const BNOME={4:"CEBRASPE",3:"FCC",5:"FGV",6:"VUNESP",7:"CESGRANRIO"};
     async function copiar(modo){
       const tops=topicosOf(a);
@@ -858,18 +859,67 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       try{await navigator.clipboard.writeText(texto);alert("Script copiado ("+(modo==="criar"?"CRIAÇÃO":modo==="verificar"?"VERIFICAÇÃO":"SIMULAÇÃO")+").\n\n1) Abra o TEC (logada) em "+(modo==="verificar"?"tecconcursos.com.br/questoes/pastas/"+(C.pastaDestino||"ID_DA_PASTA"):"tecconcursos.com.br/questoes/filtrar")+"\n2) Aperte F12 e abra a aba Console\n3) Cole o script e aperte Enter");}
       catch(err){prompt("Copie o script (Ctrl+C) e cole no Console do TEC:",texto);}
     }
+    function lerResultado(txt){
+      let j;try{j=JSON.parse(String(txt||"").trim());}catch(err){return null;}
+      if(!j||!Array.isArray(j.cadernos))return null;return j;
+    }
+    function importar(j){
+      e.cadernosTEC={codigo:j.codigo,geradoEm:j.geradoEm,importadoEm:Date.now(),cadernos:j.cadernos,conferencia:j.conferencia||null};
+      addLog(a,s,"Cadernos do TEC importados: "+j.cadernos.length+" (código "+(j.codigo||"")+").");save();draw();
+    }
     function draw(){
       box.innerHTML="";
-      box.appendChild(el("div","block-lbl","📚 Cadernos no TEC"));
-      box.appendChild(el("div","small muted","O TEC só aceita o login pelo seu navegador. Por isso o sistema prepara tudo (nomes, bancas, pastas) e gera um script que você cola uma vez no Console da aba do TEC (já logada). O resultado volta para cá."));
+      box.appendChild(el("div","block-lbl","📚 Preparar questões (cadernos no TEC)"));
       const tops=topicosOf(a);
+      const res=e.cadernosTEC;
+      const ok=res&&res.cadernos&&res.cadernos.length&&res.cadernos.every(c=>c.confere!==false);
+      box.appendChild(el("div","small muted","Aula "+(C.codigo||"?")+" · "+(C.nomeAula||"")+" · "+tops.length+" tópico"+(tops.length>1?"s":"")+": "+tops.map(t=>t.nome).join(", ")+". Se algo disso estiver errado, abra “Ajustes” no fim deste quadro."));
+      // passo 1
+      const p1=el("div","tcard-a");p1.style.flexDirection="column";p1.style.alignItems="flex-start";
+      p1.appendChild(el("div","sublbl","1) Criar os cadernos"));
+      p1.appendChild(el("div","small","Clique abaixo, abra o TEC (já logada) em tecconcursos.com.br/questoes/filtrar, aperte F12, abra a aba Console, cole e aperte Enter. O script cria só o que falta (nunca duplica), confere as quantidades e copia o resultado."));
+      const b2=el("button","btn sm","📋 Copiar script");b2.onclick=()=>copiar("criar");p1.appendChild(b2);
+      box.appendChild(p1);
+      // passo 2
+      const p2=el("div","tcard-a");p2.style.flexDirection="column";p2.style.alignItems="flex-start";
+      p2.appendChild(el("div","sublbl","2) Trazer o resultado para cá"));
+      p2.appendChild(el("div","small","Quando o console disser “PRONTO”, volte aqui e clique no botão. O sistema lê o que o script copiou."));
+      const bi=el("button","btn sm","📥 Importar resultado copiado");
+      bi.onclick=async()=>{
+        let txt="";
+        try{txt=await navigator.clipboard.readText();}catch(err){alert("O navegador não deixou ler o que foi copiado. Abra “Ajustes” e cole o resultado no campo.");return;}
+        const j=lerResultado(txt);
+        if(!j){alert("O que está copiado não é o resultado do script. Rode o passo 1 de novo, ou use “Ajustes” para colar o resultado.");return;}
+        importar(j);
+      };
+      p2.appendChild(bi);box.appendChild(p2);
+      // resumo do resultado
+      if(res&&res.cadernos&&res.cadernos.length){
+        const geral=res.cadernos.find(c=>/geral/i.test(c.rotulo||"")&&!/·/.test(c.rotulo||""));
+        const bn=el("div","pnl");bn.style.cssText="border-left:4px solid "+(ok?"#16a34a":"#d97706")+";padding:10px 12px;margin:8px 0";
+        bn.appendChild(el("div","",(ok?"✓ ":"⚠ ")+res.cadernos.length+" caderno"+(res.cadernos.length>1?"s":"")+(ok?" criados e conferidos":" — confira os avisos abaixo")+(geral&&geral.total!=null?" · geral com "+geral.total+" questões":"")+"."));
+        const cf=res.conferencia;
+        if(cf&&cf.totAula!=null&&cf.somaBancas!=null&&cf.totAula!==cf.somaBancas)bn.appendChild(el("div","small muted",(cf.totAula-cf.somaBancas)+" questão(ões) são de bancas sem caderno próprio: ficam só no caderno geral."));
+        box.appendChild(bn);
+        const tb=el("table","tectab");
+        tb.innerHTML="<tr><th>Caderno</th><th>Questões</th><th>Confere</th><th>Link</th></tr>"+res.cadernos.map(c=>"<tr><td>"+esc(c.nome)+"</td><td>"+esc(c.total==null?"—":c.total)+"</td><td>"+(c.confere===false?"⚠ esperado "+esc(c.esperado):c.confere===true?"✓":"—")+"</td><td>"+(c.link?'<a href="'+esc(c.link)+'" target="_blank" rel="noopener">abrir</a>':"—")+"</td></tr>").join("");
+        box.appendChild(tb);
+        box.appendChild(el("div","small muted","Importado em "+fmtTs(res.importadoEm)));
+        const bc=el("button","btn ghost sm","📋 Copiar nomes e links");
+        bc.onclick=()=>{const t=res.cadernos.map(c=>c.nome+"\t"+(c.total==null?"":c.total)+"\t"+(c.link||"")).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("Copiado.")).catch(()=>prompt("Copie:",t));};
+        box.appendChild(bc);
+      }
+      // ajustes (avançado)
+      const det=document.createElement("details");det.style.marginTop="14px";
+      const sm=document.createElement("summary");sm.textContent="⚙ Ajustes (código, pastas, bancas, tópicos, simulação e verificação)";sm.style.cursor="pointer";det.appendChild(sm);
+      const adv=el("div","");det.appendChild(adv);
       // configuração
       const g=el("div","grid2");
       const f1=el("div","fld");f1.appendChild(el("label","","Código da aula"));
       const i1=el("input");i1.value=C.codigo;i1.placeholder="SI03";i1.oninput=()=>{C.codigo=i1.value;save();};f1.appendChild(i1);
       const f2=el("div","fld");f2.appendChild(el("label","","ID da pasta da aula no TEC (crie a pasta antes no TEC; o ID é o número do endereço)"));
       const i2=el("input");i2.value=C.pastaDestino||"";i2.placeholder="ex.: 7351126 (número no endereço da pasta)";i2.oninput=()=>{C.pastaDestino=i2.value;save();};f2.appendChild(i2);
-      g.appendChild(f1);g.appendChild(f2);box.appendChild(g);
+      g.appendChild(f1);g.appendChild(f2);adv.appendChild(g);
       const fb=el("div","fld");fb.appendChild(el("label","","Bancas (só entram as que tiverem questões)"));
       const bw=el("div","row");
       [4,3,5,6,7].forEach(b=>{const lb=el("label","cobre");const cb=el("input");cb.type="checkbox";cb.checked=C.bancas.includes(b);
@@ -877,17 +927,17 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
         lb.appendChild(cb);lb.appendChild(document.createTextNode(" "+BNOME[b]+"  "));bw.appendChild(lb);});
       fb.appendChild(bw);
       const fn=el("div","fld");fn.appendChild(el("label","","Nome da aula nos cadernos GERAIS (ex.: TI TOTAL - SI03 - Criptografia)"));
-      const inm=el("input");inm.value=C.nomeAula||"";inm.placeholder="ex.: Criptografia";inm.oninput=()=>{C.nomeAula=inm.value;save();};fn.appendChild(inm);box.appendChild(fn);
+      const inm=el("input");inm.value=C.nomeAula||"";inm.placeholder="ex.: Criptografia";inm.oninput=()=>{C.nomeAula=inm.value;save();};fn.appendChild(inm);adv.appendChild(fn);
       const fc=el("div","small muted","CESGRANRIO: o script tenta achar o código da banca sozinho no TEC. Se não achar, informe aqui o número (aparece em filtros[…].id ao filtrar por Cesgranrio):");fb.appendChild(fc);
       const ic=el("input");ic.value=C.idCesgranrio||"";ic.placeholder="opcional, ex.: 2";ic.style.maxWidth="140px";ic.oninput=()=>{C.idCesgranrio=ic.value;save();};fb.appendChild(ic);
-      box.appendChild(fb);
+      adv.appendChild(fb);
       const fo=el("div","fld");
       const mkOpt=(txt,key)=>{const lb=el("label","cobre");const cb=el("input");cb.type="checkbox";cb.checked=!!C[key];cb.onchange=()=>{C[key]=cb.checked;save();};lb.appendChild(cb);lb.appendChild(document.createTextNode(" "+txt));return lb;};
       fo.appendChild(mkOpt("Remover questões anuladas e desatualizadas (como o professor vê)","limpeza"));
       fo.appendChild(mkOpt("Incluir cadernos de questões integradas por banca (só são criados se existir a pasta de favoritas “integradas” da aula)","integradas"));
-      box.appendChild(fo);
+      adv.appendChild(fo);
       // tópicos
-      box.appendChild(el("div","sublbl","Tópicos (cada um precisa ter uma pasta de favoritas no TEC):"));
+      adv.appendChild(el("div","sublbl","Tópicos (cada um precisa ter uma pasta de favoritas no TEC):"));
       tops.forEach((t,ti)=>{
         const row=el("div","subrow");
         row.appendChild(el("span","obadge vc",String(ti+1)));
@@ -900,42 +950,22 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
           tops.splice(ti,1);
           const nf={};Object.keys(C.pastasFav||{}).forEach(k=>{const n=Number(k);if(n<ti+1)nf[n]=C.pastasFav[k];else if(n>ti+1)nf[n-1]=C.pastasFav[k];});
           C.pastasFav=nf;save();draw();};
-        row.appendChild(ni);row.appendChild(pi);row.appendChild(xb);box.appendChild(row);
+        row.appendChild(ni);row.appendChild(pi);row.appendChild(xb);adv.appendChild(row);
       });
       const nr=el("div","subrow add");const ni2=el("input","subname");ni2.placeholder="Adicionar tópico…";
       const nb=el("button","btn ghost sm","+ Tópico");nb.onclick=()=>{const v=ni2.value.trim();if(!v)return;tops.push(novoTopico(v));save();draw();};
-      nr.appendChild(ni2);nr.appendChild(nb);box.appendChild(nr);
-      // passo a passo
-      const ol=el("ol","small");ol.style.margin="10px 0 6px 18px";
-      ol.innerHTML="<li>Clique em <b>Copiar script de SIMULAÇÃO</b> e cole no Console do TEC: ele só confere as pastas e conta as questões, <b>sem criar nada</b>.</li><li>Se a tabela estiver certa, copie o <b>script de CRIAÇÃO</b> e rode na página <code>tecconcursos.com.br/questoes/filtrar</code>.</li><li>Ao terminar, ele copia o resultado. Cole abaixo.</li><li><b>Em qualquer script</b>, o sistema confere antes quais cadernos já existem no TEC e <b>nunca cria de novo</b> o que já existe. Se você já criou os cadernos, use o <b>script de VERIFICAÇÃO</b> (só lê) para registrar o resultado aqui.</li>";
-      box.appendChild(ol);
+      nr.appendChild(ni2);nr.appendChild(nb);adv.appendChild(nr);
+      adv.appendChild(el("div","small muted","Se o TEC mostrar erro 429, o script espera 1 minuto sozinho. Se ele parar no meio, rode de novo: ele retoma de onde parou, sem duplicar."));
       const ac=el("div","tcard-a");
-      const b1=el("button","btn ghost sm","📋 Copiar script de SIMULAÇÃO");b1.onclick=()=>copiar("simular");
-      const b2=el("button","btn sm","📋 Copiar script de CRIAÇÃO");b2.onclick=()=>copiar("criar");
-      const b3=el("button","btn ghost sm","🔎 Copiar script de VERIFICAÇÃO (já criei no TEC)");b3.onclick=()=>copiar("verificar");
-      ac.appendChild(b1);ac.appendChild(b2);ac.appendChild(b3);box.appendChild(ac);
-      box.appendChild(el("div","small muted","Se o TEC mostrar erro 429, o script espera 1 minuto sozinho. Se ele parar no meio, rode de novo: ele retoma de onde parou, sem duplicar."));
-      // resultado
-      box.appendChild(el("div","sublbl","Resultado do TEC:"));
-      const res=e.cadernosTEC;
-      if(res&&res.cadernos&&res.cadernos.length){
-        const tb=el("table","tectab");
-        tb.innerHTML="<tr><th>Caderno</th><th>Questões</th><th>Confere</th><th>Link</th></tr>"+res.cadernos.map(c=>"<tr><td>"+esc(c.nome)+"</td><td>"+esc(c.total==null?"—":c.total)+"</td><td>"+(c.confere===false?"⚠ esperado "+esc(c.esperado):c.confere===true?"✓":"—")+"</td><td>"+(c.link?'<a href="'+esc(c.link)+'" target="_blank" rel="noopener">abrir</a>':"—")+"</td></tr>").join("");
-        box.appendChild(tb);
-        box.appendChild(el("div","small muted",res.cadernos.length+" cadernos · importado em "+fmtTs(res.importadoEm)));
-        const bc=el("button","btn ghost sm","📋 Copiar nomes e links");
-        bc.onclick=()=>{const t=res.cadernos.map(c=>c.nome+"\t"+(c.total==null?"":c.total)+"\t"+(c.link||"")).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert("Copiado.")).catch(()=>prompt("Copie:",t));};
-        box.appendChild(bc);
-      }else box.appendChild(el("div","small muted","Nenhum resultado importado ainda."));
+      const b1=el("button","btn ghost sm","📋 Copiar script de SIMULAÇÃO (não cria nada)");b1.onclick=()=>copiar("simular");
+      const b3=el("button","btn ghost sm","🔎 Copiar script de VERIFICAÇÃO (rode dentro da pasta da aula no TEC)");b3.onclick=()=>copiar("verificar");
+      ac.appendChild(b1);ac.appendChild(b3);adv.appendChild(ac);
+      adv.appendChild(el("div","sublbl","Colar o resultado à mão:"));
       const ta=el("textarea");ta.rows=3;ta.placeholder='Cole aqui o resultado copiado pelo script ({"ttpa":1,…})';ta.style.width="100%";
-      const bi=el("button","btn sm","Importar resultado");
-      bi.onclick=()=>{
-        let j;try{j=JSON.parse(ta.value.trim());}catch(err){alert("Não entendi o texto colado. Cole exatamente o que o script copiou.");return;}
-        if(!j||!Array.isArray(j.cadernos)){alert("Resultado sem a lista de cadernos.");return;}
-        e.cadernosTEC={codigo:j.codigo,geradoEm:j.geradoEm,importadoEm:Date.now(),cadernos:j.cadernos};
-        addLog(a,s,"Cadernos do TEC importados: "+j.cadernos.length+" (código "+(j.codigo||"")+").");save();draw();
-      };
-      box.appendChild(ta);box.appendChild(bi);
+      const bi2=el("button","btn sm","Importar o texto colado");
+      bi2.onclick=()=>{const j=lerResultado(ta.value);if(!j){alert("Não entendi o texto colado. Cole exatamente o que o script copiou.");return;}importar(j);};
+      adv.appendChild(ta);adv.appendChild(bi2);
+      box.appendChild(det);
     }
     draw();return box;
   }

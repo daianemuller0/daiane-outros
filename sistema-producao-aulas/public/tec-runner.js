@@ -287,7 +287,7 @@
     const semComp = resultados.filter((r) => r.confere == null).length;
     if (semComp) L(semComp, 'caderno(s) sem como comparar (sem total esperado).');
     if (MODO === 'verificar') L('VERIFICAÇÃO: existem', plano.length - novos.length, 'de', plano.length, 'cadernos do plano.', novos.length ? 'FALTAM: ' + novos.map((p) => p.nome).join(' | ') : 'Nenhum falta.');
-    const out = JSON.stringify({ ttpa: 1, codigo: CFG.codigo, geradoEm: Date.now(), cadernos: resultados });
+    const out = JSON.stringify({ ttpa: 1, codigo: CFG.codigo, geradoEm: Date.now(), cadernos: resultados, conferencia: { totAula, somaBancas } });
     try { if (typeof copy === 'function') copy(out); } catch (e) {}
     L('PRONTO. O resultado foi copiado. Cole na etapa 1.3 do sistema ("Colar resultado do TEC"). Se não copiou, rode: copy(window.__TTPA_RESULTADO)');
     window.__TTPA_RESULTADO = out;
