@@ -838,7 +838,7 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
     const box=el("div","pnl");
     const mCod=/([A-Za-z]{2}\d+)/.exec(a.titulo||"");
     const cod0=mCod?mCod[1].toUpperCase():"";
-    e.cfgTEC=e.cfgTEC||{codigo:cod0,pastaDestino:"",bancas:[4,3,5,6,7],idCesgranrio:"",pastasFav:{},limpeza:true,integradas:!/^FD/.test(cod0)};
+    e.cfgTEC=e.cfgTEC||{codigo:cod0,pastaDestino:"",bancas:[4,3,5,6,7],idCesgranrio:"",pastasFav:{},limpeza:true,integradas:true};
     const C=e.cfgTEC;
     if(C.nomeAula==null){C.nomeAula=String(a.titulo||"").replace(/^\s*TI\s*TOTAL\s*[-–]\s*/i,"").replace(new RegExp("^\\s*"+(C.codigo||"")+"\\s*[-–]\\s*","i"),"").trim();}
     if(C.v!==2){C.v=2;if(!C.bancas.includes(7))C.bancas.push(7);if(C.idCesgranrio==null)C.idCesgranrio="";}
@@ -884,7 +884,7 @@ let __saveT=null;function save(){clearTimeout(__saveT);__saveT=setTimeout(()=>{f
       const fo=el("div","fld");
       const mkOpt=(txt,key)=>{const lb=el("label","cobre");const cb=el("input");cb.type="checkbox";cb.checked=!!C[key];cb.onchange=()=>{C[key]=cb.checked;save();};lb.appendChild(cb);lb.appendChild(document.createTextNode(" "+txt));return lb;};
       fo.appendChild(mkOpt("Remover questões anuladas e desatualizadas (como o professor vê)","limpeza"));
-      fo.appendChild(mkOpt("Incluir cadernos de questões integradas por banca (se existir a pasta de favoritas “integradas” da aula; aulas FD não usam)","integradas"));
+      fo.appendChild(mkOpt("Incluir cadernos de questões integradas por banca (só são criados se existir a pasta de favoritas “integradas” da aula)","integradas"));
       box.appendChild(fo);
       // tópicos
       box.appendChild(el("div","sublbl","Tópicos (cada um precisa ter uma pasta de favoritas no TEC):"));
