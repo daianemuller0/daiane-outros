@@ -1,0 +1,257 @@
+{
+ "aulas": {
+  "fd09": [
+   {
+    "topico": "Comandos DCL",
+    "questoes": [
+     {
+      "n": 1,
+      "ref": "(CEBRASPE – 2025 – BANRISUL – Tec TI (BANRISUL))",
+      "gabarito": "Letra D",
+      "texto": "Em bancos de dados relacionais, o comando GRANT permite a definição de colunas específicas para as instruções de\na) CREATE, DELETE e INSERT.\nb) DELETE, SELECT e UPDATE.\nc) DELETE, INSERT e SELECT.\nd) INSERT, SELECT e UPDATE.\ne) CREATE, INSERT e UPDATE."
+     },
+     {
+      "n": 2,
+      "ref": "(CEBRASPE – 2024 – MPO – APO (MPO))",
+      "gabarito": "Certo",
+      "texto": "Considerando a linguagem SQL, julgue o item subsequente.\nA execução do comando SQL mostrado a seguir disponibilizará para seleção somente os campos cod_professor e nome_professor da tabela professores a todos os usuários.\nGRANT SELECT (cod_professor, nome_professor)ON professoresTO public;"
+     },
+     {
+      "n": 3,
+      "ref": "(CEBRASPE – 2024 – TC DF – ACE (TC DF))",
+      "gabarito": "Certo",
+      "texto": "No que diz respeito à normalização das estruturas de dados, à extração de metadados no MySQL, a técnicas de modelagem dimensional e à linguagem de consulta estruturada (SQL – ANSI), julgue o item seguinte.\nA opção de privilégio SELECT com hierarquia oferece a um usuário acesso automático a privilégios SELECT em subtabelas atuais e futuras, o que simplifica a gestão de permissões no banco de dados."
+     },
+     {
+      "n": 4,
+      "ref": "(CEBRASPE – 2022 – MCom – ATCG (MCom))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item a seguir, quanto à SQL, às variáveis quantitativas e ao diagrama boxplot.\nO comando a seguir, além de conceder o privilégio de leitura na tabela outorga para o usuário mcom, permite também que o mcom possa conceder esse privilégio para outros usuários.\nGRANT SELECT ON outorga TO mcom WITH GRANT OPTION;"
+     },
+     {
+      "n": 5,
+      "ref": "(CEBRASPE – 2021 – CODEVASF – AnDR (CODEVASF))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, a respeito de banco de dados.\nUma role de banco de dados é um conjunto de regras de criação de registros de tabelas de informações de metadados."
+     },
+     {
+      "n": 6,
+      "ref": "(CEBRASPE – 2021 – PG DF – AJ (PGDF))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item que se segue, quanto aos conceitos de tuning e de segurança em banco de dados.\nO comando REVOKE remove privilégios de acesso de usuário à tabela do banco de dados."
+     },
+     {
+      "n": 7,
+      "ref": "(CEBRASPE – 2019 – TJ AM – AssJ (TJ AM))",
+      "gabarito": "Errado",
+      "texto": "Acerca de sistema gerenciador de banco de dados, do tuning e da segurança em banco de dados, julgue o item subsequente.\nO comando a seguir, após sua execução, restringirá o acesso do usuário tec_infor2_tjam à tabela processo.\nGRANT update, delete, insert ON processo TOtec_infor2_tjam;"
+     },
+     {
+      "n": 8,
+      "ref": "(CEBRASPE – 2018 – STJ – TJ STJ)",
+      "gabarito": "Certo",
+      "texto": "A respeito de sistemas gerenciadores de banco de dados (SGBD.), julgue o item.\nO comando GRANT é utilizado para conceder privilégios em um objeto do SGBD, ao passo que o comando REVOKE serve para cancelar um privilégio já concedido."
+     },
+     {
+      "n": 9,
+      "ref": "(CEBRASPE – 2018 – HU Brasil – Tec (EBSERH))",
+      "gabarito": "Errado",
+      "texto": "Tendo como referência o modelo lógico precedente, julgue o item a seguir.\nO comando GRANT DELETE ON Hospital TO ebserh; tem a finalidade de conceder o privilégio de remoção da tabela Hospital ao usuário ebserh."
+     },
+     {
+      "n": 10,
+      "ref": "(CEBRASPE – 2016 – TCE PA – Aud CE (TCE-PA))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item subsequente, acerca de segurança da informação de um SGBD e de um BI (Business Intelligence).\nSituação hipotética: O proprietário de determinada relação concedeu, com grant option, um privilégio sobre essa relação a uma conta. Assertiva: Nessa situação, a conta poderá conceder esse privilégio para outras contas sem que o proprietário saiba."
+     },
+     {
+      "n": 11,
+      "ref": "(CEBRASPE – 2015 – MEC – ATCG (MEC))",
+      "gabarito": "Errado",
+      "texto": "Julgue o próximo item no que se refere à gestão de segurança em banco de dados.\nA instrução, em SQL, grant update (nota) on aluno_disciplina to pedro, miguel; apresenta erro de sintaxe."
+     },
+     {
+      "n": 12,
+      "ref": "(CEBRASPE – 2015 – MEC – ATCG (MEC))",
+      "gabarito": "Errado",
+      "texto": "Julgue o próximo item no que se refere à gestão de segurança em banco de dados.\nEm SQL, o comando create role acesso_ensino as grant insert, update on ensino_superior, quando executado, cria o papel acesso_ensino, contendo os privilégios de inserir e atualizar na tabela ensino_superior."
+     },
+     {
+      "n": 13,
+      "ref": "(CEBRASPE – 2014 – TJ SE – AJ (TJ SE))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item que se segue, acerca das linguagens de definição, manipulação, controle e transação de dados em sistemas gerenciadores de banco de dados relacionais.\nA instrução abaixo apresenta erro de sintaxe e não será executada, uma vez que, quando o privilégio update estiver incluído em uma instrução grant, será informado um único atributo por vez.\ngrant update (orgao, data_distribuicao) on processo to pedro;"
+     },
+     {
+      "n": 14,
+      "ref": "(CEBRASPE – 2014 – TJ SE – AJ (TJ SE))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item seguinte, acerca da segurança e do tuning de banco de dados.\nPara cancelar os privilégios de um usuário a uma tabela do banco de dados, deve-se utilizar o comando REVOKE."
+     },
+     {
+      "n": 15,
+      "ref": "(CEBRASPE – 2012 – BASA – Tec Cien (BASA))",
+      "gabarito": "Certo",
+      "texto": "Acerca do SQL ANSI, julgue o item.\nEm linguagem SQL, os comandos GRANT e REVOKE permitem especificar, respectivamente, concessão e revogação de privilégios aos usuários de bancos de dados."
+     },
+     {
+      "n": 16,
+      "ref": "(CEBRASPE – 2011 – SEGER ES – EPPGG (SEGER ES))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item a seguir, relativos a banco de dados.\nO script SQL abaixo concede à conta Usuario permissão de inserção e consulta no objeto de banco de dados NomeObjeto, que pode ser tanto uma tabela quanto uma view (visão).\nGRANT INSERT, SELECT ON NomeObjeto TO Usuario;"
+     },
+     {
+      "n": 17,
+      "ref": "(FCC – 2026 – ALERR – Ana Leg (ALERR))",
+      "gabarito": "Letra A",
+      "texto": "Em um ambiente de gestão de dados de cidadãos em uma Assembleia Legislativa que utiliza PostgreSQL, há exigência de controle de acesso baseado em perfis funcionais e restrição de leitura a dados sensíveis. Nesse cenário, e diante da necessidade de conceder permissão de consulta na tabela cidadaos ao grupo de analistas, o comando que deve ser utilizado, em um ambiente ideal, é\na) GRANT SELECT ON cidadaos TO analistas;\nb) CONSTRAINT SELECT ON cidadaos TO analistas;\nc) CREATE GRANT SELECT TO analistas ON cidadaos;\nd) CREATE PERMISSION TO SELECT TO analistas ON cidadaos;\ne) GRANT SELECT ON TABLE cidadaos TO ROLE analistas;"
+     },
+     {
+      "n": 18,
+      "ref": "(FCC – 2022 – PGE AM – Tec GP (PGE AM))",
+      "gabarito": "Letra D",
+      "texto": "Em SQL, para definir que o usuário Paulo001 não possa executar instruções SELECT em nenhuma tabela, utiliza-se a instrução\na) REVOKE SELECT TO Paulo001;\nb) BLOCK USER Paulo001 TO SELECT;\nc) GRANT USER Paulo001 ALLOWED=FALSE TO SELECT;\nd) DENY SELECT TO Paulo001;\ne) ROLLBACK SELECT TO Paulo001;"
+     },
+     {
+      "n": 19,
+      "ref": "(FCC – 2019 – Pref Manaus – ATTIFM (Pref Manaus))",
+      "gabarito": "Letra C",
+      "texto": "No Oracle 11g um programador deseja conceder a Paulo o privilégio para selecionar dados da tabela Contribuintes e deseja permitir que Paulo conceda esse privilégio a outros usuários. Para isso, o programador deve usar o comando: GRANT SELECT\na) ON Contribuintes TO Paulo WITH CASCADE OPTION;\nb) TO Paulo ON Contribuintes WITH CASCADE OPTION;\nc) ON Contribuintes TO Paulo WITH GRANT OPTION;\nd) TO Paulo ON Contribuintes WITH EXTENDS OPTION;\ne) FROM Contribuintes TO Paulo WITH GRANT OPTION;"
+     },
+     {
+      "n": 20,
+      "ref": "(FCC – 2017 – TRE PR – AJ TRE PR)",
+      "gabarito": "Letra B",
+      "texto": "Um Database Administrator − DBA Oracle deseja conceder à usuária Maria os privilégios para criar sessão de conexão no banco de dados e criar tabelas, permitindo ainda que ela possa estender seus privilégios para outros usuários. O comando que o DBA deverá utilizar é:\na) GRANT CREATE SESSION, CREATE TABLE TO Maria WITH RESTRICTED OPTION;\nb) GRANT CREATE SESSION, CREATE TABLE TO Maria WITH ADMIN OPTION;\nc) GRANT PRIVILEGE CREATE SESSION, CREATE TABLE TO Maria WITH GRANT OPTION;\nd) GRANT ADMIN CREATE SESSION, CREATE TABLE TO Maria;\ne) GRANT CREATE SESSION, CREATE TABLE TO Maria WITH GRANT OPTION;"
+     },
+     {
+      "n": 21,
+      "ref": "(FCC – 2017 – TRE PR – TJ TRE PR)",
+      "gabarito": "Letra B",
+      "texto": "Um Database Administrator − DBA criou uma função no Oracle chamada programador utilizando o comando CREATE ROLE programador;. Em seguida, concedeu o privilégio de criação de tabela à função utilizando o comando GRANT create table TO programador;. Para conceder a função programador ao usuário Pedro, o DBA deve utilizar o comando\na) ASSIGN programador TO Pedro WITH GRANT OPTION;\nb) GRANT programador TO Pedro;\nc) BIND Pedro TO programador;\nd) ADD Pedro TO programador;\ne) GRANT ADD Pedro TO programador;"
+     },
+     {
+      "n": 22,
+      "ref": "(FCC – 2017 – DPE RS – Ana (DPE RS))",
+      "gabarito": "Letra B",
+      "texto": "Considere o seguinte comando SQL:\nGRANT SELECTON TABLE StatusTO Especial;\nEsse comando\na) atribui o direito de criação da tabela Status, aos integrantes do perfil Especial.\nb) atribui o direito de leitura da tabela Status aos integrantes do perfil Especial.\nc) revoga o direito de ler registros da tabela Status, a integrantes do perfil Especial.\nd) revoga o direito de criação da tabela Status, a integrantes do perfil Especial.\ne) atribui o direito de inserção, modificação e exclusão, mas não de leitura dos registros da tabela Status aos integrantes do perfil Especial."
+     },
+     {
+      "n": 23,
+      "ref": "(FCC – 2017 – TST – AJ TST)",
+      "gabarito": "Letra D",
+      "texto": "Um Database Administrator − DBA deseja criar uma função chamada analista, atribuir o privilégio create table a ela e atribuí-la ao usuário pedro. Para isso, terá que usar as instruções\na) CREATE FUNCTION analista; ADD PRIVILEGE create table TO analista; GRANT analista TO pedro;\nb) CREATE ROLE analista; GRANT ADD create table TO analista; ADD ROLE analista TO pedro;\nc) CREATE FUNCTION analista; GRANT create table TO analista; ADD FUNCTION analista TO pedro;\nd) CREATE ROLE analista; GRANT create table TO analista; GRANT analista TO pedro;\ne) CREATE ROLE analista; GRANT create table TO analista; ADD analista TO Pedro WITH GRANT OPTION;"
+     },
+     {
+      "n": 24,
+      "ref": "(FCC – 2016 – TRF 3 – TJ TRF3)",
+      "gabarito": "Letra B",
+      "texto": "Atenção: Para responder à questão, considere as informações abaixo.\nRegistros cadastrados:\nO super-usuário root do banco de dados deseja conceder permissão para que o usuário Paulo possa alterar os dados dos registros contidos na tabela Processo. Para isso ele deve digitar a instrução\na) ADD PERMISSION TO Paulo FOR update ON Processo;\nb) GRANT update ON Processo TO Paulo;\nc) CREATE ROLE update ON Processo TO Paulo WITH GRANT OPTION;\nd) GRANT OPTION update FROM Processo TO Paulo;\ne) CREATE ROLE ON Processo FOR update TO Paulo;"
+     },
+     {
+      "n": 25,
+      "ref": "(FCC – 2013 – MPE MA – Ana Min (MPE MA))",
+      "gabarito": "Letra E",
+      "texto": "O comando SQL para conceder o privilégio de leitura da tabela T5 a todos usuários do banco de dados é:\na) GRANT READ FOR TABLE T5 FOR ALL\nb) GRANT SELECT T5\nc) GRANT READ T5 FOR MOST\nd) GRANT READ INTEGRAL OF T5\ne) GRANT SELECT ON TABLE T5 TO PUBLIC"
+     },
+     {
+      "n": 26,
+      "ref": "(FCC – 2010 – MPE SE – Ana (MPE SE))",
+      "gabarito": "Letra B",
+      "texto": "Quem cria uma tabela por meio de SQL tem total privilégio sobre a tabela criada e pode atribuir quaisquer privilégios para outros usuários através do comando\na) union.\nb) grant.\nc) update.\nd) attribute.\ne) owner."
+     },
+     {
+      "n": 27,
+      "ref": "(FGV – 2024 – ALEP – Ana Leg (ALEP))",
+      "gabarito": "Letra B",
+      "texto": "Seja o esquema de um banco de dados relacional seguinte, criado pelo usuário U1, que possui direito de criação de tabelas no ambiente:\nAUTOR ( id_autor <PK>, nome_autor ) RELATORIO ( id_rel <PK>, conteudo, id_autor <FK>, data_registro )\nRestrições de integridade:\nTabela AUTOR: id_autor é chave primária; nome_autor ≠ NULO.\nTabela RELATORIO: id_rel é chave primária; conteudo ≠ NULO; data_registro ≠ NULO; id_autor é chave estrangeira e referencia LOCALIDADE(id_loc).\nOs usuários U2 e U3 receberam de U1 o direito de consulta e atualização nas tabelas AUTOR e RELATORIO. Dado que o usuário U2 desfruta da confiança de U1, ele recebeu o benefício de propagação dos direitos que recebeu. Já o usuário U4 recebeu de U1 apenas o direito de consulta na tabela RELATORIO. Mais adiante, o usuário U1 soube que o usuário U2 propagou o direito de atualização para o usuário U4 na tabela RELATORIO, sem que ele (usuário U1) tivesse conhecimento do fato. Tendo em vista a quebra de confiança, o usuário U1 decidiu revogar todos os direitos concedidos anteriormente a U2, deixando-o sem acesso ao seu banco de dados.\nConsiderando os mecanismos de segurança discricionários de sistemas de bancos de dados relacionais, assinale a opção que indica o comando SQL a seguir reflete alguma das situações descritas no contexto apresentado.\na) GRANT select ON Relatorio TO U4 WITH GRANT OPTION\nb) GRANT select, update ON Autor, Relatorio TO U2 WITH GRANT OPTION\nc) GRANT select, update ON Autor, Relatorio TO U2, U3\nd) REVOKE select, update ON Autor, Relatorio FROM U2 WITHOUT GRANT OPTION\ne) REVOKE select, update ON Relatorio FROM U3"
+     },
+     {
+      "n": 28,
+      "ref": "(FGV – 2024 – TCE GO – ACE (TCE-GO))",
+      "gabarito": "Letra C",
+      "texto": "Considere um banco de dados relacional de um tribunal, na qual nenhum usuário, a menos do DBA, possua algum privilégio sobre. O DBA concedeu direito de criação de tabelas ao usuário USR_0010, que, por sua vez, criou as tabelas DADOS_PROCESSO e DADOS_PARTE.\nLogo após a criação, o usuário USR_0010 executou os seguintes comandos da DCL (Data Control Language) da linguagem SQL no sistema gerenciador de banco de dados, referentes aos usuários USR_0011 e USR_0100:\nGRANT SELECT, UPDATE ON DADO_PARTE TO USR_0011;GRANT SELECT ON DADOS_PARTE TO USR_0100;GRANT SELECT, INSERT, DELETE, UPDATE ON DADOS_PROCESSO TO USR_0011;GRANT SELECT, UPDATE ON DADOS_PROCESSO TO USR_0100 WITH GRANT OPTION;Na sequência, o usuário USR_0100 executou o seguinte comando:GRANT UPDATE ON DADOS_PROCESSO TO USR_00101;Por fim, o DBA executou o comando:REVOKE UPDATE ON DADOS_PROCESSO FROM USR_0100;\nConsiderando esse cenário, qual situação é válida para as permissões referentes às tabelas DADOS_PROCESSO e DADOS_PARTE?\na) O usuário USR_0011 tem direito de inserção na tabela DADOS_PARTE.\nb) O usuário USR_0100 tem direito de atualização na tabela DADOS_PROCESSO, mas sem direito de propagação.\nc) O usuário USR_0100 tem direito de consulta na tabela DADOS_PROCESSO, com direito de propagação.\nd) O usuário USR_0101 tem direito de atualização na tabela DADOS_PROCESSO.\ne) O usuário USR_0101 tem direito de consulta na tabela DADOS_PROCESSO."
+     },
+     {
+      "n": 29,
+      "ref": "(FGV – 2023 – TCE ES – ACE (TCE ES))",
+      "gabarito": "Letra B",
+      "texto": "Junior é o administrador do Banco de Dados da sua empresa e percebeu que um programador tinha acesso de alteração indevido a uma tabela.\nPara cancelar a permissão previamente concedida ao programador, Junior deve usar o comando SQL:\na) GRANT;\nb) REVOKE;\nc) UPDATE;\nd) DELETE;\ne) TRUNCATE."
+     },
+     {
+      "n": 30,
+      "ref": "(FGV – 2023 – SEFAZ MT – FTE (SEFAZ MT))",
+      "gabarito": "Letra D",
+      "texto": "No contexto da concessão de privilégios/permissões na administração de bancos de dados relacionais, assinale a opção que indica dois dos comandos básicos disponíveis na maior parte dos SGDB.\na) ADD e DELETE.\nb) ALLOW e CONSTAINT.\nc) ATTACH e DETACH.\nd) GRANT e REVOKE.\ne) INSERT e REMOVE."
+     },
+     {
+      "n": 31,
+      "ref": "(FGV – 2023 – DPE RS – Ana (DPE RS))",
+      "gabarito": "Letra D",
+      "texto": "Júlia é a administradora do banco de dados da empresa KASA, onde será implantado o novo sistema estratégico da empresa, para fornecimento de relatórios gerenciais em tempo real. No sistema antigo, o perfil GERENTE permitia acesso aos dados operacionais, para que eles fossem tratados em planilhas, mas agora os relatórios serão gerados a partir de visualizações específicas, diretamente na nova ferramenta.\nPara impedir o acesso aos dados operacionais e permitir o acesso às novas visualizações, Júlia utilizou, respectivamente, os comandos:\na) Drop e Create;\nb) Delete e Insert;\nc) Rollback e Commit;\nd) Revoke e Grant;\ne) Alter e Use."
+     },
+     {
+      "n": 32,
+      "ref": "(FGV – 2015 – PGE RO – Ana Proc (PGE RO))",
+      "gabarito": "Letra B",
+      "texto": "No SQL, a outorga de privilégios sobre objetos de um banco de dados é efetuada por meio do comando:\na) CREATE;\nb) GRANT;\nc) LICENSE;\nd) PERMIT;\ne) REVOKE."
+     },
+     {
+      "n": 33,
+      "ref": "(FGV – 2014 – CM Recife – Ana Sist (CM Recife))",
+      "gabarito": "Letra D",
+      "texto": "No SQL, o comando grant permite outorgar a um usuário (ou papel) privilégios sobre determinados recursos. Quando usado com a opção with grant option, o comando grant permite que:\na) no caso de privilégios outorgados a papéis seja possível identificar usuários que excepcionalmente não devem receber esses privilégios;\nb) os privilégios outorgados não possam ser alvo de comandos revoke emitidos por usuários diferentes daquele que outorgou incialmente;\nc) os privilégios sejam outorgados em caráter temporário, sendo automaticamente removidos quando da expiração do prazo estabelecido;\nd) o usuário que recebe um privilégio possa concedê-lo a outros usuários;\ne) os privilégios sejam concedidos condicionalmente, e posteriormente confirmados mediante a execução automática de um procedimento de autorização."
+     },
+     {
+      "n": 34,
+      "ref": "(FGV – 2013 – SUDENE – Eng (SUDENE))",
+      "gabarito": "Letra B",
+      "texto": "A linguagem SQL possui comandos de DDL e DML. As construções da linguagem utilizadas para especificar concessão e revogação de privilégios são, respectivamente,\na) SET e DENY.\nb) GRANT e REVOKE.\nc) INSERT e REMOVE.\nd) INSERT E UPDATE.\ne) ATTACH e DETACH."
+     },
+     {
+      "n": 35,
+      "ref": "(VUNESP – 2023 – CIJUN – Ana (CIJUN))",
+      "gabarito": "Letra D",
+      "texto": "Considere que tenha sido criado um papel denominado Geral, no sistema gerenciador de banco de dados MS SQL Server 2022. O comando para incluir um membro denominado Geraldo nesse papel é\na) ADD MEMBER Geraldo TO ROLE Geral;\nb) MODIFY ROLE Geral PLUS Geraldo;\nc) CHANGE ROLE Geral WITH Geraldo;\nd) ALTER ROLE Geral ADD MEMBER Geraldo;\ne) INCLUDE MEMBER Geraldo IN ROLE Geral;"
+     },
+     {
+      "n": 36,
+      "ref": "(VUNESP – 2019 – Pref Campinas – Ana TI (Pref Campinas))",
+      "gabarito": "Letra A",
+      "texto": "Considerando o sistema gerenciador de bancos de dados PostgreSQL (v. 9.5), o comando REVOKE tem a função de\na) remover privilégios de acesso a tabelas do banco de dados.\nb) excluir indexações existentes no banco de dados.\nc) efetuar o backup parcial do banco de dados.\nd) excluir visões materializadas contidas no banco de dados.\ne) efetuar o backup completo do banco de dados."
+     },
+     {
+      "n": 37,
+      "ref": "(VUNESP – 2010 – CREMESP – Ana TI (CREMESP))",
+      "gabarito": "Letra C",
+      "texto": "O comando SQL para atribuir os privilégios de leitura e inserção de dados na tabela ‘Pencil’, aos perfis ou papéis ‘One’ e ‘Two’, é:\na) ALLOW SELECT, INSERT ON Pencil (One, Two)\nb) GRANT TABLE Pencil WITH SELECT, INSERT (One, Two)\nc) GRANT SELECT, INSERT ON TABLE Pencil TO One, Two\nd) SET SELECT, INSERT TO Pencil (One, Two)\ne) SET TABLE Pencil FOR SELECT AND INSERT INCLUDE (One, Two)"
+     },
+     {
+      "n": 38,
+      "ref": "(VUNESP – 2010 – CREMESP – Ana TI (CREMESP))",
+      "gabarito": "Letra E",
+      "texto": "O comando SQL para revogar a possibilidade de o perfil ‘Master’ conceder privilégios a outros usuários sobre a tabela ‘Dog’, propagando essa revogação, é:\na) REVOKE ALL FOR Master FROM Dog, CASCADE\nb) REVOKE MAX FOR Master FROM Dog, PROP\nc) REVOKE GRANT ALL ON Dog FROM Master, PROP\nd) REVOKE OPTIONS FOR Dog PRIVILEGIES FROM Master, INCLUDE\ne) REVOKE GRANT OPTION FOR ALL PRIVILEGIES ON Dog FROM Master, CASCADE"
+     },
+     {
+      "n": 39,
+      "ref": "(CESGRANRIO – 2019 – UNIRIO – Tec (UNIRIO))",
+      "gabarito": "Letra D",
+      "texto": "O administrador de um SGBDR deseja retirar todos os privilégios que o usuário USR005 possui sobre a tabela TBLK3.\nIsso deve ser feito por meio do comando SQL\na) DROP FROM USR005 ALL PRIVILEGES ON TBLK3\nb) REVOKE FROM USR005 ALL ON TBLK3\nc) DELETE * ON TBLK3 FROM USR005\nd) REVOKE ALL ON TBLK3 FROM USR005\ne) DROP ALL ON TBLK3 FROM USR005"
+     },
+     {
+      "n": 40,
+      "ref": "(CESGRANRIO – 2012 – PQS – Ana (PQS))",
+      "gabarito": "Letra B",
+      "texto": "Seja o conjunto de tabelas abaixo, as quais representam um banco de dados relacional.\nAVALIADOR (id, nome, email) AVALIADOR_TELEFONE (idAvaliador, telefone) CONSULTOR (id, nome, email, nomeConsultoria) PROJETO (id, descricao, investimento, idCoordenador) COORDENADOR (id, nome, orgaoOrigem) AVALIACAO (idAvaliador, idProjeto, dataInicio, dataFim) ATUACAO (idConsultor, idProjeto)\nE as seguintes restrições:\nOs campos sublinhados representam as chaves primárias das relações. O campo idAvaliador da tabela AVALIADOR_TELEFONE referencia o campo id da tabela AVALIADOR. O campo idCoordenador referencia o campo id da tabela COORDENADOR. O campo idAvaliador da tabela AVALIACAO referencia o campo id da tabela AVALIADOR. O campo idProjeto da tabela AVALIACAO referencia o campo id da tabela PROJETO. O campo idConsultor da tabela ATUACAO referencia o campo id da tabela CONSULTOR. O campo idProjeto da tabela ATUACAO referencia o campo id da tabela PROJETO.\nO usuário A1, que possui direito de criação de tabelas concedido pelo administrador de banco de dados, criou as relações anteriormente apresentadas em um sistema gerenciador de banco de dados (SGBD) relacional. Ele deseja permitir que o usuário B1 e as aplicações S1 e S2 tenham o direito de consultar, incluir e atualizar os dados nas tabelas ATUACAO e AVALIACAO, e que somente o usuário B1 possa consultar e atualizar o estado das relações CONSULTOR, AVALIADOR e COORDENADOR, com a possibilidade de repassar o direito de consulta a essas tabelas ao usuário B2, que não poderá propagar essa permissão para outros usuários.\nQual dos comandos SQL a seguir, executado pelo usuário A1, atende à situação proposta?\na) GRANT DELETE ON AVALIACAO TO S2\nb) GRANT SELECT ON COORDENADOR TO B1 WITH GRANT OPTION\nc) GRANT UPDATE ON AVALIADOR TO B2 WITH GRANT OPTION\nd) REVOKE DELETE ON ATUACAO FROM S1\ne) REVOKE INSERT ON CONSULTOR FROM B2"
+     },
+     {
+      "n": 41,
+      "ref": "(CESGRANRIO – 2011 – PETROBRAS – PPNS (PETROBRAS))",
+      "gabarito": "Letra E",
+      "texto": "Um DBA executou os seguintes comandos em um sistema gerenciador de bancos de dados relacional, onde se encontra uma base de dados com duas tabelas, TAB1 e TAB2:\nGRANT SELECT, UPDATE ON TAB1, TAB2 TO U1, U2 WITH GRANT OPTIONGRANT DELETE, INSERT ON TAB2 TO U2, U3\nA seguir, o seguinte comando foi executado pelo usuário U2:\nGRANT UPDATE ON TAB2 TO U3\nDepois, o DBA executou o comando\nREVOKE SELECT, UPDATE ON TAB2 FROM U2\nUm cenário válido, após a execução dos comandos acima, é aquele onde o usuário\na) U1 possuirá direito de leitura e inserção na tabela TAB1\nb) U1 possuirá direito de remoção e atualização na tabela TAB2\nc) U2 possuirá direito de leitura e inserção na tabela TAB1\nd) U3 possuirá direito de remoção e seleção na tabela TAB1\ne) U3 possuirá direito de remoção e inserção na tabela TAB2"
+     }
+    ]
+   }
+  ]
+ }
+}
