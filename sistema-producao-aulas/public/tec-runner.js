@@ -145,7 +145,10 @@
     const mk = (nome, fav, banca, rotulo) => ({ nome, favIds: fav, bancaId: banca, rotulo });
     const LIMPEZA = CFG.limpeza === false ? [] : [{ id: 'REMOVER_ANULADAS', nome: 'Remover questões anuladas' }, { id: 'REMOVER_DESATUALIZADAS', nome: 'Remover questões desatualizadas' }];
     const filtroDe = (fav, banca) => fav.map((id) => ({ id, tipo: 'PASTA_FAVORITAS' })).concat(banca ? [{ id: String(banca), tipo: 'BANCA' }] : []).concat(LIMPEZA.map((f) => ({ id: f.id, tipo: 'FILTRO_QUESTAO' })));
-    for (const t of topicos) {
+    // Aula de UM tópico só: o caderno do tópico seria igual ao geral da aula, então só o geral (e por banca) é criado.
+    const soGeral = topicos.length === 1;
+    if (soGeral) L('Aula com um único tópico: crio só o caderno GERAL da aula e os por banca (sem caderno separado do tópico).');
+    for (const t of (soGeral ? [] : topicos)) {
       const fav = [String(t.pasta.id)];
       const base = 'TI TOTAL - ' + CFG.codigo + ' - ' + t.n + ' - ' + t.nome;
       const tot = await CNT(filtroDe(fav, null));
@@ -158,11 +161,14 @@
       }
     }
     const baseAula = 'TI TOTAL - ' + CFG.codigo + ' - ' + (CFG.nomeAula || 'Geral da aula');   // padrão SI02: o caderno geral leva o nome da aula
-    plano.push({ ...mk(baseAula, favIds, null, 'Geral da aula'), qtd: null });
+    const totAula = await CNT(filtroDe(favIds, null));
+    plano.push({ ...mk(baseAula, favIds, null, 'Geral da aula'), qtd: totAula });
+    let somaBancas = 0;
     for (const b of bancas) {
       const c = await CNT(filtroDe(favIds, b));
-      if (c > 0) plano.push({ ...mk(baseAula + ' (' + BANCAS[b].rot + ')', favIds, b, 'Geral da aula · ' + BANCAS[b].rot), qtd: c });
+      if (c > 0) { somaBancas += c; plano.push({ ...mk(baseAula + ' (' + BANCAS[b].rot + ')', favIds, b, 'Geral da aula · ' + BANCAS[b].rot), qtd: c }); }
     }
+    if (totAula != null && somaBancas !== totAula) L('CONFERÊNCIA: o geral tem', totAula, 'questões e a soma dos cadernos por banca é', somaBancas, '→', totAula - somaBancas, 'questão(ões) são de bancas fora da lista marcada (ex.: IBFC, outras). Elas ficam só no caderno GERAL.');
     if (CFG.integradas) {
       const pi = pastas.find((x) => norm(x.nome).includes('integrad') && norm(x.nome).includes(norm(CFG.codigo)));
       if (!pi) L('Pasta de favoritas "integradas" da aula não encontrada: cadernos de integradas ignorados.');
