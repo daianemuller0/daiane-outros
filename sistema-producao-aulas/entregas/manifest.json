@@ -17,6 +17,15 @@
           "desc": "Word de questões (200 questões, mais recentes primeiro, sem comentários)"
         }
       ]
+    },
+    "fd09": {
+      "e4": [
+        {
+          "name": "TI TOTAL - FD09 - Questões.docx",
+          "file": "fd09/TI TOTAL - FD09 - Questões.docx",
+          "desc": "Word de questões (41 questões, mais recentes primeiro, sem comentários)"
+        }
+      ]
     }
   }
 }
