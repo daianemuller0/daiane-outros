@@ -165,8 +165,11 @@
     const LIMPEZA = CFG.limpeza === false ? [] : [{ id: 'REMOVER_ANULADAS', nome: 'Remover questões anuladas' }, { id: 'REMOVER_DESATUALIZADAS', nome: 'Remover questões desatualizadas' }];
     const filtroDe = (fav, banca) => fav.map((id) => ({ id, tipo: 'PASTA_FAVORITAS' })).concat(banca ? [{ id: String(banca), tipo: 'BANCA' }] : []).concat(LIMPEZA.map((f) => ({ id: f.id, tipo: 'FILTRO_QUESTAO' })));
     // Aula de UM tópico só: o caderno do tópico seria igual ao geral da aula, então só o geral (e por banca) é criado.
-    const soGeral = topicos.length === 1;
-    if (soGeral) L('Aula com um único tópico: crio só o caderno GERAL da aula e os por banca (sem caderno separado do tópico).');
+    // Conta só os tópicos que TÊM questões no TEC (um tópico vazio/sobrando no cadastro não pode mudar o resultado).
+    const comQuestoes = [];
+    for (const t of topicos) { try { if ((await CNT(filtroDe([String(t.pasta.id)], null))) > 0) comQuestoes.push(t); } catch (e) { comQuestoes.push(t); } }
+    const soGeral = comQuestoes.length <= 1;
+    if (soGeral) L('Aula com um único tópico (com questões):', comQuestoes[0] ? comQuestoes[0].nome : '-', '→ crio só o caderno GERAL da aula e os por banca (sem caderno separado do tópico).');
     for (const t of (soGeral ? [] : topicos)) {
       const fav = [String(t.pasta.id)];
       const base = 'TI TOTAL - ' + CFG.codigo + ' - ' + t.n + ' - ' + t.nome;
