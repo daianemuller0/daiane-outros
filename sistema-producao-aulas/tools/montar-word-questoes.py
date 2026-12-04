@@ -49,6 +49,8 @@ def banca(ref):
     b=ref.split(' - ')[0].upper()
     for k in ('CEBRASPE','FGV','FCC','VUNESP','CESGRANRIO'):
         if b.startswith(k): return k
+    if os.environ.get('WQ_OUTRAS'):   # aula que aceita questões de TODAS as bancas: cada uma ganha o próprio título (sem o parêntese)
+        return re.sub(r'\s*\(.*?\)','',ref.split(' - ')[0]).strip().upper()
     return 'OUTRA'
 def anoOf(ref):
     m=re.search(r'/(\d{4})\s*$',ref); return int(m.group(1)) if m else 0
@@ -83,7 +85,7 @@ for t in sorted(sizes):
     c=sorted([q for q in Q if q['top']==t],key=lambda q:(-q['ano'],q['n']))
     sel+=c[:quota[t]]
 print('quota:',quota,'selecionadas:',len(sel),collections.Counter(q['banca'] for q in sel),collections.Counter(q['ano'] for q in sel))
-ORD=['CEBRASPE','FCC','FGV','VUNESP','CESGRANRIO','OUTRA']
+ORD=['CEBRASPE','FCC','FGV','VUNESP','CESGRANRIO']+sorted({q['banca'] for q in sel if q['banca'] not in ('CEBRASPE','FCC','FGV','VUNESP','CESGRANRIO')})
 groups=collections.OrderedDict()
 for t in sorted(TOP):
     for b in ORD:

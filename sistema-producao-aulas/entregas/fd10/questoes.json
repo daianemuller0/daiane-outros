@@ -1,0 +1,71 @@
+{
+ "aulas": {
+  "fd10": [
+   {
+    "topico": "Comandos DTL",
+    "questoes": [
+     {
+      "n": 1,
+      "ref": "(CEBRASPE – 2024 – CNPq – Ana CT I (CNPq))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item a seguir, relativos a sistema gerenciador de banco de dados (SGBD).\nA fim de garantir o desfazimento das operações em um SGBD, o ciclo iniciado pelo comando BEGIN TRANSACTION necessita do complemento dos comandos COMMIT, ROLLBACK e CATCH."
+     },
+     {
+      "n": 2,
+      "ref": "(CEBRASPE – 2022 – PC PB – Per Of (PC PB))",
+      "gabarito": "Letra A",
+      "texto": "O nível de isolamento especificado pelo padrão SQL em que não é permitida leitura, atualização, inserção ou remoção de qualquer registro que está sendo lido, até que se encontre o commit ou rollback, é chamado de\na) serializável.\nb) escritas sujas.\nc) leitura confirmada.\nd) leitura não confirmada.\ne) leitura repetitiva."
+     },
+     {
+      "n": 3,
+      "ref": "(CEBRASPE – 2017 – TRF 1 – AJ (TRF 1ª Região))",
+      "gabarito": "Certo",
+      "texto": "Considerando o SGBD Postgresql, julgue o próximo item.\nApós a execução do trecho de código SQL a seguir, a tabela tbl_conceito não será criada.\nbegin; savepoint primeiro;\ncreate table tbl_conceito (id int, nome varchar); rollback to savepoint primeiro; commit;"
+     },
+     {
+      "n": 4,
+      "ref": "(CEBRASPE – 2013 – MPU – Tec MPU)",
+      "gabarito": "Errado",
+      "texto": "Com relação a sistemas gerenciadores de banco de dados (SGBD) relacionais, julgue o próximo item.\nO comando ROLLBACK permite que sejam descartadas, pelo SGBD relacional, todas as modificações feitas desde o último comando START TRANSACTION."
+     },
+     {
+      "n": 5,
+      "ref": "(CEBRASPE – 2011 – ALECE – Ana Leg (ALECE))",
+      "gabarito": "Certo",
+      "texto": "A respeito de bancos de dados, julgue o item seguinte.\nEm sistemas de bancos de dados, o processamento de operações do tipo COMMIT e ROLLBACK garante a atomicidade das transações."
+     },
+     {
+      "n": 6,
+      "ref": "(FCC – 2012 – TRF 2 – AJ TRF2)",
+      "gabarito": "Letra A",
+      "texto": "Sobre transações em SQL, considere:\nI. Uma transação é uma série de manipulação de dados em comandos SQL que executa uma unidade de trabalho lógica.\nII. Os comandos COMMIT, ROLLBACK e INTERSECT fazem parte do controle de transações do SQL.\nIII. O comando COMMIT garante que as mudanças efetuadas durante a transação sejam armazenadas de forma permanente no banco de dados, terminando a transação. O comando ROLLBACK garante que as mudanças efetuadas dentro da transação sejam ignoradas, porém não termina a transação até que o comando END TRANSACTION seja executado.\nÉ correto o que consta em\na) I, apenas.\nb) I, II e III.\nc) III, apenas.\nd) II e III, apenas.\ne) I e II, apenas."
+     },
+     {
+      "n": 7,
+      "ref": "(ADM&TEC – 2024 – Pref M de Camaragibe – TInf (Pref M de Camaragibe))",
+      "gabarito": "Letra A",
+      "texto": "Qual comando da Linguagem SQL é utilizado para confirmar uma transação, tornando as alterações permanentes no banco de dados?\na) Commit.\nb) Rollback.\nc) Svavepoint.\nd) Select."
+     },
+     {
+      "n": 8,
+      "ref": "(FUNDATEC – 2025 – GHC – Ana (GHC))",
+      "gabarito": "Letra D",
+      "texto": "Qual é a função do comando COMMIT em SQL?\na) Reverter uma transação.\nb) Encerrar a conexão com o banco de dados.\nc) Criar uma nova tabela no banco de dados.\nd) Confirmar as alterações realizadas em uma transação.\ne) Excluir permanentemente uma tabela do banco de dados."
+     },
+     {
+      "n": 9,
+      "ref": "(INSTITUTO ACCESS – 2023 – UFJ – Tec (UFJ))",
+      "gabarito": "Letra C",
+      "texto": "Nas operações com bancos de dados, uma transação consiste de uma unidade lógica de trabalho, cuja execução é iniciada pela instrução BEGIN TRANSACTION, sendo salvo o estado atual de todo obanco de dados, quando termina de forma normal. Isso significaque todas as alterações realizadas durante a transação ficam emum estado temporário e só são efetivadas no banco de dadosquando uma instrução I é executada. Se a transação terminar deforma anormal, outra instrução II é executada e, neste caso, todas as alterações realizadas durante a transação são desfeitas e obanco de dados volta ao estado em que estava, quando foi dado ocomando BEGIN TRANSACTION.\nAs instruções I e II são, respectivamente,\na) COMMIT e ABORT.\nb) COMMIT e LOGOFF.\nc) COMMIT e ROLLBACK.\nd) EXIT e ROLLBACK.\ne) EXIT e LOGOFF."
+     },
+     {
+      "n": 10,
+      "ref": "(NC UFPR – 2023 – UFPR – Tec (UFPR))",
+      "gabarito": "Letra D",
+      "texto": "Em relação à linguagem SQL, assinale a alternativa que contém o comando que é utilizado para que o banco de dados retorne ao estado anterior ao início da transação.\na) GRANT\nb) PRINT\nc) UPDATE\nd) ROLLBACK\ne) SELECT"
+     }
+    ]
+   }
+  ]
+ }
+}

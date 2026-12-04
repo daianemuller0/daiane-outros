@@ -26,6 +26,15 @@
           "desc": "Word de questões (41 questões, mais recentes primeiro, sem comentários)"
         }
       ]
+    },
+    "fd10": {
+      "e4": [
+        {
+          "name": "TI TOTAL - FD10 - Questões.docx",
+          "file": "fd10/TI TOTAL - FD10 - Questões.docx",
+          "desc": "Word de questões (10 questões, todas as bancas, sem comentários)"
+        }
+      ]
     }
   }
 }
