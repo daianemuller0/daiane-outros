@@ -113,6 +113,10 @@
       let p = CFG.pastasFav && CFG.pastasFav[t.n] ? pastas.find((x) => String(x.id) === String(CFG.pastasFav[t.n])) : null;
       if (!p) p = pastas.find((x) => { const m = reCod.exec(x.nome || ''); return m && Number(m[1]) === t.n; });
       if (!p) p = pastas.find((x) => norm(x.nome).includes(norm(t.nome).slice(0, 14)));
+      if (!p && CFG.topicos.length === 1) {   // aula de um tópico só: a pasta de favoritas é a que começa com o código da aula (ex.: "FD10 - DTL")
+        const doCod = pastas.filter((x) => new RegExp('^\\s*' + CFG.codigo + '(\\b|\\D)', 'i').test(x.nome || '') && !/integrad/i.test(x.nome || ''));
+        if (doCod.length === 1) p = doCod[0]; else if (doCod.length > 1) L('Mais de uma pasta de favoritas começa com', CFG.codigo, ':', doCod.map((x) => x.nome + ' (' + x.id + ')').join(' | '), '→ informe o ID da certa no sistema.');
+      }
       return { ...t, pasta: p || null };
     });
     console.table(topicos.map((t) => ({ tópico: t.n + ' ' + t.nome, pasta: t.pasta ? t.pasta.nome + ' (' + t.pasta.id + ')' : '— NÃO ENCONTRADA —' })));
@@ -283,7 +287,7 @@
     const semComp = resultados.filter((r) => r.confere == null).length;
     if (semComp) L(semComp, 'caderno(s) sem como comparar (sem total esperado).');
     if (MODO === 'verificar') L('VERIFICAÇÃO: existem', plano.length - novos.length, 'de', plano.length, 'cadernos do plano.', novos.length ? 'FALTAM: ' + novos.map((p) => p.nome).join(' | ') : 'Nenhum falta.');
-    const out = JSON.stringify({ ttpa: 1, codigo: CFG.codigo, geradoEm: Date.now(), cadernos: resultados });
+    const out = JSON.stringify({ ttpa: 1, codigo: CFG.codigo, geradoEm: Date.now(), cadernos: resultados, conferencia: { totAula, somaBancas } });
     try { if (typeof copy === 'function') copy(out); } catch (e) {}
     L('PRONTO. O resultado foi copiado. Cole na etapa 1.3 do sistema ("Colar resultado do TEC"). Se não copiou, rode: copy(window.__TTPA_RESULTADO)');
     window.__TTPA_RESULTADO = out;
