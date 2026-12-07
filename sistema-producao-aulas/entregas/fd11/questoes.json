@@ -1,0 +1,191 @@
+{
+ "aulas": {
+  "fd11": [
+   {
+    "topico": "Fundamentos de Análise de Dados",
+    "questoes": [
+     {
+      "n": 1,
+      "ref": "(CEBRASPE – 2026 – CAM DEP – TL (CAM DEP))",
+      "gabarito": "Errado",
+      "texto": "Acerca de inteligência artificial, técnicas de prompts, transformação e análise de dados, julgue o item seguinte.\nEm se tratando de análises de tendências e projeções, desconsideram-se atributos como sazonalidade, autocorrelação e granularidade temporal quando utilizados modelos estatísticos consolidados."
+     },
+     {
+      "n": 2,
+      "ref": "(CEBRASPE – 2025 – TRF 6 – AJ TRF6)",
+      "gabarito": "Errado",
+      "texto": "Quanto aos conceitos de Big Data e Analytics, julgue o item a seguir\nEm uma abordagem de Analytics, a análise descritiva permite que eventos futuros sejam previstos com base em dados históricos e algoritmos de machine learning."
+     },
+     {
+      "n": 3,
+      "ref": "(CEBRASPE – 2025 – FUNPRESP-EXE – APC (FUNPRESP-EXE))",
+      "gabarito": "Certo",
+      "texto": "Julgue o próximo item, relativo a data analytics e ferramentas de análise de dados.\nData analytics está associada à camada quantitativa, visto que os dados são o principal insumo no processo de tomada de decisão, principalmente no âmbito empresarial."
+     },
+     {
+      "n": 4,
+      "ref": "(CEBRASPE – 2025 – EMBRAPA – Ana (EMBRAPA))",
+      "gabarito": "Certo",
+      "texto": "Com relação a ciência de dados, julgue o item a seguir.\nO objetivo da análise prescritiva é fazer previsões precisas a partir de dados internos ou externos a respeito do que pode ocorrer no futuro, além de apresentar uma resposta ideal para o resultado."
+     },
+     {
+      "n": 5,
+      "ref": "(CEBRASPE – 2024 – CTI – Tecno P1 (CTI))",
+      "gabarito": "Errado",
+      "texto": "No que se refere à análise e à mineração de dados, julgue o próximo item.\nA análise preditiva de dados se diferencia da análise prescritiva de dados porque a primeira tem o objetivo de determinar as consequências das decisões tomadas, enquanto a segunda utiliza fatos do passado para visualizar e prever eventos futuros."
+     },
+     {
+      "n": 6,
+      "ref": "(CEBRASPE – 2024 – CTI – Tecno P1 (CTI))",
+      "gabarito": "Errado",
+      "texto": "No que se refere à análise exploratória de dados e ao pré-processamento de dados, julgue o próximo item.\nA análise exploratória de dados tem por finalidade confirmar conceitos predefinidos e, adicionalmente, descobrir padrões e formular hipóteses para estudos futuros, mediante a exploração de um conjunto de dados."
+     },
+     {
+      "n": 7,
+      "ref": "(CEBRASPE – 2024 – ANATEL – ERSPT (ANATEL))",
+      "gabarito": "Certo",
+      "texto": "Julgue o seguinte item, a respeito de visualização e análise exploratória de dados, elaboração de relatórios analíticos e governança de dados em business intelligence e business analytics.\nEnquanto o business intelligence usa os dados para entender o que aconteceu e seu motivo, o business analytics usa os dados para prever novos cenários de mercado nas diferentes áreas estratégicas da empresa."
+     },
+     {
+      "n": 8,
+      "ref": "(CEBRASPE – 2024 – SEBRAE – Ana Tec II (SEBRAE))",
+      "gabarito": "Letra A",
+      "texto": "Em business intelligence (BI), a análise descritiva\na) oferece um resumo dos dados atuais e históricos para mostrar fatos passados e presentes.\nb) utiliza técnicas avançadas de machine learning para identificar padrões ocultos nos dados.\nc) concentra-se em prever tendências futuras com base em dados históricos.\nd) busca entender a relação entre diferentes variáveis e como elas influenciam os resultados."
+     },
+     {
+      "n": 9,
+      "ref": "(CEBRASPE – 2024 – TC DF – ACE (TC DF))",
+      "gabarito": "Certo",
+      "texto": "Julgue o item subsequente, que versam sobre Big Data e visualização e análise exploratória de dados.\nA análise exploratória de dados favorece a identificação da melhor forma de se manipularem fontes de dados para a descoberta de padrões, identificação de anomalias, testagem de hipótese ou verificação de suposições."
+     },
+     {
+      "n": 10,
+      "ref": "(CEBRASPE – 2023 – DATAPREV – Ana TI (DATAPREV))",
+      "gabarito": "Certo",
+      "texto": "No que se refere à análise de dados e informações, julgue o item a seguir.\nO objetivo das análises prescritivas é identificar ações recomendadas para otimização de decisões futuras."
+     },
+     {
+      "n": 11,
+      "ref": "(CEBRASPE – 2023 – Pref Fortaleza – AFM (Pref Fortaleza))",
+      "gabarito": "Certo",
+      "texto": "A fim de modernizar e se adaptar às demandas de um ambiente de negócios cada vez mais digital e competitivo, a secretária de finanças de determinada organização pretende implementar uma área especializada em dados para promover a inovação, melhorar a agilidade e a velocidade de resposta às necessidades interna e externa bem como aumentar a eficiência e a produtividade do setor.\nConsiderando essa situação hipotética, julgue o item a seguir.\nNessa situação, recomenda-se realizar uma análise de dados para examinar, limpar, transformar e modelar dados para descobrir informações úteis, padrões e tendências que possam auxiliar na tomada de decisões e na obtenção de insights significativos."
+     },
+     {
+      "n": 12,
+      "ref": "(CEBRASPE – 2023 – DATAPREV – Ana TI (DATAPREV))",
+      "gabarito": "Errado",
+      "texto": "De acordo com o que dispõem os conceitos de business intelligence, julgue o item a seguir.\nA análise de dados prescritiva diz respeito a conhecer o que está acontecendo na organização e entender tendências e causas subjacentes de tais ocorrências."
+     },
+     {
+      "n": 13,
+      "ref": "(CEBRASPE – 2023 – Pref Fortaleza – AFM (Pref Fortaleza))",
+      "gabarito": "Errado",
+      "texto": "A fim de modernizar e se adaptar às demandas de um ambiente de negócios cada vez mais digital e competitivo, a secretária de finanças de determinada organização pretende implementar uma área especializada em dados para promover a inovação, melhorar a agilidade e a velocidade de resposta às necessidades interna e externa bem como aumentar a eficiência e a produtividade do setor.\nConsiderando essa situação hipotética, julgue o item a seguir.\nUma das etapas que a referida área especializada em dados precisará desenvolver é a de análise exploratória, que consiste em pesquisar formas de criptografar os dados em big data da Internet e em inteligências artificiais abertas."
+     },
+     {
+      "n": 14,
+      "ref": "(CEBRASPE – 2022 – TCE RJ – ACE (TCE RJ))",
+      "gabarito": "Errado",
+      "texto": "Julgue o item subsequente, referentes a Big Data e visualização e análise exploratória de dados.\nA análise prescritiva é empregada na análise de Big Data para relatar acontecimentos e para fazer previsões de comportamentos futuros de indivíduos e processos."
+     },
+     {
+      "n": 15,
+      "ref": "(CEBRASPE – 2018 – TCE MG – ACE (TCE-MG))",
+      "gabarito": "Letra C",
+      "texto": "Uma empresa, ao implementar técnicas e softwares de big data, deu enfoque diferenciado à análise que tem como objetivo mostrar as consequências de determinado evento.\nEssa análise é do tipo\na) preemptiva.\nb) perceptiva.\nc) prescritiva.\nd) preditiva.\ne) evolutiva."
+     },
+     {
+      "n": 16,
+      "ref": "(CEBRASPE – 2018 – TCE MG – ACE (TCE-MG))",
+      "gabarito": "Letra C",
+      "texto": "Um dos desdobramentos de big data é o big data analytics, que se refere aos softwares capazes de tratar dados para transformá-los em informações úteis às organizações. O big data analytics difere do business intelligence por\na) priorizar o ambiente de negócios em detrimento de outras áreas.\nb) analisar dúvidas já conhecidas para as quais se deseje obter resposta.\nc) analisar o que já existe e o que está por vir, apontando novos caminhos.\nd) dar enfoque à coleta, à transformação e à disponibilização dos dados.\ne) analisar o que já existe, definindo as melhores hipóteses."
+     },
+     {
+      "n": 17,
+      "ref": "(FCC – 2018 – SEF SC – AFRE (SEF SC))",
+      "gabarito": "Letra D",
+      "texto": "As aplicações de Business Intelligence, nas últimas décadas, se utilizam de dados multidimensionais, armazenados em Data Warehouse, para gerar visões de negócios baseados em análises\na) descritivas, diagnósticas, preditivas e prescritivas.\nb) prescritivas, preditivas e diagnósticas, apenas.\nc) preditivas, prescritivas e descritivas, apenas.\nd) diagnósticas, descritivas e preditivas, apenas.\ne) descritivas, diagnósticas e prescritivas, apenas."
+     },
+     {
+      "n": 18,
+      "ref": "(FGV – 2024 – TCE PA – Aud CE (TCE-PA))",
+      "gabarito": "Letra B",
+      "texto": "Sobre a Análise Exploratória de Dados (AED), avalie as afirmativas a seguir.\nI. A AED permite a obtenção do entendimento sobre os dados coletados.\nII. A AED fornece uma ideia de como os dados se distribuem e sua forma de apresentação.\nIII. Algoritmos de Machine Learning são as principais ferramentas utilizadas na AED.\nEstá correto o que se afirma em\na) I, apenas.\nb) I e II, apenas.\nc) I e III, apenas.\nd) II e III, apenas.\ne) I, II e III."
+     },
+     {
+      "n": 19,
+      "ref": "(FGV – 2024 – EPE – APE (EPE))",
+      "gabarito": "Letra B",
+      "texto": "A ciência de dados usa as análises descritiva, a diagnóstica, a preditiva e a prescritiva para estudar dados.\nUma companhia aérea contratou um estudo dos dados para melhorar sua performance no mercado.\nAssocie a metodologia de estudo ao exemplo dado.\n1. Análise Descritiva\n2. Análise Diagnóstica 3. Análise Preditiva\n( ) O serviço de reserva de voos da companhia pode registrar dados como o número de bilhetes reservados a cada dia. A análise revelará picos de reservas, quedas nas reservas e meses de alta performance para este serviço.\n( ) O serviço de voo da companhia pode fazer drill-down em um mês particularmente de alta performance para entender melhor o pico de reserva.\n( ) A equipe de serviço de voo da companhia pode usar a ciência de dados para prever, no início de cada ano, padrões de reserva de voo para o próximo ano.\nAssinale a opção que apresenta a sequência correta, na ordem apresentada.\na) 2 – 3 – 1.\nb) 1 – 2 – 3.\nc) 3 – 1 – 2.\nd) 3 – 2 – 1.\ne) 2 – 1 – 3."
+     },
+     {
+      "n": 20,
+      "ref": "(FGV – 2024 – EPE – APE (EPE))",
+      "gabarito": "Letra D",
+      "texto": "No contexto de Ciência de Dados, faça a associação correta das quatro utilizações listadas a seguir.\n1. Análise descritiva 2. Análise diagnóstica 3. Análise preditiva 4. Análise prescritiva\n( ) Usa dados históricos para fazer previsões precisas sobre padrões de dados que podem ocorrer no futuro. Em suas técnicas, os computadores são treinados para fazer engenharia reversa de conexões de causalidade nos dados.\n( ) Analisa as potenciais implicações de diferentes escolhas e recomenda o melhor plano de ação fazendo uso de análise de gráficos, simulação, processamento de eventos complexos, redes neurais e mecanismos de recomendação de machine learning.\n( ) Analisa os dados para obter insights sobre o que aconteceu ou o que está acontecendo no ambiente de dados. Ela é caracterizada por visualizações de dados, como gráficos de pizza, gráficos de barras, gráficos de linhas, tabelas ou narrativas geradas.\n( ) É uma análise aprofundada ou detalhada de dados para entender por que algo aconteceu. Ela é caracterizada por técnicas como drill-down, descoberta de dados, mineração de dados e correlações.\nAssinale a opção que indica a associação correta, na ordem apresentada.\na) 4 – 3 – 2 – 1.\nb) 3 – 2 – 1 – 4.\nc) 1 – 4 – 3 – 2.\nd) 3 – 4 – 1 – 2.\ne) 2 – 1 – 4 – 3."
+     },
+     {
+      "n": 21,
+      "ref": "(FGV – 2023 – SRFB – ATRFB)",
+      "gabarito": "Letra B",
+      "texto": "A análise de dados prescritiva é uma técnica de análise de dados que\na) se concentra na descrição de dados passados e presentes, com o objetivo de encontrar tendências e padrões que possam ser usados para prever eventos futuros.\nb) usa modelos matemáticos e estatísticos para identificar a melhor solução possível para um determinado problema.\nc) se concentra em identificar as causas subjacentes de um problema e em encontrar maneiras de corrigi-las.\nd) usa algoritmos de aprendizado de máquina para identificar padrões e tendências em grandes conjuntos de dados.\ne) usa modelos de aprendizado profundo para identificar padrões em dados não estruturados."
+     },
+     {
+      "n": 22,
+      "ref": "(CESGRANRIO – 2023 – BANRISUL – Esc (BANRISUL))",
+      "gabarito": "Letra C",
+      "texto": "Uma equipe está desenvolvendo uma ferramenta de análise de dados para obter informações sobre hábitos de compra de clientes de uma cadeia de armazéns. Essa ferramenta, além de identificar e recomendar os melhores cupons de desconto que podem ser concedidos aos clientes, com base nos seus hábitos de compras, também deverá mostrar o impacto da emissão desses cupons nas compras futuras. Nesse caso, a análise de dados feita por essa ferramenta é a\na) anamnese\nb) descritiva\nc) prescritiva\nd) normalizada\ne) simplificada"
+     },
+     {
+      "n": 23,
+      "ref": "(CETAP – 2025 – BANPARÁ – Tec Info (BANPARÁ))",
+      "gabarito": "Letra D",
+      "texto": "Que tipo de análise utiliza Big Data para prever comportamentos futuros com base em padrões históricos e tendências, ajudando as organizações a tomar decisões mais informadas e de forma mais assertiva, todavia, sem gerar recomendações de ações ou soluções automaticamente?\na) Descritiva.\nb) Diagnóstica.\nc) Prescritiva.\nd) Preditiva.\ne) Cognitiva."
+     },
+     {
+      "n": 24,
+      "ref": "(INSTITUTO AOCP – 2024 – MGI – Esp (MGI))",
+      "gabarito": "Letra A",
+      "texto": "Uma das atribuições de um especialista de ciência de dados é a emissão de resultados tratados por meio de algoritmos ou ferramentas BI.\nEm relação aos tipos de análise de dados, assinale a alternativa correta a respeito da análise descritiva.\na) Tem como função demonstrar os insights sobre o que aconteceu no ambiente de dados.\nb) Tem como função emitir relatórios com finalidade de prever tendências.\nc) A visualização de dados, como gráficos, tabelas e narrativas, não é utilizada nesse momento.\nd) A análise descritiva não é feita em conjunto de dados pequenos.\ne) Os resultados dessa análise são considerados inconclusivos."
+     },
+     {
+      "n": 25,
+      "ref": "(INSTITUTO AOCP – 2024 – MGI – Esp (MGI))",
+      "gabarito": "Letra C",
+      "texto": "Um especialista de ciência de dados sênior do Ministério da Gestão e da Inovação em Serviços Públicos está trabalhando em um conjunto de dados utilizando regressão logística para definir resultados preditivos. Ao demonstrar essas análises aos gestores, eles solicitaram soluções para o resultado demonstrado.\nNesse contexto, que tipo de análise deverá ser feita?\na) Análise preditiva.\nb) Análise descritiva.\nc) Análise prescritiva.\nd) Análise diagnóstica.\ne) Análise de demanda."
+     },
+     {
+      "n": 26,
+      "ref": "(QUADRIX – 2025 – CFO – Ana (CFO))",
+      "gabarito": "Errado",
+      "texto": "Business inteligence (BI) e analytics são ferramentas que estão ajudando as empresas a entenderem melhor a dinâmica de seus próprios negócios e estão cada vez mais presentes nas preocupações dos responsáveis pela infraestrutura de TI. Com base nessa informação, julgue o item a seguir.\nA análise descritiva é responsável por prever eventos futuros com base em dados passados."
+     },
+     {
+      "n": 27,
+      "ref": "(QUADRIX – 2025 – CFO – Ana (CFO))",
+      "gabarito": "Certo",
+      "texto": "Business inteligence (BI) e analytics são ferramentas que estão ajudando as empresas a entenderem melhor a dinâmica de seus próprios negócios e estão cada vez mais presentes nas preocupações dos responsáveis pela infraestrutura de TI. Com base nessa informação, julgue o item a seguir.\nAnalytics é utilizado para prever resultados futuros com base em dados passados."
+     },
+     {
+      "n": 28,
+      "ref": "(QUADRIX – 2025 – CFO – Ana (CFO))",
+      "gabarito": "Errado",
+      "texto": "Business inteligence (BI) e analytics são ferramentas que estão ajudando as empresas a entenderem melhor a dinâmica de seus próprios negócios e estão cada vez mais presentes nas preocupações dos responsáveis pela infraestrutura de TI. Com base nessa informação, julgue o item a seguir.\nBI e analytics são eficazes independentemente da qualidade dos dados."
+     },
+     {
+      "n": 29,
+      "ref": "(QUADRIX – 2025 – CFO – Ana (CFO))",
+      "gabarito": "Certo",
+      "texto": "Business inteligence (BI) e analytics são ferramentas que estão ajudando as empresas a entenderem melhor a dinâmica de seus próprios negócios e estão cada vez mais presentes nas preocupações dos responsáveis pela infraestrutura de TI. Com base nessa informação, julgue o item a seguir.\nAnalytics e BI são utilzados para medir o desempenho de KPIs (indicadores‑chave de desempenho)."
+     },
+     {
+      "n": 30,
+      "ref": "(QUADRIX – 2025 – CFO – Ana (CFO))",
+      "gabarito": "Certo",
+      "texto": "Business inteligence (BI) e analytics são ferramentas que estão ajudando as empresas a entenderem melhor a dinâmica de seus próprios negócios e estão cada vez mais presentes nas preocupações dos responsáveis pela infraestrutura de TI. Com base nessa informação, julgue o item a seguir.\nAnalytics pode ajudar a personalizar a experiência do cliente."
+     }
+    ]
+   }
+  ]
+ }
+}
